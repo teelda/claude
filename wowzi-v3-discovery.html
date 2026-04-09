@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wowzi Create — V3 Discovery</title>
+  <style>
+    :root {
+      --c50:#ECFEFF; --c100:#CFFAFE; --c200:#A5F3FC;
+      --c300:#67E8F9; --c400:#22D3EE; --c500:#06B6D4;
+      --c600:#0891B2; --c700:#0E7490;
+      --sky:#38BDF8;
+      --n0:#FFFFFF;--n50:#F8FAFC;--n100:#F1F5F9;
+      --n200:#E2E8F0;--n300:#CBD5E1;--n400:#94A3B8;
+      --n500:#64748B;--n600:#475569;--n700:#334155;
+      --n800:#1E293B;--n900:#0F172A;
+      --warn-bg:#FEF3C7;--warn-fg:#78350F;
+      --info-bg:#EFF6FF;--info-fg:#1D4ED8;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;
+      -webkit-font-smoothing:antialiased;
+      background:linear-gradient(150deg,#E0F2FE,#F0F9FF,#ECFEFF);
+      min-height:100vh;display:flex;justify-content:center;
+      align-items:flex-start;padding:32px 16px 48px;
+    }
+    .label{
+      position:absolute;top:-28px;left:0;right:0;text-align:center;
+      font-size:13px;font-weight:700;color:var(--c700);
+      letter-spacing:0.05em;text-transform:uppercase;
+    }
+    .phone{
+      width:375px;height:812px;border-radius:50px;
+      position:relative;overflow:hidden;
+      box-shadow:0 0 0 1.5px rgba(0,0,0,0.09),0 0 0 8px rgba(0,0,0,0.03),
+                 0 32px 80px rgba(0,0,0,0.18),0 10px 28px rgba(0,0,0,0.08);
+      background:#fff;
+    }
+    .notch{
+      position:absolute;top:0;left:50%;transform:translateX(-50%);
+      width:118px;height:32px;background:var(--n900);
+      border-radius:0 0 18px 18px;z-index:100;
+    }
+    .screen{
+      width:100%;height:100%;overflow-y:auto;overflow-x:hidden;
+      scrollbar-width:none;padding-bottom:92px;
+      /* warm off-white page bg */
+      background:#FAFAF8;
+    }
+    .screen::-webkit-scrollbar{display:none;}
+
+    /* STATUS */
+    .status{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:46px 24px 0;
+    }
+    .stime{font-size:15px;font-weight:700;color:var(--n900);letter-spacing:-0.02em;}
+    .sicons{display:flex;gap:5px;align-items:center;}
+
+    /* HEADER — editorial big text style */
+    .header{
+      padding:14px 24px 20px;
+      display:flex;align-items:flex-start;justify-content:space-between;
+    }
+    .greet-block{flex:1;}
+    .greet-hi{font-size:13px;color:var(--n400);font-weight:400;margin-bottom:4px;}
+    .greet-name{
+      font-size:32px;font-weight:900;color:var(--n900);
+      letter-spacing:-0.04em;line-height:1.1;
+    }
+    .header-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+    .avatar{
+      width:48px;height:48px;border-radius:50%;
+      background:linear-gradient(135deg,var(--c100),var(--sky));
+      display:flex;align-items:center;justify-content:center;
+      font-size:22px;border:2.5px solid #fff;
+      box-shadow:0 2px 8px rgba(6,182,212,0.2);
+      position:relative;
+    }
+    .rating-chip{
+      background:linear-gradient(135deg,#FBBF24,#F59E0B);
+      color:#fff;font-size:9px;font-weight:700;
+      padding:2px 6px;border-radius:100px;white-space:nowrap;
+      box-shadow:0 1px 4px rgba(245,158,11,0.35);
+    }
+
+    /* EARNINGS CARD — big feature card (editorial) */
+    .earn-card{
+      margin:4px 20px 16px;
+      background:linear-gradient(140deg,var(--c700),var(--c600) 40%,var(--c500) 75%,var(--c400));
+      border-radius:24px;padding:22px 22px 20px;
+      position:relative;overflow:hidden;
+      box-shadow:0 12px 36px rgba(6,182,212,0.28),0 4px 12px rgba(6,182,212,0.14);
+    }
+    .earn-card::before{content:'';position:absolute;top:-70px;right:-70px;width:240px;height:240px;background:rgba(255,255,255,0.06);border-radius:50%;}
+    .earn-card::after{content:'';position:absolute;bottom:-50px;left:10px;width:150px;height:150px;background:rgba(255,255,255,0.04);border-radius:50%;}
+    .earn-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+    .earn-tag{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:rgba(255,255,255,0.6);letter-spacing:0.07em;text-transform:uppercase;}
+    .earn-period{font-size:9px;font-weight:700;color:rgba(255,255,255,0.55);background:rgba(255,255,255,0.12);padding:3px 9px;border-radius:100px;letter-spacing:0.04em;}
+    .earn-num{font-size:44px;font-weight:900;color:#fff;letter-spacing:-0.05em;line-height:1;margin-bottom:16px;}
+    .earn-cur{font-size:16px;font-weight:600;color:rgba(255,255,255,0.5);margin-left:3px;}
+    .earn-pills{display:flex;gap:10px;}
+    .pill{flex:1;background:rgba(255,255,255,0.13);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:10px 14px;backdrop-filter:blur(4px);}
+    .pill-lbl{font-size:9px;font-weight:700;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:5px;}
+    .pill-val{font-size:18px;font-weight:800;color:#fff;letter-spacing:-0.03em;}
+    .pill-cur{font-size:10px;color:rgba(255,255,255,0.45);margin-left:2px;}
+
+    /* STATS — inline metric chips */
+    .stats-row{
+      display:flex;gap:10px;padding:0 20px;margin-bottom:24px;
+    }
+    .stat-chip{
+      flex:1;background:#fff;border-radius:16px;padding:14px 16px;
+      display:flex;align-items:center;gap:12px;
+      border:1px solid var(--n100);
+      box-shadow:0 1px 4px rgba(0,0,0,0.04);
+    }
+    .stat-ico{
+      width:36px;height:36px;border-radius:10px;
+      background:var(--c50);display:flex;align-items:center;justify-content:center;
+      flex-shrink:0;color:var(--c500);
+    }
+    .stat-val{font-size:20px;font-weight:900;color:var(--n900);letter-spacing:-0.04em;line-height:1;margin-bottom:2px;}
+    .stat-lbl{font-size:10px;color:var(--n400);font-weight:400;}
+
+    /* SECTION HEADERS — Airbnb big bold editorial */
+    .sec{
+      display:flex;align-items:baseline;justify-content:space-between;
+      padding:0 20px;margin-bottom:14px;
+    }
+    .sec-t{font-size:20px;font-weight:900;color:var(--n900);letter-spacing:-0.03em;}
+    .sec-a{display:flex;align-items:center;gap:2px;font-size:13px;font-weight:600;color:var(--c500);}
+
+    /* CAMPAIGNS — HORIZONTAL scroll cards (Airbnb listing style) */
+    .camp-scroll{
+      display:flex;gap:12px;padding:0 20px 4px;
+      overflow-x:auto;scrollbar-width:none;margin-bottom:28px;
+    }
+    .camp-scroll::-webkit-scrollbar{display:none;}
+    .camp-card{
+      min-width:220px;flex-shrink:0;
+      background:#fff;border-radius:20px;
+      border:1px solid var(--n100);overflow:hidden;
+      box-shadow:0 2px 10px rgba(0,0,0,0.05);
+    }
+    .camp-header{
+      background:linear-gradient(135deg,var(--c50),var(--c100));
+      padding:16px 16px 12px;display:flex;align-items:center;gap:10px;
+    }
+    .camp-logo{
+      width:40px;height:40px;border-radius:12px;
+      background:linear-gradient(135deg,var(--c200),var(--sky));
+      display:flex;align-items:center;justify-content:center;
+      font-size:16px;font-weight:900;color:var(--c700);flex-shrink:0;
+    }
+    .camp-hinfo{}
+    .camp-brand{font-size:13px;font-weight:800;color:var(--n900);}
+    .camp-sub{font-size:10px;color:var(--n500);}
+    .camp-body{padding:12px 16px 14px;display:flex;align-items:center;justify-content:space-between;}
+    .badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:100px;}
+    .badge-w{background:var(--warn-bg);color:var(--warn-fg);}
+    .badge-i{background:var(--info-bg);color:var(--info-fg);}
+    .camp-amt{font-size:14px;font-weight:800;color:var(--n800);}
+
+    /* JOB INVITES — full-width vertical cards (editorial) */
+    .jobs-list{padding:0 20px;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+    .job-card{
+      background:#fff;border-radius:20px;padding:16px;
+      display:flex;align-items:center;gap:14px;
+      border:1px solid var(--n100);
+      box-shadow:0 2px 10px rgba(0,0,0,0.04);
+    }
+    .job-logo{
+      width:48px;height:48px;border-radius:14px;flex-shrink:0;
+      background:linear-gradient(135deg,var(--c100),var(--sky));
+      display:flex;align-items:center;justify-content:center;
+      font-size:18px;font-weight:900;color:var(--c700);
+    }
+    .job-info{flex:1;min-width:0;}
+    .job-brand{font-size:14px;font-weight:800;color:var(--n900);margin-bottom:2px;}
+    .job-role{font-size:11px;color:var(--n400);margin-bottom:8px;}
+    .job-amt{font-size:16px;font-weight:900;color:var(--c600);}
+    .job-cta{
+      background:var(--c500);color:#fff;
+      font-size:11px;font-weight:700;
+      padding:8px 14px;border-radius:100px;
+      white-space:nowrap;flex-shrink:0;
+      box-shadow:0 4px 12px rgba(6,182,212,0.3);
+    }
+
+    /* ACADEMY — full-width editorial strip */
+    .academy{
+      margin:0 20px 28px;
+      background:linear-gradient(130deg,var(--c700),var(--c500));
+      border-radius:22px;padding:20px 22px;
+      display:flex;align-items:center;gap:14px;
+      box-shadow:0 8px 24px rgba(8,145,178,0.22);
+      position:relative;overflow:hidden;
+    }
+    .academy::before{content:'';position:absolute;right:-30px;top:-30px;width:120px;height:120px;background:rgba(255,255,255,0.07);border-radius:50%;}
+    .aca-ico{width:48px;height:48px;background:rgba(255,255,255,0.18);border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0;}
+    .aca-body{flex:1;position:relative;z-index:1;}
+    .aca-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+    .aca-title{font-size:15px;font-weight:900;color:#fff;}
+    .aca-cta{font-size:10px;font-weight:700;color:rgba(255,255,255,0.85);background:rgba(255,255,255,0.18);padding:4px 10px;border-radius:100px;}
+    .aca-desc{font-size:11px;color:rgba(255,255,255,0.65);line-height:1.5;}
+
+    /* QUICK ACTIONS — list style */
+    .qa-list{padding:0 20px;display:flex;flex-direction:column;gap:0;margin-bottom:24px;}
+    .qa-item{
+      display:flex;align-items:center;gap:14px;
+      padding:14px 0;border-bottom:1px solid var(--n100);
+    }
+    .qa-item:last-child{border-bottom:none;}
+    .qa-ico{
+      width:44px;height:44px;background:var(--c50);
+      border-radius:14px;display:flex;align-items:center;justify-content:center;
+      color:var(--c500);flex-shrink:0;
+    }
+    .qa-body{flex:1;}
+    .qa-t{font-size:14px;font-weight:700;color:var(--n900);}
+    .qa-s{font-size:11px;color:var(--n400);margin-top:1px;}
+    .qa-arrow{color:var(--n300);}
+
+    /* BOTTOM NAV — floating pill (light) */
+    .bottom-nav{
+      position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+      background:#fff;border-radius:100px;
+      display:flex;align-items:center;
+      padding:10px 8px;gap:2px;
+      box-shadow:0 8px 32px rgba(0,0,0,0.12),0 2px 8px rgba(0,0,0,0.06);
+      z-index:50;
+    }
+    .nav-i{
+      display:flex;flex-direction:column;align-items:center;gap:3px;
+      padding:6px 18px;border-radius:100px;cursor:pointer;
+    }
+    .nav-i.on{background:var(--c50);}
+    .nav-lbl{font-size:9px;font-weight:700;color:var(--n300);letter-spacing:0.02em;}
+    .nav-i.on .nav-lbl{color:var(--c500);}
+    svg{display:block;}
+  </style>
+</head>
+<body>
+<div style="position:relative;margin-top:36px;">
+  <span class="label">V3 — Discovery</span>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+
+      <div class="status">
+        <span class="stime">13:03</span>
+        <div class="sicons">
+          <svg width="17" height="12" viewBox="0 0 17 12" fill="none">
+            <rect x="0" y="5" width="3" height="7" rx="1" fill="#0F172A"/>
+            <rect x="4.5" y="3" width="3" height="9" rx="1" fill="#0F172A"/>
+            <rect x="9" y="1" width="3" height="11" rx="1" fill="#0F172A"/>
+            <rect x="13.5" y="0" width="3" height="12" rx="1" fill="#CBD5E1"/>
+          </svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+            <path d="M8 9.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" fill="#0F172A"/>
+            <path d="M4.5 7C5.7 5.8 6.8 5 8 5s2.3.8 3.5 2" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M1.5 4C3.3 2.2 5.5 1 8 1s4.7 1.2 6.5 3" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+            <rect x=".5" y=".5" width="21" height="11" rx="2.5" stroke="#0F172A" stroke-opacity=".35"/>
+            <rect x="2" y="2" width="16" height="8" rx="1.5" fill="#0F172A"/>
+            <path d="M23 4.5v3c.8-.3 1.5-.9 1.5-1.5s-.7-1.2-1.5-1.5Z" fill="#0F172A" fill-opacity=".4"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Editorial header -->
+      <div class="header">
+        <div class="greet-block">
+          <div class="greet-hi">Good afternoon</div>
+          <div class="greet-name">Sarah 👋</div>
+        </div>
+        <div class="header-right">
+          <div class="avatar">👩🏽</div>
+          <div class="rating-chip">⭐ 4.8</div>
+        </div>
+      </div>
+
+      <!-- Earnings card -->
+      <div class="earn-card">
+        <div class="earn-top">
+          <div class="earn-tag">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2.5" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Total Earnings
+          </div>
+          <span class="earn-period">ALL TIME</span>
+        </div>
+        <div class="earn-num">12,450<span class="earn-cur">KES</span></div>
+        <div class="earn-pills">
+          <div class="pill">
+            <div class="pill-lbl">Paid</div>
+            <div class="pill-val">9,800<span class="pill-cur">KES</span></div>
+          </div>
+          <div class="pill">
+            <div class="pill-lbl">Pending</div>
+            <div class="pill-val">2,650<span class="pill-cur">KES</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats chips -->
+      <div class="stats-row">
+        <div class="stat-chip">
+          <div class="stat-ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <div class="stat-val">24</div>
+            <div class="stat-lbl">Jobs done</div>
+          </div>
+        </div>
+        <div class="stat-chip">
+          <div class="stat-ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <div>
+            <div class="stat-val">2</div>
+            <div class="stat-lbl">Active campaigns</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active campaigns — horizontal scroll -->
+      <div class="sec">
+        <span class="sec-t">Active campaigns</span>
+        <a class="sec-a" href="#">View all <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </div>
+      <div class="camp-scroll">
+        <div class="camp-card">
+          <div class="camp-header">
+            <div class="camp-logo">A</div>
+            <div class="camp-hinfo">
+              <div class="camp-brand">AfriStyle Fashion</div>
+              <div class="camp-sub">Summer Collection Launch</div>
+            </div>
+          </div>
+          <div class="camp-body">
+            <span class="badge badge-w">Content Due</span>
+            <span class="camp-amt">450 KES</span>
+          </div>
+        </div>
+        <div class="camp-card">
+          <div class="camp-header">
+            <div class="camp-logo">T</div>
+            <div class="camp-hinfo">
+              <div class="camp-brand">TechHub Africa</div>
+              <div class="camp-sub">App Launch Campaign</div>
+            </div>
+          </div>
+          <div class="camp-body">
+            <span class="badge badge-i">Under Review</span>
+            <span class="camp-amt">600 KES</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Job invites — full-width vertical -->
+      <div class="sec">
+        <span class="sec-t">Job invites</span>
+        <a class="sec-a" href="#">View all <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+      </div>
+      <div class="jobs-list">
+        <div class="job-card">
+          <div class="job-logo">S</div>
+          <div class="job-info">
+            <div class="job-brand">Safaricom</div>
+            <div class="job-role">M-Pesa Brand Ambassador</div>
+            <div class="job-amt">8,500 KES</div>
+          </div>
+          <div class="job-cta">Apply</div>
+        </div>
+        <div class="job-card">
+          <div class="job-logo">N</div>
+          <div class="job-info">
+            <div class="job-brand">Nike Africa</div>
+            <div class="job-role">Fitness Challenge Creator</div>
+            <div class="job-amt">5,200 KES</div>
+          </div>
+          <div class="job-cta">Apply</div>
+        </div>
+      </div>
+
+      <!-- Academy -->
+      <div class="academy">
+        <div class="aca-ico">🎓</div>
+        <div class="aca-body">
+          <div class="aca-row">
+            <span class="aca-title">Creator Academy</span>
+            <span class="aca-cta">Explore →</span>
+          </div>
+          <div class="aca-desc">Level up your creator game with tips, guides & tutorials</div>
+        </div>
+      </div>
+
+      <!-- Quick actions -->
+      <div class="sec">
+        <span class="sec-t">Quick actions</span>
+      </div>
+      <div class="qa-list">
+        <div class="qa-item">
+          <div class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+          <div class="qa-body">
+            <div class="qa-t">My rates</div>
+            <div class="qa-s">Set your prices</div>
+          </div>
+          <svg class="qa-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+        <div class="qa-item">
+          <div class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="qa-body">
+            <div class="qa-t">Support</div>
+            <div class="qa-s">Get help</div>
+          </div>
+          <svg class="qa-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+
+    </div><!-- /screen -->
+
+    <!-- Light floating pill nav -->
+    <div class="bottom-nav">
+      <div class="nav-i on">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="nav-lbl" style="color:var(--c500);">Home</span>
+      </div>
+      <div class="nav-i">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span class="nav-lbl">Jobs</span>
+      </div>
+      <div class="nav-i">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span class="nav-lbl">Pay</span>
+      </div>
+      <div class="nav-i">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="nav-lbl">Profile</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

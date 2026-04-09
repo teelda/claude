@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wowzi · Brand Guidelines V.1 · 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:    #0d1c4a;
+  --navy-2:  #1550B8;
+  --blue:    #0EA5E9;
+  --blue-dk: #139AF3;
+  --teal:    #06B1C4;
+  --white:   #FFFFFF;
+  --ink:     #0F172A;
+  --mid:     #64748B;
+  --surface: #F9FAFB;
+  --border:  #E2E8F0;
+  --f-d:     'Figtree', system-ui, sans-serif;
+  --f-ui:    'Inter', system-ui, sans-serif;
+  --f-mono:  'DM Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--f-d);
+  background: #000;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* ─── SLIDE SHELL ─── */
+.deck { display: flex; flex-direction: column; }
+
+.slide {
+  width: 100vw;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 56px 80px 56px;
+}
+
+/* ─── COLUMN GRID — dark version ─── */
+.grid-lines::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 0px,
+    rgba(255,255,255,0.04) 1px,
+    transparent 1px,
+    transparent calc(100% / 12)
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── COLUMN GRID — light version ─── */
+.grid-lines-light::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(0,0,0,0.025) 0px,
+    rgba(0,0,0,0.025) 1px,
+    transparent 1px,
+    transparent calc(100% / 12)
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.slide > * { position: relative; z-index: 1; }
+
+/* ─── SLIDE TOP BAR ─── */
+.slide-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--f-ui);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.45;
+  margin-bottom: auto;
+}
+
+/* ─── SLIDE BOTTOM BAR ─── */
+.slide-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-family: var(--f-ui);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.35;
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+/* ─── SLIDE CONTENT AREA ─── */
+.slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+/* ─── DISPLAY TYPE — dark bg ─── */
+.display-xl { font-family:var(--f-d); font-weight:800; font-size:clamp(5rem,10vw,9rem); line-height:0.92; letter-spacing:-0.04em; color:white; }
+.display-lg { font-family:var(--f-d); font-weight:800; font-size:clamp(3rem,6vw,5.5rem); line-height:0.95; letter-spacing:-0.035em; color:white; }
+.display-md { font-family:var(--f-d); font-weight:800; font-size:clamp(2rem,4vw,3.5rem); line-height:1.05; letter-spacing:-0.03em; color:white; }
+.display-sm { font-family:var(--f-d); font-weight:700; font-size:clamp(1.2rem,2.5vw,2rem); line-height:1.15; letter-spacing:-0.02em; color:white; }
+
+/* ─── DISPLAY TYPE — light bg ─── */
+.display-xl-dk { font-family:var(--f-d); font-weight:800; font-size:clamp(5rem,10vw,9rem); line-height:0.92; letter-spacing:-0.04em; color:#0d1c4a; }
+.display-lg-dk { font-family:var(--f-d); font-weight:800; font-size:clamp(3rem,6vw,5.5rem); line-height:0.95; letter-spacing:-0.035em; color:#0d1c4a; }
+.display-md-dk { font-family:var(--f-d); font-weight:800; font-size:clamp(2rem,4vw,3.5rem); line-height:1.05; letter-spacing:-0.03em; color:#0d1c4a; }
+.display-sm-dk { font-family:var(--f-d); font-weight:700; font-size:clamp(1.2rem,2.5vw,2rem); line-height:1.15; letter-spacing:-0.02em; color:#0d1c4a; }
+
+.label-tag {
+  font-family: var(--f-ui);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 20px;
+  display: block;
+}
+.label-tag-dk {
+  font-family: var(--f-ui);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #94A3B8;
+  margin-bottom: 20px;
+  display: block;
+}
+
+/* ─── BACKGROUNDS ─── */
+.bg-navy    { background: #0d1c4a; }
+.bg-dark    { background: #060E1E; }
+.bg-ink     { background: #080F1E; }
+.bg-light   { background: #F9FAFB; }
+
+/* ─── ACCENT LINE ─── */
+.accent-bar { height: 4px; border-radius: 2px; margin-bottom: 40px; width: 64px; }
+
+/* ─── NAV DOTS ─── */
+.nav {
+  position: fixed;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 100;
+}
+.nav a {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.6);
+  border: 1.5px solid rgba(0,0,0,0.15);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+  display: block;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.nav a:hover { background: #0d1c4a; border-color: white; transform: scale(1.4); }
+.nav a.active { background: #0d1c4a; border-color: white; }
+
+/* ─── COLOUR CHIP ROW ─── */
+.chip-row { display:flex; gap:12px; margin-top:32px; }
+.chip { height:6px; border-radius:3px; flex:1; max-width:80px; }
+
+/* ─── EUCALYPTUS SCALE ─── */
+.scale-row {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+.swatch-item {}
+.swatch-color { border-radius: 10px; margin-bottom: 7px; }
+.swatch-num { font-family: var(--f-mono); font-size: 0.5rem; font-weight: 600; color: #475569; margin-bottom: 2px; }
+.swatch-hex { font-family: var(--f-mono); font-size: 0.42rem; color: #94A3B8; }
+
+/* ─── CARD (light) ─── */
+.card-lt {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 28px 24px;
+}
+.card-lt-title { font-family:var(--f-d); font-weight:700; font-size:0.95rem; color:#0d1c4a; margin-bottom:10px; }
+.card-lt-body  { font-family:var(--f-ui); font-size:0.72rem; color:#64748B; line-height:1.7; }
+
+/* ─── CARD (dark) ─── */
+.card-dk { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:28px 24px; }
+.card-dk-title { font-family:var(--f-d); font-weight:700; font-size:0.95rem; color:white; margin-bottom:10px; }
+.card-dk-body  { font-family:var(--f-ui); font-size:0.72rem; color:rgba(255,255,255,0.5); line-height:1.7; }
+
+/* ─── SCALE TABLE (swatch + name + hex + use) ─── */
+.sw-row { display:grid; grid-template-columns:40px 1fr 100px 1fr; gap:16px; align-items:center; padding:10px 0; border-bottom:1px solid #E9EFF6; }
+.sw-row:last-child { border-bottom:none; }
+.sw-dot { width:32px; height:32px; border-radius:8px; }
+.sw-name { font-family:var(--f-d); font-weight:700; font-size:0.78rem; color:#0d1c4a; }
+.sw-hex-dk { font-family:var(--f-mono); font-size:0.6rem; color:#64748B; }
+.sw-use-dk { font-family:var(--f-ui); font-size:0.62rem; color:#94A3B8; }
+
+/* ─── GRID LAYOUTS ─── */
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+.grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:32px; }
+.grid-5 { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; }
+
+/* ─── PRINT ─── */
+@media print {
+  .slide { page-break-after: always; min-height: 100vh; }
+  .nav { display: none; }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1280px) {
+  .slide { padding: 48px 60px; }
+  .scale-row { gap: 5px; }
+  .swatch-color { border-radius: 8px; }
+}
+@media (max-width: 1100px) {
+  .slide { padding: 40px 40px; }
+  .scale-row { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .grid-5 { grid-template-columns: repeat(3,1fr); }
+}
+@media (max-width: 900px) {
+  .slide { padding: 32px 28px; }
+  .scale-row { grid-template-columns: repeat(4, 1fr); }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .grid-5 { grid-template-columns: 1fr 1fr; }
+  .display-xl, .display-xl-dk { font-size: clamp(3.5rem,8vw,6rem); }
+  .display-lg, .display-lg-dk { font-size: clamp(2rem,5vw,3.5rem); }
+  .display-md, .display-md-dk { font-size: clamp(1.8rem,4vw,3rem); }
+  .col-product-layout { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 640px) {
+  .slide { padding: 24px 20px; }
+  .scale-row { grid-template-columns: repeat(6, 1fr); gap: 4px; }
+  .swatch-color { border-radius: 6px; }
+  .swatch-hex { display: none; }
+  .nav { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<nav class="nav" id="nav">
+  <a href="#s01" title="Cover"></a>
+  <a href="#s02" title="Contents"></a>
+  <a href="#s03" title="North Star"></a>
+  <a href="#s04" title="Philosophy"></a>
+  <a href="#s05" title="Architecture"></a>
+  <a href="#s06" title="Voice"></a>
+  <a href="#s07" title="Geography"></a>
+  <a href="#s08" title="Colour Overview"></a>
+  <a href="#s09" title="Pro Colour"></a>
+  <a href="#s10" title="Launch Colour"></a>
+  <a href="#s11" title="Create Colour"></a>
+  <a href="#s12" title="Colour Reference"></a>
+  <a href="#s13" title="Typography"></a>
+  <a href="#s14" title="Logo"></a>
+  <a href="#s15" title="Dark Mode"></a>
+  <a href="#s16" title="Dark Tokens"></a>
+</nav>
+
+<div class="deck">
+
+<!-- ═══════════════════════════════════════
+     01 · COVER — dark navy
+════════════════════════════════════════ -->
+<section class="slide bg-navy grid-lines" id="s01" style="background:linear-gradient(160deg,#0d1c4a 0%,#0d1c4a 65%,#0C4A6E 100%);">
+  <div class="slide-top" style="color:white;">
+    <span>Wowzi</span>
+    <span>V.1</span>
+    <span>2026</span>
+  </div>
+
+  <div class="slide-body" style="justify-content:flex-end;padding-bottom:80px;">
+    <span class="label-tag">Africa's Creator Marketing Infrastructure</span>
+    <div class="display-xl" style="margin-bottom:0;">Brand<br>Guidelines</div>
+    <div class="chip-row" style="margin-top:48px;">
+      <div class="chip" style="background:#0d1c4a;border:1px solid rgba(255,255,255,0.2);"></div>
+      <div class="chip" style="background:linear-gradient(90deg,#3B82F6,#14B8A6);"></div>
+      <div class="chip" style="background:#139AF3;"></div>
+      <div style="font-family:var(--f-ui);font-size:0.58rem;color:rgba(255,255,255,0.3);letter-spacing:0.1em;text-transform:uppercase;padding-left:8px;align-self:center;">Pro · Launch · Create</div>
+    </div>
+  </div>
+
+  <div class="slide-bottom" style="color:rgba(255,255,255,0.3);">
+    <span>Three products. One system.</span>
+    <span>wowzi.co</span>
+  </div>
+
+  <div style="position:absolute;top:-120px;right:-120px;width:480px;height:480px;border-radius:50%;background:rgba(6,182,212,0.05);pointer-events:none;z-index:0;"></div>
+  <div style="position:absolute;bottom:-60px;left:40%;width:300px;height:300px;border-radius:50%;background:rgba(59,130,246,0.04);pointer-events:none;z-index:0;"></div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     02 · CONTENTS — light
+════════════════════════════════════════ -->
+<section class="slide bg-light grid-lines-light" id="s02">
+  <div class="slide-top" style="color:#0d1c4a;">
+    <span>Wowzi · Brand Guidelines</span>
+    <span></span>
+    <span>Contents</span>
+  </div>
+
+  <div class="slide-body">
+    <div style="margin-bottom:56px;">
+      <span class="label-tag-dk">What's inside</span>
+      <div class="display-md-dk" style="line-height:1.1;">Four chapters.<br>One brand.</div>
+    </div>
+
+    <div class="grid-2" style="gap:24px;max-width:900px;">
+      <div style="border-left:3px solid #E2E8F0;padding:24px 28px;display:flex;gap:24px;align-items:flex-start;background:white;border-radius:0 16px 16px 0;">
+        <div style="font-family:var(--f-d);font-weight:800;font-size:3rem;color:rgba(13,28,74,0.06);line-height:1;flex-shrink:0;">01</div>
+        <div>
+          <div style="font-family:var(--f-d);font-weight:700;font-size:1.1rem;color:#0d1c4a;margin-bottom:8px;">Brand Foundation</div>
+          <div style="font-family:var(--f-ui);font-size:0.72rem;color:#64748B;line-height:1.7;">North star, positioning, design philosophy, product architecture, voice, and geographic identity.</div>
+        </div>
+      </div>
+      <div style="border-left:3px solid #0EA5E9;padding:24px 28px;display:flex;gap:24px;align-items:flex-start;background:white;border-radius:0 16px 16px 0;">
+        <div style="font-family:var(--f-d);font-weight:800;font-size:3rem;color:rgba(13,28,74,0.06);line-height:1;flex-shrink:0;">02</div>
+        <div>
+          <div style="font-family:var(--f-d);font-weight:700;font-size:1.1rem;color:#0d1c4a;margin-bottom:8px;">Colour System</div>
+          <div style="font-family:var(--f-ui);font-size:0.72rem;color:#64748B;line-height:1.7;">Three-product colour architecture, gradient rules, tonal scales, and surface mapping.</div>
+        </div>
+      </div>
+      <div style="border-left:3px solid #0EA5E9;padding:24px 28px;display:flex;gap:24px;align-items:flex-start;background:white;border-radius:0 16px 16px 0;">
+        <div style="font-family:var(--f-d);font-weight:800;font-size:3rem;color:rgba(13,28,74,0.06);line-height:1;flex-shrink:0;">03</div>
+        <div>
+          <div style="font-family:var(--f-d);font-weight:700;font-size:1.1rem;color:#0d1c4a;margin-bottom:8px;">Typography</div>
+          <div style="font-family:var(--f-ui);font-size:0.72rem;color:#64748B;line-height:1.7;">Figtree + Inter. Full type scale, weight system, and specimen across all products.</div>
+        </div>
+      </div>
+      <div style="border-left:3px solid #E2E8F0;padding:24px 28px;display:flex;gap:24px;align-items:flex-start;background:white;border-radius:0 16px 16px 0;">
+        <div style="font-family:var(--f-d);font-weight:800;font-size:3rem;color:rgba(13,28,74,0.06);line-height:1;flex-shrink:0;">04</div>
+        <div>
+          <div style="font-family:var(--f-d);font-weight:700;font-size:1.1rem;color:#0d1c4a;margin-bottom:8px;">Logo System</div>
+          <div style="font-family:var(--f-ui);font-size:0.72rem;color:#64748B;line-height:1.7;">The Wowzi mark, approved colour variants, clear space rules, and wordmark guidance.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-bottom" style="color:#94A3B8;">
+    <span>Wowzi Brand Guidelines V.1</span>
+    <span>02 / 14</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     03 · BRAND FOUNDATION — NORTH STAR — dark
+════════════════════════════════════════ -->
+<section class="slide bg-navy grid-lines" id="s03">
+  <div class="slide-top" style="color:white;">
+    <span>01 — Brand Foundation</span>
+    <span></span>
+    <span>North Star</span>
+  </div>
+
+  <div class="slide-body" style="justify-content:space-between;">
+    <div>
+      <span class="label-tag">Brand North Star</span>
+      <div class="display-lg" style="font-size:clamp(2.5rem,5vw,4.5rem);max-width:800px;line-height:1.0;">"Stripe for creator<br>marketing — built for<br>emerging markets."</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-top:48px;">
+      <div style="padding:24px 0;border-top:2px solid rgba(255,255,255,0.15);">
+        <div style="font-family:var(--f-ui);font-size:0.58rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:12px;">The feeling</div>
+        <div style="font-size:0.8rem;color:rgba(255,255,255,0.75);line-height:1.6;">Calm. Structured. Reliable. A system of record — not a place to play.</div>
+      </div>
+      <div style="padding:24px 0;border-top:2px solid rgba(59,130,246,0.5);">
+        <div style="font-family:var(--f-ui);font-size:0.58rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:rgba(59,130,246,0.7);margin-bottom:12px;">The reference</div>
+        <div style="font-size:0.8rem;color:rgba(255,255,255,0.75);line-height:1.6;">Stripe/Shopify governance. Linear/Vercel precision. Emerging-market fluency.</div>
+      </div>
+      <div style="padding:24px 0;border-top:2px solid rgba(6,182,212,0.5);">
+        <div style="font-family:var(--f-ui);font-size:0.58rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:rgba(6,182,212,0.7);margin-bottom:12px;">The category</div>
+        <div style="font-size:0.8rem;color:rgba(255,255,255,0.75);line-height:1.6;">Creator Marketing Infrastructure for Emerging Markets.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-bottom" style="color:rgba(255,255,255,0.25);">
+    <span>Wowzi Brand Guidelines V.1</span>
+    <span>03 / 14</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     04 · BRAND FOUNDATION — PHILOSOPHY — light
+════════════════════════════════════════ -->
+<section class="slide bg-light grid-lines-light" id="s04">
+  <div class="slide-top" style="color:#0d1c4a;">
+    <span>01 — Brand Foundation</span>
+    <span></span>
+    <span>Design Philosophy</span>
+  </div>
+
+  <div class="slide-body">
+    <div style="margin-bottom:40px;">
+      <span class="label-tag-dk">Calm Infrastructure</span>
+      <div class="display-md-dk" style="font-size:2.8rem;">Every decision,<br>one filter.</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px;">
+      <div class="card-lt">
+        <div style="font-size:1.2rem;margin-bottom:12px;opacity:0.3;">△</div>
+        <div class="card-lt-title">Structure over decoration</div>
+        <div class="card-lt-body">Grid, spacing, and hierarchy do the work. Decoration is earned — not default.</div>
+      </div>
+      <div class="card-lt">
+        <div style="font-size:1.2rem;margin-bottom:12px;opacity:0.3;">□</div>
+        <div class="card-lt-title">Whitespace signals confidence</div>
+        <div class="card-lt-body">Breathing room is not wasted space. We don't fill every pixel to prove value.</div>
+      </div>
+      <div class="card-lt">
+        <div style="font-size:1.2rem;margin-bottom:12px;opacity:0.3;">○</div>
+        <div class="card-lt-title">Restraint signals maturity</div>
+        <div class="card-lt-body">Loud brands fight for attention. Infrastructure brands command it quietly.</div>
+      </div>
+      <div class="card-lt">
+        <div style="font-size:1.2rem;margin-bottom:12px;opacity:0.3;">◆</div>
+        <div class="card-lt-title">Consistency over novelty</div>
+        <div class="card-lt-body">Product identity comes from accent colour and tone — not from reinventing the component library.</div>
+      </div>
+      <div class="card-lt">
+        <div style="font-size:1.2rem;margin-bottom:12px;opacity:0.3;">—</div>
+        <div class="card-lt-title">Systems over heroics</div>
+        <div class="card-lt-body">We are a platform, not an agency. We enable outcomes at scale — we don't perform them.</div>
+      </div>
+      <div style="background:#F1F5F9;border:1px solid #E2E8F0;border-radius:16px;padding:28px 24px;display:flex;align-items:center;">
+        <div style="font-family:var(--f-ui);font-size:0.75rem;color:#475569;line-height:1.7;font-style:italic;">"Does this feel stable and reliable? Modern but not trendy? Africa-first but globally scalable? If not — rethink it."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-bottom" style="color:#94A3B8;">
+    <span>Wowzi Brand Guidelines V.1</span>
+    <span>04 / 14</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     05 · BRAND FOUNDATION — ARCHITECTURE — light
+════════════════════════════════════════ -->
+<section class="slide bg-light grid-lines-light" id="s05">
+  <div class="slide-top" style="color:#0d1c4a;">
+    <span>01 — Brand Foundation</span>
+    <span></span>
+    <span>Product Architecture</span>
+  </div>
+
+  <div class="slide-body">
+    <div style="margin-bottom:40px;">
+      <span class="label-tag-dk">Three layers. One system.</span>
+      <div class="display-md-dk" style="font-size:2.8rem;">One platform.<br>Three surfaces.</div>
+    </div>
+
+    <!-- Parent brand -->
+    <div style="background:white;border:1px solid #E2E8F0;border-radius:10px;padding:14px 24px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div style="width:10px;height:10px;border-radius:50%;background:#0d1c4a;"></div>
+        <div style="font-family:var(--f-ui);font-size:0.6rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#94A3B8;">Parent Brand</div>
+        <div style="font-family:var(--f-d);font-weight:800;font-size:0.9rem;color:#0d1c4a;">Wowzi</div>
+      </div>
+      <div style="font-family:var(--f-ui);font-size:0.65rem;color:#94A3B8;">Trust layer · Calm · Confident · Durable</div>
+    </div>
+
+    <!-- Three products -->
+    <div class="grid-3" style="gap:16px;">
+      <!-- Pro -->
+      <div style="border:1px solid #E2E8F0;border-top:3px solid #0d1c4a;border-radius:0 0 16px 16px;padding:28px 24px;background:white;">
+        <div style="font-family:var(--f-ui);font-size:0.55rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#0D1C4A;margin-bottom:10px;">Enterprise</div>
+        <div style="font-family:var(--f-d);font-weight:800;font-size:1.3rem;color:#0d1c4a;margin-bottom:10px;">Wowzi Pro</div>
+        <div style="font-family:var(--f-ui);font-size:0.7rem;color:#64748B;line-height:1.65;margin-bottom:18px;">Command layer. CMOs, agency leads, enterprise marketing teams. Audit-friendly, precision-grade.</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="font-family:var(--f-ui);font-size:0.62rem;color:#94A3B8;">· Formal tone · Data-first copy</div>
+          <div style="font-family:var(--f-ui);font-size:0.62rem;color:#94A3B8;">· 6px border radius · Navy &amp; blue</div>
+        </div>
+        <div style="margin-top:20px;height:5px;border-radius:3px;background:linear-gradient(90deg,#0d1c4a,#1D64D8);"></div>
+      </div>
+      <!-- Launch -->
+      <div style="border:1px solid #E2E8F0;border-top:3px solid #0EA5E9;border-radius:0 0 16px 16px;padding:28px 24px;background:white;">
+        <div style="font-family:var(--f-ui);font-size:0.55rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#3B82F6;margin-bottom:10px;">SME &amp; Brand</div>
+        <div style="font-family:var(--f-d);font-weight:800;font-size:1.3rem;color:#0d1c4a;margin-bottom:10px;">Wowzi Launch</div>
+        <div style="font-family:var(--f-ui);font-size:0.7rem;color:#64748B;line-height:1.65;margin-bottom:18px;">Activation layer. SME owners, brand managers, first-time campaign builders. Simple and guided.</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="font-family:var(--f-ui);font-size:0.62rem;color:#94A3B8;">· Friendly tone · Action-first copy</div>
+          <div style="font-family:var(--f-ui);font-size:0.62rem;color:#94A3B8;">· 12px border radius · Blue-teal gradient</div>
+        </div>
+        <div style="margin-top:20px;height:5px;border-radius:3px;background:linear-gradient(90deg,#3B82F6,#14B8A6);"></div>
+      </div>
+      <!-- Create -->
+      <div style="border:1px solid #E2E8F0;border-top:3px solid #0EA5E9;border-radius:0 0 16px 16px;padding:28px 24px;background:white;">
+        <div style="font-family:var(--f-ui);font-size:0.55rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#0EA5E9;margin-bottom:10px;">Creator</div>
+        <div style="font-family:var(--f-d);font-weight:800;font-size:1.3rem;color:#0d1c4a;margin-bottom:10px;">Wowzi Create</div>
+        <div style="font-family:var(--f-ui);font-size:0.7rem;color:#64748B;line-height:1.65;margin-bottom:18px;">Work &amp; payout layer. Nano and micro creators, content-first earners. Mobile-native, respectful, transparent.</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="font-family:var(--f-ui);font-size:0.62rem;color:#94A3B8;">· Human tone · Creator-coded copy</div>
+          <div style="font-family:var(--f-ui);font-size:0.62rem;color:#94A3B8;">· 100px radius pill · Sky-Teal gradient</div>
+        </div>
+        <div style="margin-top:20px;height:5px;border-radius:3px;background:#139AF3;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-bottom" style="color:#94A3B8;">
+    <span>Wowzi Brand Guidelines V.1</span>
+    <span>05 / 14</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     06 · BRAND FOUNDATION — VOICE — light
+════════════════════════════════════════ -->
+<section class="slide bg-light grid-lines-light" id="s06">
+  <div class="slide-top" style="color:#0d1c4a;">
+    <span>01 — Brand Foundation</span>
+    <span></span>
+    <span>Brand Voice</span>
+  </div>
+
+  <div class="slide-body">
+    <div style="margin-bottom:40px;">
+      <span class="label-tag-dk">Five traits across all products</span>
+      <div class="display-md-dk" style="font-size:2.8rem;">How Wowzi<br>speaks.</div>
+    </div>
+
+    <div class="grid-5" style="margin-bottom:32px;">
+      <div style="padding:24px 20px;border-top:3px solid #0d1c4a;background:white;border-radius:0 0 12px 12px;">
+        <div style="font-family:var(--f-d);font-weight:800;font-size:1.1rem;color:#0d1c4a;margin-bottom:8px;">Clear</div>
+        <div style="font-family:var(--f-ui);font-size:0.65rem;color:#64748B;line-height:1.6;">Say the thing. No filler, no hedging, no jargon.</div>
+      </div>
+      <div style="padding:24px 20px;border-top:3px solid #1550B8;background:white;border-radius:0 0 12px 12px;">
+        <div style="font-family:var(--f-d);font-weight:800;font-size:1.1rem;color:#0d1c4a;margin-bottom:8px;">Calm</div>
+        <div style="font-family:var(--f-ui);font-size:0.65rem;color:#64748B;line-height:1.6;">Never panic, never oversell. Confidence is quiet.</div>
+      </div>
+      <div style="padding:24px 20px;border-top:3px solid #0EA5E9;background:white;border-radius:0 0 12px 12px;">
+        <div style="font-family:var(--f-d);font-weight:800;font-size:1.1rem;color:#0d1c4a;margin-bottom:8px;">Confident</div>
+        <div style="font-family:var(--f-ui);font-size:0.65rem;color:#64748B;line-height:1.6;">State facts. Let the data speak. No superlatives.</div>
+      </div>
+      <div style="padding:24px 20px;border-top:3px solid #0EA5E9;background:white;border-radius:0 0 12px 12px;">
+        <div style="font-family:var(--f-d);font-weight:800;font-size:1.1rem;color:#0d1c4a;margin-bottom:8px;">Precise</div>
+        <div style="font-family:var(--f-ui);font-size:0.65rem;color:#64748B;line-height:1.6;">Use real numbers, real cities, real outcomes.</div>
+      </div>
+      <div style="padding:24px 20px;border-top:3px solid #14B8A6;background:white;border-radius:0 0 12px 12px;">
+        <div style="font-family:var(--f-d);font-weight:800;font-size:1.1rem;color:#0d1c4a;margin-bottom:8px;">Human</div>
+        <div style="font-family:var(--f-ui);font-size:0.65rem;color:#64748B;line-height:1.6;">Infrastructure doesn't mean cold. We see the person.</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+      <div style="background:white;border:1px solid #E2E8F0;border-left:3px solid #0d1c4a;border-radius:0 12px 12px 0;padding:20px 22px;">
+        <div style="font-family:var(--f-ui);font-size:0.55rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#0D1C4A;margin-bottom:10px;">Pro tone</div>
+        <div style="font-family:var(--f-ui);font-size:0.68rem;color:#64748B;line-height:1.6;margin-bottom:8px;">Formal · Data-first · Numbers as headlines.</div>
+        <div style="font-family:var(--f-d);font-size:0.78rem;font-weight:600;color:#0d1c4a;font-style:italic;">"181,000 creators. One campaign. 24 hours."</div>
+      </div>
+      <div style="background:white;border:1px solid #E2E8F0;border-left:3px solid #0EA5E9;border-radius:0 12px 12px 0;padding:20px 22px;">
+        <div style="font-family:var(--f-ui);font-size:0.55rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#3B82F6;margin-bottom:10px;">Launch tone</div>
+        <div style="font-family:var(--f-ui);font-size:0.68rem;color:#64748B;line-height:1.6;margin-bottom:8px;">Friendly · Action-first · You-language.</div>
+        <div style="font-family:var(--f-d);font-size:0.78rem;font-weight:600;color:#0d1c4a;font-style:italic;">"Your campaign, live in 48 hours."</div>
+      </div>
+      <div style="background:white;border:1px solid #E2E8F0;border-left:3px solid #0EA5E9;border-radius:0 12px 12px 0;padding:20px 22px;">
+        <div style="font-family:var(--f-ui);font-size:0.55rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#0EA5E9;margin-bottom:10px;">Create tone</div>
+        <div style="font-family:var(--f-ui);font-size:0.68rem;color:#64748B;line-height:1.6;margin-bottom:8px;">Human · Respectful · Names real cities.</div>
+        <div style="font-family:var(--f-d);font-size:0.78rem;font-weight:600;color:#0d1c4a;font-style:italic;">"Your hustle. Your income. Your way."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-bottom" style="color:#94A3B8;">
+    <span>Wowzi Brand Guidelines V.1</span>
+    <span>06 / 14</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     07 · BRAND FOUNDATION — GEOGRAPHY — light
+════════════════════════════════════════ -->
+<section class="slide bg-light grid-lines-light" id="s07">
+  <div class="slide-top" style="color:#0d1c4a;">
+    <span>01 — Brand Foundation</span>
+    <span></span>
+    <span>Geographic Identity</span>
+  </div>
+
+  <div class="slide-body" style="justify-content:space-between;">
+    <div>
+      <span class="label-tag-dk">Where we're from. Where we're going.</span>
+      <div class="display-lg-dk" style="font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.0;max-width:700px;">Africa-first.<br>Globally scalable.</div>
+    </div>
+
+    <div class="grid-2" style="margin-top:48px;gap:40px;">
+      <div>
+        <div style="font-family:var(--f-ui);font-size:0.65rem;color:#64748B;line-height:1.8;margin-bottom:24px;">Wowzi is built for emerging markets — starting in Africa. This is not a qualifier or a niche. It is the product's strategic advantage. Real cities, real creators, real infrastructure.</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <span style="padding:6px 16px;border-radius:100px;border:1px solid #E2E8F0;background:white;font-family:var(--f-ui);font-size:0.62rem;color:#475569;">Nairobi</span>
+          <span style="padding:6px 16px;border-radius:100px;border:1px solid #E2E8F0;background:white;font-family:var(--f-ui);font-size:0.62rem;color:#475569;">Lagos</span>
+          <span style="padding:6px 16px;border-radius:100px;border:1px solid #E2E8F0;background:white;font-family:var(--f-ui);font-size:0.62rem;color:#475569;">Accra</span>
+          <span style="padding:6px 16px;border-radius:100px;border:1px solid #E2E8F0;background:white;font-family:var(--f-ui);font-size:0.62rem;color:#475569;">Johannesburg</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:18px 20px;">
+          <div style="font-family:var(--f-ui);font-size:0.6rem;font-weight:700;color:#15803D;margin-bottom:6px;">✓ Do</div>
+          <div style="font-family:var(--f-ui);font-size:0.65rem;color:#475569;line-height:1.6;">Name specific cities. Use real creator payouts in KSh, NGN, GHS. Design mobile-first by default.</div>
+        </div>
+        <div style="background:#FFF1F2;border:1px solid #FECDD3;border-radius:12px;padding:18px 20px;">
+          <div style="font-family:var(--f-ui);font-size:0.6rem;font-weight:700;color:#BE123C;margin-bottom:6px;">✕ Don't</div>
+          <div style="font-family:var(--f-ui);font-size:0.65rem;color:#475569;line-height:1.6;">Say "across Africa" without context. Use generic stock photography. Design desktop-first and adapt down.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-bottom" style="color:#94A3B8;">
+    <span>Wowzi Brand Guidelines V.1</span>
+    <span>07 / 14</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     08 · COLOUR — OVERVIEW — dark
+════════════════════════════════════════ -->
+<section class="slide bg-light grid-lines-light" id="s08">
+  <div class="slide-top" style="color:#0d1c4a;">
+    <span>02 — Colour System</span>
+    <span></span>
+    <span>Overview</span>
+  </div>
+
+  <div class="slide-body">
+    <div style="margin-bottom:40px;">
+      <span class="label-tag-dk">One system. Three altitudes.</span>
+      <div class="display-md-dk" style="font-size:2.8rem;">Cool family.<br>Distinct hierarchy.</div>
+    </div>
+
+    <!-- Three product colour hero blocks side-by-side on white -->
+    <div class="grid-3" style="gap:20px;margin-bottom:32px;">
+      <!-- Pro — solid navy, no gradient, pops hard on light bg -->
+      <div style="background:white;border:1px solid #E2E8F0;border-radius:20px;overflow:hidden;">
+        <div style="height:220px;background:#0d1c4a;display:flex;align-items:flex-end;padding:20px 22px;box-shadow:inset 0 -40px 60px rgba(0,0,0,0.2);">
+          <div style="font-family:var(--f-d);font-weight:800;font-size:0.85rem;color:white;">Get started →</div>
+        </div>
+        <div style="padding:18px 20px;">
+          <div style="font-family:var(--f-ui);font-size:0.52rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#94A3B8;margin-bottom:4px;">Wowzi Pro</div>
+          <div style="font-family:var(--f-d);font-weight:800;font-size:1rem;color:#0d1c4a;margin-bottom:3px;">Pro Navy</div>
+          <div style="font-family:var(--f-mono);font-size:0.58rem;color:#64748B;">#0d1c4a — Solid. Still. The anchor.</div>
+          <div style="height:4px;border-radius:2px;background:#0d1c4a;margin-top:12px;"></div>
+        </div>
+      </div>
+      <!-- Launch — gradient -->
+      <div style="background:white;border:1px solid #E2E8F0;border-radius:20px;overflow:hidden;">
+        <div style="height:220px;background:linear-gradient(135deg,#3B82F6,#14B8A6);display:flex;align-items:flex-end;padding:20px 22px;">
+          <div style="font-family:var(--f-d);font-weight:800;font-size:0.85rem;color:white;">Launch now →</div>
+        </div>
+        <div style="padding:18px 20px;">
+          <div style="font-family:var(--f-ui);font-size:0.52rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#94A3B8;margin-bottom:4px;">Wowzi Launch</div>
+          <div style="font-family:var(--f-d);font-weight:800;font-size:1rem;color:#0d1c4a;margin-bottom:3px;">Sky → Teal</div>
+          <div style="font-family:var(--f-mono);font-size:0.58rem;color:#64748B;">#3B82F6 → #14B8A6 — Momentum. Moving.</div>
+          <div style="height:4px;border-radius:2px;background:linear-gradient(90deg,#3B82F6,#14B8A6);margin-top:12px;"></div>
+        </div>
+      </div>
+      <!-- Create — gradient -->
+      <div style="background:white;border:1px solid #E2E8F0;border-radius:20px;overflow:hidden;">
+        <div style="height:220px;background:#139AF3;display:flex;align-items:flex-end;padding:20px 22px;">
+          <div style="font-family:var(--f-d);font-weight:800;font-size:0.85rem;color:white;">Join free →</div>
+        </div>
+        <div style="padding:18px 20px;">
+          <div style="font-family:var(--f-ui);font-size:0.52rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#94A3B8;margin-bottom:4px;">Wowzi Create</div>
+          <div style="font-family:var(--f-d);font-weight:800;font-size:1rem;color:#0d1c4a;margin-bottom:3px;">Sky → Teal</div>
+          <div style="font-family:var(--f-mono);font-size:0.58rem;color:#64748B;">#139AF3 Sky — Light. Bright. Creator-first.</div>
+          <div style="height:4px;border-radius:2px;background:#139AF3;margin-top:12px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full spectrum strip -->
+    <div style="height:12px;border-radius:6px;overflow:hidden;display:flex;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+      <div style="flex:2;background:#0d1c4a;"></div>
+      <div style="flex:1;background:#1550B8;"></div>
+      <div style="flex:1;background:#1D4ED8;"></div>
+      <div style="flex:1;background:#3B82F6;"></div>
+      <div style="flex:1;background:#0EA5E9;"></div>
+      <div style="flex:1;background:#139AF3;"></div>
+      <div style="flex:1;background:#06B1C4;"></div>
+    </div>
+    <div style="font-family:var(--f-ui);font-size:0.55rem;color:#94A3B8;letter-spacing:0.1em;text-transform:uppercase;margin-top:8px;">Full cool spectrum · Pro Navy → Launch/Create Blue → Shared Teal</div>
+  </div>
+
+  <div class="slide-bottom" style="color:#94A3B8;">
+    <span>Wowzi Brand Guidelines V.1</span>
+    <span>08 / 14</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     09 · COLOUR — WOWZI PRO — light
+════════════════════════════════════════ -->
+<section class="slide bg-light grid-lines-light" id="s09">
+  <div class="slide-top" style="color:#0d1c4a;">
+    <span>02 — Colour System</span>
+    <span></span>
+    <span>Wowzi Pro</span>
+  </div>
+
+  <div class="slide-body">
+    <!-- Full-width section heading above the grid -->
+    <div style="margin-bottom:28px;">
+      <span class="label-tag-dk">Enterprise · Command Layer</span>
+      <div class="display-md-dk" style="font-size:2rem;">Navy depth.<br>Teal precision.</div>
+    </div>
+
+    <!-- Grid: hero block (left) aligned flush with scale (right) -->
+    <div style="display:grid;grid-template-columns:1fr 2.2fr;gap:48px;align-items:start;" class="col-product-layout">
+      <!-- Left: ONLY colour blocks, no heading text here -->
+      <div>
+        <!-- Primary colour block -->
+        <div style="height:180px;background:#0d1c4a;border-radius:20px;margin-bottom:12px;box-shadow:0 20px 48px rgba(13,28,74,0.2);display:flex;align-items:flex-end;padding:18px 20px;">
+          <div style="font-family:var(--f-d);font-weight:800;font-size:0.85rem;color:white;">Get started →</div>
+        </div>
+        <div style="font-family:var(--f-mono);font-size:0.6rem;color:#64748B;">#0d1c4a — Pro Navy</div>
+        <div style="font-family:var(--f-d);font-weight:700;font-size:0.78rem;color:#0d1c4a;margin-top:3px;">--pro-navy · Primary</div>
+
+        <!-- Gradient strip -->
+        <div style="margin-top:16px;height:44px;border-radius:12px;background:linear-gradient(90deg,#0d1c4a,#1D64D8);box-shadow:0 8px 24px rgba(13,28,74,0.15);"></div>
+        <div style="font-family:var(--f-mono);font-size:0.55rem;color:#94A3B8;margin-top:6px;">#0d1c4a → #1D64D8 · Pro Gradient</div>
+      </div>
+
+      <!-- Right: Eucalyptus-style scale aligned flush with top of hero block -->
+      <div>
+        <div style="font-family:var(--f-ui);font-size:0.58rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#94A3B8;margin-bottom:16px;">Pro Blue · Full Tonal Scale</div>
+
+        <div class="scale-row" style="margin-bottom:28px;">
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:72px;background:#EFF6FF;border:1px solid #E2E8F0;"></div>
+            <div class="swatch-num">50</div>
+            <div class="swatch-hex">EFF6FF</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:72px;background:#DBEAFE;"></div>
+            <div class="swatch-num">100</div>
+            <div class="swatch-hex">DBEAFE</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:72px;background:#BFDBFE;"></div>
+            <div class="swatch-num">200</div>
+            <div class="swatch-hex">BFDBFE</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:72px;background:#93C5FD;"></div>
+            <div class="swatch-num">300</div>
+            <div class="swatch-hex">93C5FD</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:72px;background:#60A5FA;"></div>
+            <div class="swatch-num">400</div>
+            <div class="swatch-hex">60A5FA</div>
+          </div>
+          <div class="swatch-item" style="position:relative;">
+            <div class="swatch-color" style="height:72px;background:#3B82F6;border-radius:10px;"></div>
+            <div style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-family:var(--f-ui);font-size:0.42rem;font-weight:700;color:#3B82F6;white-space:nowrap;">LAUNCH</div>
+            <div class="swatch-num">500</div>
+            <div class="swatch-hex">3B82F6</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:72px;background:#2563EB;"></div>
+            <div class="swatch-num">600</div>
+            <div class="swatch-hex">2563EB</div>
+          </div>
+          
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:72px;background:#1550B8;"></div>
+            <div class="swatch-num">800</div>
+            <div class="swatch-hex">1550B8</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:72px;background:#1E3A8A;"></div>
+            <div class="swatch-num">900</div>
+            <div class="swatch-hex">1E3A8A</div>
+          </div>
+          <div class="swatch-item" style="position:relative;">
+            <div class="swatch-color" style="height:72px;background:#0d1c4a;"></div>
+            <div style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-family:var(--f-ui);font-size:0.42rem;font-weight:700;color:#0d1c4a;white-space:nowrap;">PRO NAVY</div>
+            <div class="swatch-num">950</div>
+            <div class="swatch-hex">0d1c4a</div>
+          </div>
+        </div>
+
+        <!-- Key tokens -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="sw-row" style="border:none;border-bottom:1px solid #E9EFF6;">
+            <div class="sw-dot" style="background:#0d1c4a;"></div>
+            <div class="sw-name">Pro Navy</div>
+            <div class="sw-hex-dk">#0d1c4a</div>
+            <div class="sw-use-dk">Primary · CTAs · Dark bg</div>
+          </div>
+          <div class="sw-row" style="border:none;border-bottom:1px solid #E9EFF6;">
+            <div class="sw-dot" style="background:#1550B8;"></div>
+            <div class="sw-name">Navy Mid</div>
+            <div class="sw-hex-dk">#1550B8</div>
+            <div class="sw-use-dk">Hover · Active states</div>
+          </div>
+          <div class="sw-row" style="border:none;border-bottom:1px solid #E9EFF6;">
+            <div class="sw-dot" style="background:#1D64D8;"></div>
+            <div class="sw-name">Navy Light</div>
+            <div class="sw-hex-dk">#1D64D8</div>
+            <div class="sw-use-dk">Links · Progress</div>
+          </div>
+          <div class="sw-row" style="border:none;">
+            <div class="sw-dot" style="background:#14B8A6;"></div>
+            <div class="sw-name">Teal Accent</div>
+            <div class="sw-hex-dk">#14B8A6</div>
+            <div class="sw-use-dk">Data highlight · Gradient end</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-bottom" style="color:#94A3B8;">
+    <span>Wowzi Brand Guidelines V.1</span>
+    <span>09 / 14</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     10 · COLOUR — WOWZI LAUNCH — light
+════════════════════════════════════════ -->
+<section class="slide bg-light grid-lines-light" id="s10">
+  <div class="slide-top" style="color:#0d1c4a;">
+    <span>02 — Colour System</span>
+    <span></span>
+    <span>Wowzi Launch</span>
+  </div>
+
+  <div class="slide-body">
+    <!-- Full-width section heading above the grid -->
+    <div style="margin-bottom:28px;">
+      <span class="label-tag-dk">SME &amp; Brand · Activation Layer</span>
+      <div class="display-md-dk" style="font-size:2rem;">Speed<br>and energy.</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 2.2fr;gap:48px;align-items:start;" class="col-product-layout">
+      <!-- Left: ONLY colour blocks -->
+      <div>
+        <!-- Primary gradient block -->
+        <div style="height:180px;background:linear-gradient(135deg,#3B82F6,#14B8A6);border-radius:20px;margin-bottom:12px;box-shadow:0 20px 48px rgba(59,130,246,0.15);display:flex;align-items:flex-end;padding:18px 20px;">
+          <div style="font-family:var(--f-d);font-weight:800;font-size:0.85rem;color:white;">Launch now →</div>
+        </div>
+        <div style="font-family:var(--f-mono);font-size:0.6rem;color:#64748B;">#3B82F6 → #14B8A6</div>
+        <div style="font-family:var(--f-d);font-weight:700;font-size:0.78rem;color:#0d1c4a;margin-top:3px;">--launch-gradient · Always 135°</div>
+        <div style="margin-top:10px;font-family:var(--f-ui);font-size:0.62rem;color:#94A3B8;line-height:1.5;">Always in this direction. Never reversed. Never on dark surfaces.</div>
+      </div>
+
+      <!-- Right: Two scales (blue + teal) -->
+      <div>
+        <div style="font-family:var(--f-ui);font-size:0.58rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#94A3B8;margin-bottom:16px;">Launch Blue · Tonal Scale</div>
+
+        <div class="scale-row" style="margin-bottom:8px;">
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:60px;background:#EFF6FF;border:1px solid #E2E8F0;"></div>
+            <div class="swatch-num">50</div>
+            <div class="swatch-hex">EFF6FF</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:60px;background:#DBEAFE;"></div>
+            <div class="swatch-num">100</div>
+            <div class="swatch-hex">DBEAFE</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:60px;background:#BFDBFE;"></div>
+            <div class="swatch-num">200</div>
+            <div class="swatch-hex">BFDBFE</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:60px;background:#93C5FD;"></div>
+            <div class="swatch-num">300</div>
+            <div class="swatch-hex">93C5FD</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:60px;background:#60A5FA;"></div>
+            <div class="swatch-num">400</div>
+            <div class="swatch-hex">60A5FA</div>
+          </div>
+          <div class="swatch-item" style="position:relative;">
+            <div class="swatch-color" style="height:60px;background:#3B82F6;"></div>
+            <div style="position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-family:var(--f-ui);font-size:0.42rem;font-weight:700;color:#3B82F6;white-space:nowrap;">PRIMARY</div>
+            <div class="swatch-num">500</div>
+            <div class="swatch-hex">3B82F6</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:60px;background:#2563EB;"></div>
+            <div class="swatch-num">600</div>
+            <div class="swatch-hex">2563EB</div>
+          </div>
+          
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:60px;background:#1E3A8A;"></div>
+            <div class="swatch-num">900</div>
+            <div class="swatch-hex">1E3A8A</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:60px;background:#172554;"></div>
+            <div class="swatch-num">950</div>
+            <div class="swatch-hex">172554</div>
+          </div>
+        </div>
+
+        <div style="font-family:var(--f-ui);font-size:0.58rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#94A3B8;margin-bottom:10px;margin-top:20px;">Teal Accent · Gradient End</div>
+        <!-- Teal scale mini (just key tokens) -->
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:20px;">
+          <div class="swatch-item"><div class="swatch-color" style="height:48px;background:#F0FDFA;border:1px solid #E2E8F0;"></div><div class="swatch-num">50</div><div class="swatch-hex">F0FDFA</div></div>
+          <div class="swatch-item"><div class="swatch-color" style="height:48px;background:#CCFBF1;"></div><div class="swatch-num">100</div><div class="swatch-hex">CCFBF1</div></div>
+          <div class="swatch-item"><div class="swatch-color" style="height:48px;background:#99F6E4;"></div><div class="swatch-num">200</div><div class="swatch-hex">99F6E4</div></div>
+          <div class="swatch-item"><div class="swatch-color" style="height:48px;background:#5EEAD4;"></div><div class="swatch-num">300</div><div class="swatch-hex">5EEAD4</div></div>
+          <div class="swatch-item"><div class="swatch-color" style="height:48px;background:#2DD4BF;"></div><div class="swatch-num">400</div><div class="swatch-hex">2DD4BF</div></div>
+          <div class="swatch-item" style="position:relative;"><div class="swatch-color" style="height:48px;background:#14B8A6;"></div><div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-family:var(--f-ui);font-size:0.4rem;font-weight:700;color:#0F766E;white-space:nowrap;">END</div><div class="swatch-num">500</div><div class="swatch-hex">14B8A6</div></div>
+          <div class="swatch-item"><div class="swatch-color" style="height:48px;background:#0F766E;"></div><div class="swatch-num">700</div><div class="swatch-hex">0F766E</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-bottom" style="color:#94A3B8;">
+    <span>Wowzi Brand Guidelines V.1</span>
+    <span>10 / 14</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     11 · COLOUR — WOWZI CREATE — light
+════════════════════════════════════════ -->
+<section class="slide bg-light grid-lines-light" id="s11">
+  <div class="slide-top" style="color:#0d1c4a;">
+    <span>02 — Colour System</span>
+    <span></span>
+    <span>Wowzi Create</span>
+  </div>
+
+  <div class="slide-body">
+    <!-- Full-width section heading above the grid -->
+    <div style="margin-bottom:28px;">
+      <span class="label-tag-dk">Creator · Work &amp; Payout Layer</span>
+      <div class="display-md-dk" style="font-size:2rem;">Airy<br>and human.</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 2.2fr;gap:48px;align-items:start;" class="col-product-layout">
+      <!-- Left: ONLY colour blocks -->
+      <div>
+        <!-- Primary gradient block -->
+        <div style="height:180px;background:#139AF3;border-radius:20px;margin-bottom:12px;box-shadow:0 20px 48px rgba(19,154,243,0.20);display:flex;align-items:flex-end;padding:18px 20px;">
+          <div style="font-family:var(--f-d);font-weight:800;font-size:0.85rem;color:white;">Join free →</div>
+        </div>
+        <div style="font-family:var(--f-mono);font-size:0.6rem;color:#64748B;">#139AF3 Create Sky</div>
+        <div style="font-family:var(--f-d);font-weight:700;font-size:0.78rem;color:#0d1c4a;margin-top:3px;">--create-gradient · Solid sky</div>
+        <div style="margin-top:10px;font-family:var(--f-ui);font-size:0.62rem;color:#94A3B8;line-height:1.5;">Solid sky #139AF3 everywhere — no gradient. Always #FFFFFF text.</div>
+      </div>
+
+      <!-- Right: Eucalyptus cyan scale -->
+      <div>
+        <div style="font-family:var(--f-ui);font-size:0.58rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#94A3B8;margin-bottom:16px;">Create Cyan · Full Tonal Scale</div>
+
+        <div class="scale-row" style="margin-bottom:28px;">
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:72px;background:#ECFEFF;border:1px solid #E2E8F0;"></div>
+            <div class="swatch-num">50</div>
+            <div class="swatch-hex">ECFEFF</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:72px;background:#CFFAFE;"></div>
+            <div class="swatch-num">100</div>
+            <div class="swatch-hex">CFFAFE</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:72px;background:#A5F3FC;"></div>
+            <div class="swatch-num">200</div>
+            <div class="swatch-hex">A5F3FC</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:72px;background:#67E8F9;"></div>
+            <div class="swatch-num">300</div>
+            <div class="swatch-hex">67E8F9</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:72px;background:#22D3EE;"></div>
+            <div class="swatch-num">400</div>
+            <div class="swatch-hex">22D3EE</div>
+          </div>
+          <div class="swatch-item" style="position:relative;">
+            <div class="swatch-color" style="height:72px;background:#0EA5E9;"></div>
+            <div style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-family:var(--f-ui);font-size:0.42rem;font-weight:700;color:#0891B2;white-space:nowrap;">PRIMARY</div>
+            <div class="swatch-num">500</div>
+            <div class="swatch-hex">06B6D4</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:72px;background:#0891B2;"></div>
+            <div class="swatch-num">600</div>
+            <div class="swatch-hex">0891B2</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:72px;background:#0E7490;"></div>
+            <div class="swatch-num">700</div>
+            <div class="swatch-hex">0E7490</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:72px;background:#155E75;"></div>
+            <div class="swatch-num">800</div>
+            <div class="swatch-hex">155E75</div>
+          </div>
+          <div class="swatch-item">
+            <div class="swatch-color" style="height:72px;background:#164E63;"></div>
+            <div class="swatch-num">900</div>
+            <div class="swatch-hex">164E63</div>
+          </div>
+          <div class="swatch-item" style="position:relative;">
+            <div class="swatch-color" style="height:72px;background:#0C4A6E;"></div>
+            <div style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-family:var(--f-ui);font-size:0.4rem;font-weight:700;color:#0C4A6E;white-space:nowrap;">DEEP OCEAN</div>
+            <div class="swatch-num">950</div>
+            <div class="swatch-hex">0C4A6E</div>
+          </div>
+        </div>
+
+        <!-- Key tokens -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="sw-row" style="border:none;border-bottom:1px solid #E9EFF6;">
+            <div class="sw-dot" style="background:#0EA5E9;"></div>
+            <div class="sw-name">Create Blue</div>
+            <div class="sw-hex-dk">#0EA5E9</div>
+            <div class="sw-use-dk">Primary · --create-blue</div>
+          </div>
+          <div class="sw-row" style="border:none;border-bottom:1px solid #E9EFF6;">
+            <div class="sw-dot" style="background:#06B1C4;"></div>
+            <div class="sw-name">Create Teal</div>
+            <div class="sw-hex-dk">#06B1C4</div>
+            <div class="sw-use-dk">Gradient end · Teal anchor</div>
+          </div>
+          <div class="sw-row" style="border:none;border-bottom:1px solid #E9EFF6;">
+            <div class="sw-dot" style="background:#0284C7;"></div>
+            <div class="sw-name">Sky Dark</div>
+            <div class="sw-hex-dk">#0284C7</div>
+            <div class="sw-use-dk">Button hover</div>
+          </div>
+          <div class="sw-row" style="border:none;">
+            <div class="sw-dot" style="background:#F0F9FF;border:1px solid #BAE6FD;"></div>
+            <div class="sw-name">Sky Surface</div>
+            <div class="sw-hex-dk">#F0F9FF</div>
+            <div class="sw-use-dk">Hero bg · Section tint</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-bottom" style="color:#94A3B8;">
+    <span>Wowzi Brand Guidelines V.1</span>
+    <span>11 / 14</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     12 · COLOUR REFERENCE — all three scales — light
+════════════════════════════════════════ -->
+<section class="slide bg-light grid-lines-light" id="s12">
+  <div class="slide-top" style="color:#0d1c4a;">
+    <span>02 — Colour System</span>
+    <span></span>
+    <span>Colour Reference</span>
+  </div>
+
+  <div class="slide-body" style="justify-content:center;">
+    <div style="margin-bottom:40px;">
+      <span class="label-tag-dk">Complete palette · Three product families</span>
+      <div class="display-sm-dk" style="font-size:1.8rem;">Every approved<br>colour. One page.</div>
+    </div>
+
+    <!-- Pro scale -->
+    <div style="margin-bottom:32px;">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:12px;">
+        <div style="width:8px;height:8px;border-radius:50%;background:#0d1c4a;"></div>
+        <div style="font-family:var(--f-ui);font-size:0.6rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#0d1c4a;">Wowzi Pro · Blue</div>
+        <div style="flex:1;height:1px;background:#E2E8F0;"></div>
+        <div style="font-family:var(--f-mono);font-size:0.52rem;color:#94A3B8;">EFF6FF → 0d1c4a</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(11,1fr);gap:6px;">
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#EFF6FF;border:1px solid #E2E8F0;"></div><div class="swatch-num">50</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#DBEAFE;"></div><div class="swatch-num">100</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#BFDBFE;"></div><div class="swatch-num">200</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#93C5FD;"></div><div class="swatch-num">300</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#60A5FA;"></div><div class="swatch-num">400</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#0EA5E9;"></div><div class="swatch-num">500</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#2563EB;"></div><div class="swatch-num">600</div></div>
+        </div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#1550B8;"></div><div class="swatch-num">800</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#1E3A8A;"></div><d<div class="swatch-num">950</div></div>
+      </div>
+    </div>
+
+    <!-- Launch scale -->
+    <div style="margin-bottom:32px;">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:12px;">
+        <div style="width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#3B82F6,#14B8A6);"></div>
+        <div style="font-family:var(--f-ui);font-size:0.6rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#3B82F6;">Wowzi Launch · Sky → Teal</div>
+        <div style="flex:1;height:1px;background:#E2E8F0;"></div>
+        <div style="font-family:var(--f-mono);font-size:0.52rem;color:#94A3B8;">3B82F6 → 14B8A6</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(11,1fr);gap:6px;">
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#EFF6FF;border:1px solid #E2E8F0;"></div><div class="swatch-num">50</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#DBEAFE;"></div><div class="swatch-num">100</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#BFDBFE;"></div><div class="swatch-num">200</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#93C5FD;"></div><div class="swatch-num">300</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#60A5FA;"></div><div class="swatch-num">400</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#0EA5E9;"></div><div class="swatch-num">500</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#06B1C4;"></div><div class="swatch-num">—</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#2DD4BF;"></div><div class="swatch-num">—</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#14B8A6;"></div><div class="swatch-num">500</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#0F766E;"></div><div class="swatch-num">700</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#134E4A;"></div><div class="swatch-num">900</div></div>
+      </div>
+    </div>
+
+    <!-- Create scale -->
+    <div>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:12px;">
+        <div style="width:8px;height:8px;border-radius:50%;background:#139AF3;"></div>
+        <div style="font-family:var(--f-ui);font-size:0.6rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#0891B2;">Wowzi Create · Cyan</div>
+        <div style="flex:1;height:1px;background:#E2E8F0;"></div>
+        <div style="font-family:var(--f-mono);font-size:0.52rem;color:#94A3B8;">ECFEFF → 0C4A6E</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(11,1fr);gap:6px;">
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#ECFEFF;border:1px solid #E2E8F0;"></div><div class="swatch-num">50</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#CFFAFE;"></div><div class="swatch-num">100</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#A5F3FC;"></div><div class="swatch-num">200</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#67E8F9;"></div><div class="swatch-num">300</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#22D3EE;"></div><div class="swatch-num">400</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#0EA5E9;"></div><div class="swatch-num">500</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#0891B2;"></div><div class="swatch-num">600</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#0E7490;"></div><div class="swatch-num">700</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#155E75;"></div><div class="swatch-num">800</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#164E63;"></div><div class="swatch-num">900</div></div>
+        <div class="swatch-item"><div class="swatch-color" style="height:52px;background:#0C4A6E;"></div><div class="swatch-num">950</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-bottom" style="color:#94A3B8;">
+    <span>Wowzi Brand Guidelines V.1</span>
+    <span>12 / 14</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     13 · TYPOGRAPHY — light
+════════════════════════════════════════ -->
+<section class="slide bg-light grid-lines-light" id="s13">
+  <div class="slide-top" style="color:#0d1c4a;">
+    <span>03 — Typography</span>
+    <span></span>
+    <span>Figtree + Inter</span>
+  </div>
+
+  <div class="slide-body" style="justify-content:space-between;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;">
+      <!-- Left: specimen -->
+      <div>
+        <span class="label-tag-dk">The active Wowzi type system</span>
+        <div style="font-family:'Figtree',sans-serif;font-weight:800;font-size:clamp(3rem,6vw,5rem);line-height:0.95;letter-spacing:-0.04em;color:#0d1c4a;margin-bottom:24px;">Figtree<br>+ Inter.</div>
+        <div style="font-family:'Inter',sans-serif;font-weight:400;font-size:0.9rem;color:#64748B;line-height:1.75;max-width:380px;margin-bottom:24px;">Two typefaces. One voice. Figtree's rounded geometry is warm and modern without being playful. Inter is the gold standard for UI legibility at every scale.</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <span style="padding:6px 16px;border:1px solid #E2E8F0;border-radius:100px;font-family:'Figtree',sans-serif;font-size:0.65rem;color:#0d1c4a;background:white;">Figtree · Headings</span>
+          <span style="padding:6px 16px;border:1px solid #E2E8F0;border-radius:100px;font-family:'Inter',sans-serif;font-size:0.65rem;color:#475569;background:white;">Inter · Body &amp; UI</span>
+          <span style="padding:6px 16px;border:1px solid #E2E8F0;border-radius:100px;font-family:'DM Mono',monospace;font-size:0.65rem;color:#64748B;background:white;">DM Mono · Code</span>
+        </div>
+      </div>
+      <!-- Right: scale -->
+      <div>
+        <div style="font-family:var(--f-ui);font-size:0.58rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#94A3B8;margin-bottom:20px;">Type Scale</div>
+        <div style="display:flex;flex-direction:column;gap:0;">
+          <div style="padding:12px 0;border-bottom:1px solid #E9EFF6;display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-family:'Figtree',sans-serif;font-weight:800;font-size:2.2rem;letter-spacing:-0.03em;color:#0d1c4a;">Creator campaigns.</span>
+            <span style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#94A3B8;">D1 · 2.2rem · 800</span>
+          </div>
+          <div style="padding:10px 0;border-bottom:1px solid #E9EFF6;display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-family:'Figtree',sans-serif;font-weight:800;font-size:1.7rem;letter-spacing:-0.025em;color:#0d1c4a;">Three products.</span>
+            <span style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#94A3B8;">H1 · 1.7rem · 800</span>
+          </div>
+          <div style="padding:10px 0;border-bottom:1px solid #E9EFF6;display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-family:'Figtree',sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-0.02em;color:#0d1c4a;">Intelligence at scale.</span>
+            <span style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#94A3B8;">H2 · 1.3rem · 700</span>
+          </div>
+          <div style="padding:10px 0;border-bottom:1px solid #E9EFF6;display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-family:'Figtree',sans-serif;font-weight:600;font-size:1rem;color:#0d1c4a;">Campaign performance report</span>
+            <span style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#94A3B8;">H3 · 1rem · 600</span>
+          </div>
+          <div style="padding:10px 0;border-bottom:1px solid #E9EFF6;display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-family:'Inter',sans-serif;font-weight:400;font-size:0.875rem;color:#64748B;">Connect with 181,000 verified African creators.</span>
+            <span style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#94A3B8;">Body · .875rem · 400</span>
+          </div>
+          <div style="padding:10px 0;display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="font-family:'Inter',sans-serif;font-weight:500;font-size:0.75rem;color:#94A3B8;letter-spacing:0.01em;">Campaign status · 12 active</span>
+            <span style="font-family:'DM Mono',monospace;font-size:0.52rem;color:#94A3B8;">Caption · .75rem · 500</span>
+          </div>
+        </div>
+
+        <!-- Weights & rules -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;">
+          <div style="padding:14px 16px;border:1px solid #E2E8F0;border-radius:10px;background:white;">
+            <div style="font-family:var(--f-ui);font-size:0.52rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#94A3B8;margin-bottom:6px;">Figtree weights</div>
+            <div style="font-family:var(--f-ui);font-size:0.65rem;color:#475569;line-height:1.6;">800 display · 700 H1–H2 · 600 H3</div>
+          </div>
+          <div style="padding:14px 16px;border:1px solid #E2E8F0;border-radius:10px;background:white;">
+            <div style="font-family:var(--f-ui);font-size:0.52rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#94A3B8;margin-bottom:6px;">Inter weights</div>
+            <div style="font-family:var(--f-ui);font-size:0.65rem;color:#475569;line-height:1.6;">400 body · 500 labels · 600 buttons</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-bottom" style="color:#94A3B8;">
+    <span>Wowzi Brand Guidelines V.1</span>
+    <span>13 / 14</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     14 · LOGO — dark navy
+════════════════════════════════════════ -->
+<section class="slide bg-navy grid-lines" id="s14" style="background:linear-gradient(145deg,#060E1E 0%,#0d1c4a 100%);">
+  <div class="slide-top" style="color:white;">
+    <span>04 — Logo System</span>
+    <span></span>
+    <span>The Wowzi Mark</span>
+  </div>
+
+  <div class="slide-body">
+    <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:64px;align-items:start;">
+      <!-- Left: logo variants -->
+      <div>
+        <span class="label-tag">The mark and wordmark</span>
+        <div class="display-sm" style="font-size:1.8rem;margin-bottom:32px;">One icon.<br>Three approved variants.</div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <!-- Dark primary — white icon on navy -->
+          <div style="background:#0D1C4A;border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px 36px;display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:20px;">
+              <div style="flex-shrink:0;"><svg width="80" height="80" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M50.6123 20.7674C52.0341 19.9208 53.873 20.387 54.7197 21.8088L62.6375 35.1051L66.1593 20.0359C66.4374 18.8459 67.4103 17.944 68.618 17.7569C69.8257 17.5697 71.026 18.1348 71.6512 19.1848L79.5691 32.4811L83.0908 17.4119C83.4674 15.8005 85.079 14.7995 86.6903 15.1761C88.3017 15.5527 89.3027 17.1643 88.9261 18.7756L83.7135 41.0794C83.4354 42.2694 82.4625 43.1712 81.2548 43.3584C80.0471 43.5455 78.8468 42.9805 78.2216 41.9305L70.3037 28.6342L66.782 43.7034C66.5038 44.8934 65.5309 45.7952 64.3232 45.9824C63.1155 46.1696 61.9152 45.6045 61.29 44.5545L49.5709 24.8748C48.7243 23.453 49.1905 21.6141 50.6123 20.7674Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M133.275 44.5495C134.309 45.8413 134.1 47.7269 132.808 48.761L120.727 58.432L136.137 59.8481C137.354 59.96 138.381 60.7997 138.733 61.9701C139.084 63.1406 138.69 64.4072 137.736 65.1709L125.654 74.8419L141.065 76.258C142.713 76.4095 143.926 77.8681 143.774 79.5159C143.623 81.1637 142.164 82.3768 140.516 82.2254L117.708 80.1294C116.491 80.0176 115.464 79.1778 115.112 78.0074C114.761 76.8369 115.155 75.5703 116.109 74.8066L128.191 65.1356L112.78 63.7195C111.563 63.6076 110.536 62.7679 110.185 61.5975C109.833 60.427 110.228 59.1604 111.182 58.3967L129.063 44.0828C130.355 43.0487 132.241 43.2576 133.275 44.5495Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M110.98 30.0691C107.458 27.2171 102.28 27.7606 99.417 31.2967C96.5536 34.8327 97.0984 40.0101 100.62 42.8621C104.152 45.7216 109.354 45.183 112.21 41.6562C115.066 38.1295 114.511 32.9286 110.98 30.0691ZM94.76 27.5255C99.7007 21.4241 108.65 20.4718 114.751 25.4121C120.842 30.3447 121.815 39.3168 116.867 45.4274C111.919 51.5381 102.94 52.4518 96.8491 47.5191C90.7484 42.5789 89.8192 33.6268 94.76 27.5255Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M139.125 94.8125C140.638 95.4831 141.321 97.2531 140.65 98.7659L133.404 115.111C132.932 116.176 131.885 116.871 130.72 116.892C129.555 116.913 128.483 116.257 127.972 115.21L118.621 96.0427L113.985 106.502C113.314 108.014 111.544 108.697 110.031 108.027C108.518 107.356 107.836 105.586 108.506 104.073L115.752 87.7284C116.224 86.6632 117.271 85.9683 118.436 85.947C119.601 85.9257 120.673 86.5817 121.184 87.629L130.535 106.796L135.172 96.3373C135.842 94.8245 137.612 94.1418 139.125 94.8125Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M121.672 130.772C120.562 131.999 118.667 132.093 117.44 130.983L101.157 116.247C99.9301 115.137 99.8355 113.242 100.946 112.015C102.056 110.788 103.951 110.694 105.178 111.804L121.461 126.539C122.688 127.65 122.783 129.545 121.672 130.772Z" fill="white"/><path opacity="0.7" fill-rule="evenodd" clip-rule="evenodd" d="M25.2674 80.6972C31.741 79.125 38.2032 83.0415 39.701 89.4448C41.4745 97.0271 45.4433 103.912 51.0662 109.196C55.6727 113.525 61.3994 116.79 68.0002 118.504C74.1437 120.099 80.3206 120.162 86.158 118.943C92.6771 117.581 99.0039 121.707 100.289 128.158C101.575 134.609 97.3317 140.943 90.8126 142.305C81.403 144.271 71.4453 144.16 61.6184 141.609C51.0534 138.866 41.8159 133.607 34.3982 126.637C25.3882 118.17 19.0782 107.196 16.2578 95.138C14.76 88.7347 18.7938 82.2693 25.2674 80.6972Z" fill="white"/><path opacity="0.7" fill-rule="evenodd" clip-rule="evenodd" d="M47.6994 36.6532C52.6921 40.9373 53.1851 48.4733 48.8006 53.4854C44.8654 57.9838 41.8443 63.4178 40.1397 69.5891C38.2675 76.3669 38.2284 83.1485 39.7011 89.4449C41.4747 97.0272 45.4435 103.912 51.0664 109.196C55.8587 113.699 56.0124 121.254 51.4096 126.07C46.8069 130.886 39.1907 131.14 34.3984 126.637C25.3884 118.17 19.0784 107.196 16.258 95.1381C13.9049 85.078 13.9826 74.2682 16.939 63.5652C19.629 53.8263 24.4302 45.1618 30.7204 37.9714C35.1049 32.9593 42.7067 32.3692 47.6994 36.6532Z" fill="white"/></svg></div>
+              <div>
+                <div style="font-family:var(--f-ui);font-size:0.72rem;font-weight:700;color:white;margin-bottom:4px;">Primary Mark</div>
+                <div style="font-family:var(--f-ui);font-size:0.55rem;color:rgba(255,255,255,0.35);letter-spacing:0.1em;text-transform:uppercase;">Dark background</div>
+              </div>
+            </div>
+            <div style="font-family:var(--f-mono);font-size:0.58rem;color:rgba(255,255,255,0.22);">--pro-navy &middot; white icon</div>
+          </div>
+          <!-- Light — teal/cyan icon on pale launch bg -->
+          <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:16px;padding:28px 36px;display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:20px;">
+              <div style="flex-shrink:0;"><svg width="80" height="80" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M50.6123 20.7674C52.0341 19.9208 53.873 20.387 54.7197 21.8088L62.6375 35.1051L66.1593 20.0359C66.4374 18.8459 67.4103 17.944 68.618 17.7569C69.8257 17.5697 71.026 18.1348 71.6512 19.1848L79.5691 32.4811L83.0908 17.4119C83.4674 15.8005 85.079 14.7995 86.6903 15.1761C88.3017 15.5527 89.3027 17.1643 88.9261 18.7756L83.7135 41.0794C83.4354 42.2694 82.4625 43.1712 81.2548 43.3584C80.0471 43.5455 78.8468 42.9805 78.2216 41.9305L70.3037 28.6342L66.782 43.7034C66.5038 44.8934 65.5309 45.7952 64.3232 45.9824C63.1155 46.1696 61.9152 45.6045 61.29 44.5545L49.5709 24.8748C48.7243 23.453 49.1905 21.6141 50.6123 20.7674Z" fill="#03DAC4"/><path fill-rule="evenodd" clip-rule="evenodd" d="M133.275 44.5495C134.309 45.8413 134.1 47.7269 132.808 48.761L120.727 58.432L136.137 59.8481C137.354 59.96 138.381 60.7997 138.733 61.9701C139.084 63.1406 138.69 64.4072 137.736 65.1709L125.654 74.8419L141.065 76.258C142.713 76.4095 143.926 77.8681 143.774 79.5159C143.623 81.1637 142.164 82.3768 140.516 82.2254L117.708 80.1294C116.491 80.0176 115.464 79.1778 115.112 78.0074C114.761 76.8369 115.155 75.5703 116.109 74.8066L128.191 65.1356L112.78 63.7195C111.563 63.6076 110.536 62.7679 110.185 61.5975C109.833 60.427 110.228 59.1604 111.182 58.3967L129.063 44.0828C130.355 43.0487 132.241 43.2576 133.275 44.5495Z" fill="#03DAC4"/><path fill-rule="evenodd" clip-rule="evenodd" d="M110.98 30.0691C107.458 27.2171 102.28 27.7606 99.417 31.2967C96.5536 34.8327 97.0984 40.0101 100.62 42.8621C104.152 45.7216 109.354 45.183 112.21 41.6562C115.066 38.1295 114.511 32.9286 110.98 30.0691ZM94.76 27.5255C99.7007 21.4241 108.65 20.4718 114.751 25.4121C120.842 30.3447 121.815 39.3168 116.867 45.4274C111.919 51.5381 102.94 52.4518 96.8491 47.5191C90.7484 42.5789 89.8192 33.6268 94.76 27.5255Z" fill="#03DAC4"/><path fill-rule="evenodd" clip-rule="evenodd" d="M139.125 94.8125C140.638 95.4831 141.321 97.2531 140.65 98.7659L133.404 115.111C132.932 116.176 131.885 116.871 130.72 116.892C129.555 116.913 128.483 116.257 127.972 115.21L118.621 96.0427L113.985 106.502C113.314 108.014 111.544 108.697 110.031 108.027C108.518 107.356 107.836 105.586 108.506 104.073L115.752 87.7284C116.224 86.6632 117.271 85.9683 118.436 85.947C119.601 85.9257 120.673 86.5817 121.184 87.629L130.535 106.796L135.172 96.3373C135.842 94.8245 137.612 94.1418 139.125 94.8125Z" fill="#03DAC4"/><path fill-rule="evenodd" clip-rule="evenodd" d="M121.672 130.772C120.562 131.999 118.667 132.093 117.44 130.983L101.157 116.247C99.9301 115.137 99.8355 113.242 100.946 112.015C102.056 110.788 103.951 110.694 105.178 111.804L121.461 126.539C122.688 127.65 122.783 129.545 121.672 130.772Z" fill="#03DAC4"/><path opacity="0.7" fill-rule="evenodd" clip-rule="evenodd" d="M25.2674 80.6972C31.741 79.125 38.2032 83.0415 39.701 89.4448C41.4745 97.0271 45.4433 103.912 51.0662 109.196C55.6727 113.525 61.3994 116.79 68.0002 118.504C74.1437 120.099 80.3206 120.162 86.158 118.943C92.6771 117.581 99.0039 121.707 100.289 128.158C101.575 134.609 97.3317 140.943 90.8126 142.305C81.403 144.271 71.4453 144.16 61.6184 141.609C51.0534 138.866 41.8159 133.607 34.3982 126.637C25.3882 118.17 19.0782 107.196 16.2578 95.138C14.76 88.7347 18.7938 82.2693 25.2674 80.6972Z" fill="#03DAC4"/><path opacity="0.7" fill-rule="evenodd" clip-rule="evenodd" d="M47.6994 36.6532C52.6921 40.9373 53.1851 48.4733 48.8006 53.4854C44.8654 57.9838 41.8443 63.4178 40.1397 69.5891C38.2675 76.3669 38.2284 83.1485 39.7011 89.4449C41.4747 97.0272 45.4435 103.912 51.0664 109.196C55.8587 113.699 56.0124 121.254 51.4096 126.07C46.8069 130.886 39.1907 131.14 34.3984 126.637C25.3884 118.17 19.0784 107.196 16.258 95.1381C13.9049 85.078 13.9826 74.2682 16.939 63.5652C19.629 53.8263 24.4302 45.1618 30.7204 37.9714C35.1049 32.9593 42.7067 32.3692 47.6994 36.6532Z" fill="#02CAF2"/></svg></div>
+              <div>
+                <div style="font-family:var(--f-ui);font-size:0.72rem;font-weight:700;color:#0D1C4A;margin-bottom:4px;">Launch Teal Mark</div>
+                <div style="font-family:var(--f-ui);font-size:0.55rem;color:rgba(13,28,74,0.4);letter-spacing:0.1em;text-transform:uppercase;">Light background</div>
+              </div>
+            </div>
+            <div style="font-family:var(--f-mono);font-size:0.58rem;color:rgba(13,28,74,0.3);">Launch-bg &middot; teal icon</div>
+          </div>
+          <!-- Gradient — white icon on launch-create gradient -->
+          <div style="background:linear-gradient(135deg,#3B82F6,#14B8A6);border-radius:16px;padding:28px 36px;display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:20px;">
+              <div style="flex-shrink:0;"><svg width="80" height="80" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M50.6123 20.7674C52.0341 19.9208 53.873 20.387 54.7197 21.8088L62.6375 35.1051L66.1593 20.0359C66.4374 18.8459 67.4103 17.944 68.618 17.7569C69.8257 17.5697 71.026 18.1348 71.6512 19.1848L79.5691 32.4811L83.0908 17.4119C83.4674 15.8005 85.079 14.7995 86.6903 15.1761C88.3017 15.5527 89.3027 17.1643 88.9261 18.7756L83.7135 41.0794C83.4354 42.2694 82.4625 43.1712 81.2548 43.3584C80.0471 43.5455 78.8468 42.9805 78.2216 41.9305L70.3037 28.6342L66.782 43.7034C66.5038 44.8934 65.5309 45.7952 64.3232 45.9824C63.1155 46.1696 61.9152 45.6045 61.29 44.5545L49.5709 24.8748C48.7243 23.453 49.1905 21.6141 50.6123 20.7674Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M133.275 44.5495C134.309 45.8413 134.1 47.7269 132.808 48.761L120.727 58.432L136.137 59.8481C137.354 59.96 138.381 60.7997 138.733 61.9701C139.084 63.1406 138.69 64.4072 137.736 65.1709L125.654 74.8419L141.065 76.258C142.713 76.4095 143.926 77.8681 143.774 79.5159C143.623 81.1637 142.164 82.3768 140.516 82.2254L117.708 80.1294C116.491 80.0176 115.464 79.1778 115.112 78.0074C114.761 76.8369 115.155 75.5703 116.109 74.8066L128.191 65.1356L112.78 63.7195C111.563 63.6076 110.536 62.7679 110.185 61.5975C109.833 60.427 110.228 59.1604 111.182 58.3967L129.063 44.0828C130.355 43.0487 132.241 43.2576 133.275 44.5495Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M110.98 30.0691C107.458 27.2171 102.28 27.7606 99.417 31.2967C96.5536 34.8327 97.0984 40.0101 100.62 42.8621C104.152 45.7216 109.354 45.183 112.21 41.6562C115.066 38.1295 114.511 32.9286 110.98 30.0691ZM94.76 27.5255C99.7007 21.4241 108.65 20.4718 114.751 25.4121C120.842 30.3447 121.815 39.3168 116.867 45.4274C111.919 51.5381 102.94 52.4518 96.8491 47.5191C90.7484 42.5789 89.8192 33.6268 94.76 27.5255Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M139.125 94.8125C140.638 95.4831 141.321 97.2531 140.65 98.7659L133.404 115.111C132.932 116.176 131.885 116.871 130.72 116.892C129.555 116.913 128.483 116.257 127.972 115.21L118.621 96.0427L113.985 106.502C113.314 108.014 111.544 108.697 110.031 108.027C108.518 107.356 107.836 105.586 108.506 104.073L115.752 87.7284C116.224 86.6632 117.271 85.9683 118.436 85.947C119.601 85.9257 120.673 86.5817 121.184 87.629L130.535 106.796L135.172 96.3373C135.842 94.8245 137.612 94.1418 139.125 94.8125Z" fill="white"/><path fill-rule="evenodd" clip-rule="evenodd" d="M121.672 130.772C120.562 131.999 118.667 132.093 117.44 130.983L101.157 116.247C99.9301 115.137 99.8355 113.242 100.946 112.015C102.056 110.788 103.951 110.694 105.178 111.804L121.461 126.539C122.688 127.65 122.783 129.545 121.672 130.772Z" fill="white"/><path opacity="0.7" fill-rule="evenodd" clip-rule="evenodd" d="M25.2674 80.6972C31.741 79.125 38.2032 83.0415 39.701 89.4448C41.4745 97.0271 45.4433 103.912 51.0662 109.196C55.6727 113.525 61.3994 116.79 68.0002 118.504C74.1437 120.099 80.3206 120.162 86.158 118.943C92.6771 117.581 99.0039 121.707 100.289 128.158C101.575 134.609 97.3317 140.943 90.8126 142.305C81.403 144.271 71.4453 144.16 61.6184 141.609C51.0534 138.866 41.8159 133.607 34.3982 126.637C25.3882 118.17 19.0782 107.196 16.2578 95.138C14.76 88.7347 18.7938 82.2693 25.2674 80.6972Z" fill="white"/><path opacity="0.7" fill-rule="evenodd" clip-rule="evenodd" d="M47.6994 36.6532C52.6921 40.9373 53.1851 48.4733 48.8006 53.4854C44.8654 57.9838 41.8443 63.4178 40.1397 69.5891C38.2675 76.3669 38.2284 83.1485 39.7011 89.4449C41.4747 97.0272 45.4435 103.912 51.0664 109.196C55.8587 113.699 56.0124 121.254 51.4096 126.07C46.8069 130.886 39.1907 131.14 34.3984 126.637C25.3884 118.17 19.0784 107.196 16.258 95.1381C13.9049 85.078 13.9826 74.2682 16.939 63.5652C19.629 53.8263 24.4302 45.1618 30.7204 37.9714C35.1049 32.9593 42.7067 32.3692 47.6994 36.6532Z" fill="white"/></svg></div>
+              <div>
+                <div style="font-family:var(--f-ui);font-size:0.72rem;font-weight:700;color:white;margin-bottom:4px;">Gradient Mark</div>
+                <div style="font-family:var(--f-ui);font-size:0.55rem;color:rgba(255,255,255,0.5);letter-spacing:0.1em;text-transform:uppercase;">Launch &rarr; Create</div>
+              </div>
+            </div>
+            <div style="font-family:var(--f-mono);font-size:0.58rem;color:rgba(255,255,255,0.35);">Blue-teal gradient &middot; white icon</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: rules -->
+      <div>
+        <div style="font-family:var(--f-ui);font-size:0.58rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:20px;">Usage Rules</div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
+            <div style="font-family:var(--f-d);font-weight:700;font-size:0.78rem;color:white;margin-bottom:6px;">Wordmark type</div>
+            <div style="font-family:var(--f-ui);font-size:0.65rem;color:rgba(255,255,255,0.45);line-height:1.6;">Figtree 800, letter-spacing −0.04em. Never altered.</div>
+          </div>
+          <div style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
+            <div style="font-family:var(--f-d);font-weight:700;font-size:0.78rem;color:white;margin-bottom:6px;">Clear space</div>
+            <div style="font-family:var(--f-ui);font-size:0.65rem;color:rgba(255,255,255,0.45);line-height:1.6;">Minimum clear space = cap height of the "W" on all sides.</div>
+          </div>
+          <div style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
+            <div style="font-family:var(--f-d);font-weight:700;font-size:0.78rem;color:white;margin-bottom:6px;">Minimum size</div>
+            <div style="font-family:var(--f-ui);font-size:0.65rem;color:rgba(255,255,255,0.45);line-height:1.6;">80px wide minimum for digital. Never render below legible size.</div>
+          </div>
+          <div style="padding:16px 0;">
+            <div style="font-family:var(--f-d);font-weight:700;font-size:0.78rem;color:#F87171;margin-bottom:6px;">Never do</div>
+            <div style="font-family:var(--f-ui);font-size:0.65rem;color:rgba(255,255,255,0.45);line-height:1.7;">Stretch · Recolour outside approved variants · Place on conflicting backgrounds · Add drop shadows · Rotate · Use unapproved font weights</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-bottom" style="color:rgba(255,255,255,0.25);">
+    <span>Wowzi Brand Guidelines V.1 · wowzi.co</span>
+    <span>14 / 14</span>
+  </div>
+</section>
+
+</div><!-- /.deck -->
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const navDots = document.querySelectorAll('.nav a');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const idx = [...slides].indexOf(entry.target);
+      navDots.forEach(d => d.classList.remove('active'));
+      if (navDots[idx]) navDots[idx].classList.add('active');
+    }
+  });
+}, { threshold: 0.5 });
+
+slides.forEach(s => observer.observe(s));
+
+document.addEventListener('keydown', e => {
+  const current = [...slides].findIndex(s => {
+    const r = s.getBoundingClientRect();
+    return r.top <= window.innerHeight/2 && r.bottom >= window.innerHeight/2;
+  });
+  if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+    slides[Math.min(current+1, slides.length-1)]?.scrollIntoView({behavior:'smooth'});
+  }
+  if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+    slides[Math.max(current-1, 0)]?.scrollIntoView({behavior:'smooth'});
+  }
+});
+</script>
+
+
+<!-- ═══════════════════════════════════════
+     15 · DARK MODE — SURFACE SYSTEM
+════════════════════════════════════════ -->
+
+<section class="slide" style="background:#FAFAFA;">
+  <div class="slide-top" style="border-bottom:1px solid #E2E8F0;">
+    <span class="slide-label">05 — Buttons</span>
+    <div class="slide-product-row">
+      <span>Wowzi Pro</span>
+      <span>Wowzi Launch</span>
+      <span>Wowzi Create</span>
+    </div>
+  </div>
+
+  <div class="slide-body">
+    <div style="margin-bottom:24px;">
+      <div style="font-family:var(--f-d);font-weight:800;font-size:1.6rem;color:#0F172A;letter-spacing:-0.03em;margin-bottom:6px;">Button system.</div>
+      <div style="font-family:var(--f-ui);font-size:0.75rem;color:#64748B;">All buttons use 100px full-radius pill. Never mix product buttons. Primary, Secondary, Ghost — always in the product's defined accent. Create adds an Inverse variant.</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;">
+
+      <!-- ─── PRO ─── -->
+      <div>
+        <div style="font-family:var(--f-mono);font-size:0.5rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#0D1C4A;margin-bottom:20px;border-bottom:2px solid #0D1C4A;padding-bottom:8px;">Wowzi Pro</div>
+
+        <!-- Primary -->
+        <div style="margin-bottom:20px;">
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Primary</div>
+          <div style="background:#0D1C4A;color:#FFFFFF;padding:13px 24px;border-radius:100px;font-family:var(--f-ui);font-size:0.75rem;font-weight:700;text-align:center;letter-spacing:-0.01em;box-shadow:0 4px 14px rgba(13,28,74,0.25);">Get started</div>
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;margin-top:6px;">bg #0D1C4A · text #FFFFFF · 21:1 ✓ AAA</div>
+        </div>
+
+        <!-- Secondary -->
+        <div style="margin-bottom:20px;">
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Secondary</div>
+          <div style="background:white;color:#0D1C4A;padding:12px 24px;border-radius:100px;font-family:var(--f-ui);font-size:0.75rem;font-weight:600;text-align:center;border:1.5px solid #0D1C4A;">View report</div>
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;margin-top:6px;">bg white · border + text #0D1C4A</div>
+        </div>
+
+        <!-- Ghost -->
+        <div style="margin-bottom:20px;">
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Ghost</div>
+          <div style="background:transparent;color:#0D1C4A;padding:12px 24px;border-radius:100px;font-family:var(--f-ui);font-size:0.75rem;font-weight:600;text-align:center;border:1.5px solid rgba(13,28,74,0.25);">Learn more</div>
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;margin-top:6px;">transparent · border rgba(13,28,74,0.25)</div>
+        </div>
+
+      </div><!-- end Pro column -->
+
+      <!-- ─── LAUNCH ─── -->
+      <div>
+        <div style="font-family:var(--f-mono);font-size:0.5rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#3B82F6;margin-bottom:20px;border-bottom:2px solid #3B82F6;padding-bottom:8px;">Wowzi Launch</div>
+
+        <!-- Primary -->
+        <div style="margin-bottom:20px;">
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Primary — gradient</div>
+          <div style="background:linear-gradient(135deg,#3B82F6,#14B8A6);color:#FFFFFF;padding:13px 24px;border-radius:100px;font-family:var(--f-ui);font-size:0.75rem;font-weight:700;text-align:center;letter-spacing:-0.01em;box-shadow:0 4px 16px rgba(29,78,216,0.30);">Launch campaign</div>
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;margin-top:6px;">135deg #3B82F6 → #14B8A6 · text white</div>
+        </div>
+
+        <!-- Secondary -->
+        <div style="margin-bottom:20px;">
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Secondary</div>
+          <div style="background:white;color:#3B82F6;padding:12px 24px;border-radius:100px;font-family:var(--f-ui);font-size:0.75rem;font-weight:600;text-align:center;border:1.5px solid #3B82F6;">View analytics</div>
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;margin-top:6px;">bg white · border + text #3B82F6</div>
+        </div>
+
+        <!-- Ghost -->
+        <div style="margin-bottom:20px;">
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Ghost — gradient border</div>
+          <div style="background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#3B82F6,#14B8A6) border-box;border:1.5px solid transparent;color:#3B82F6;padding:12px 24px;border-radius:100px;font-family:var(--f-ui);font-size:0.75rem;font-weight:600;text-align:center;">Explore brands</div>
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;margin-top:6px;">white bg · gradient border · #3B82F6 text</div>
+        </div>
+
+      </div><!-- end Launch column -->
+
+      <!-- ─── CREATE ─── -->
+      <div>
+        <div style="font-family:var(--f-mono);font-size:0.5rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#139AF3;margin-bottom:20px;border-bottom:2px solid #139AF3;padding-bottom:8px;">Wowzi Create</div>
+
+        <!-- Primary -->
+        <div style="margin-bottom:20px;">
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Primary — solid</div>
+          <div style="background:#139AF3;color:#FFFFFF;padding:13px 24px;border-radius:100px;font-family:var(--f-ui);font-size:0.75rem;font-weight:700;text-align:center;letter-spacing:-0.01em;box-shadow:0 4px 16px rgba(14,165,233,0.30);">Start earning</div>
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;margin-top:6px;">bg #139AF3 · text #FFFFFF · 3.02:1 ✓ AA large text</div>
+        </div>
+
+        <!-- Secondary -->
+        <div style="margin-bottom:20px;">
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Secondary</div>
+          <div style="background:white;color:#139AF3;padding:12px 24px;border-radius:100px;font-family:var(--f-ui);font-size:0.75rem;font-weight:600;text-align:center;border:1.5px solid #139AF3;">Browse jobs</div>
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;margin-top:6px;">bg white · border + text #139AF3</div>
+        </div>
+
+        <!-- Ghost -->
+        <div style="margin-bottom:20px;">
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Ghost — gradient border</div>
+          <div style="background:white;border:1.5px solid #139AF3;color:#139AF3;padding:12px 24px;border-radius:100px;font-family:var(--f-ui);font-size:0.75rem;font-weight:600;text-align:center;">Learn more</div>
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;margin-top:6px;">white bg · Create gradient border · #139AF3 text</div>
+        </div>
+
+        <!-- Inverse -->
+        <div style="margin-bottom:20px;">
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Inverse</div>
+          <div style="background:#0D1C4A;color:#139AF3;padding:13px 24px;border-radius:100px;font-family:var(--f-ui);font-size:0.75rem;font-weight:700;text-align:center;">Apply now</div>
+          <div style="font-family:var(--f-mono);font-size:0.48rem;color:#94A3B8;margin-top:6px;">bg #0D1C4A navy · text #139AF3 sky · strong contrast</div>
+        </div>
+
+      </div><!-- end Create column -->
+
+    </div><!-- end grid -->
+
+    <!-- Rule strip -->
+    <div style="margin-top:28px;padding:14px 20px;background:#F1F5F9;border-radius:10px;display:flex;align-items:center;gap:32px;flex-wrap:wrap;">
+      <div style="font-family:var(--f-mono);font-size:0.52rem;font-weight:700;color:#0D1C4A;letter-spacing:0.08em;text-transform:uppercase;">Button rules</div>
+      <div style="font-family:var(--f-ui);font-size:0.62rem;color:#475569;">Radius = <strong>100px pill</strong> — always, no exceptions</div>
+      <div style="font-family:var(--f-ui);font-size:0.62rem;color:#475569;">Never mix Pro button in Create · or vice versa</div>
+      <div style="font-family:var(--f-ui);font-size:0.62rem;color:#475569;">Create gradient = hero/onboarding/splash only — not on repeat CTAs</div>
+      <div style="font-family:var(--f-ui);font-size:0.62rem;color:#475569;">Pro dark primary = <strong>white</strong> · Teal = secondary accent only</div>
+    </div>
+  </div>
+
+  <div class="slide-bottom" style="color:#94A3B8;">
+    <span>Wowzi Brand Guidelines V.1</span>
+    <span>15 / 17</span>
+  </div>
+</section>
+
+
+<section class="slide grid-lines" id="s15" style="background:#070C15;">
+  <div class="slide-top" style="color:rgba(255,255,255,0.4);">
+    <span>05 — Dark Mode</span>
+    <span></span>
+    <span>Surface System</span>
+  </div>
+
+  <div class="slide-body" style="justify-content:flex-start;padding:32px 0;">
+    <div style="margin-bottom:36px;">
+      <span class="label-tag">Dark. Not inverted.</span>
+      <div class="display-md" style="font-size:clamp(2rem,3.5vw,3rem);line-height:1.1;margin-bottom:16px;">Six surfaces.<br><span style="background:linear-gradient(90deg,#03DAC4,#60A5FA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Depth through light.</span></div>
+      <p style="font-family:var(--f-ui);font-size:0.8rem;color:rgba(255,255,255,0.45);max-width:520px;line-height:1.7;">Dark mode is a full colour system. Elevation is expressed through lighter surfaces — the higher the layer, the lighter it reads. Never use pure black or inverted light tokens.</p>
+    </div>
+
+    <!-- Surface scale row -->
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:28px;">
+      <!-- Level 0 -->
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.05);">
+        <div style="background:#070C15;height:80px;display:flex;align-items:flex-end;padding:12px 14px;">
+          <span style="font-family:var(--f-mono);font-size:0.6rem;color:rgba(255,255,255,0.25);">Base</span>
+        </div>
+        <div style="background:#0A0C14;padding:10px 14px;border-top:1px solid rgba(255,255,255,0.05);">
+          <div style="font-family:var(--f-mono);font-size:0.62rem;font-weight:600;color:rgba(255,255,255,0.5);">#070C15</div>
+          <div style="font-family:var(--f-ui);font-size:0.58rem;color:rgba(255,255,255,0.25);margin-top:2px;">Page bg</div>
+        </div>
+      </div>
+      <!-- Level 1 -->
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);">
+        <div style="background:#0D1524;height:80px;display:flex;align-items:flex-end;padding:12px 14px;">
+          <span style="font-family:var(--f-mono);font-size:0.6rem;color:rgba(255,255,255,0.3);">Surface</span>
+        </div>
+        <div style="background:#0A0C14;padding:10px 14px;border-top:1px solid rgba(255,255,255,0.05);">
+          <div style="font-family:var(--f-mono);font-size:0.62rem;font-weight:600;color:rgba(255,255,255,0.5);">#0D1524</div>
+          <div style="font-family:var(--f-ui);font-size:0.58rem;color:rgba(255,255,255,0.25);margin-top:2px;">Cards</div>
+        </div>
+      </div>
+      <!-- Level 2 -->
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.07);">
+        <div style="background:#141E30;height:80px;display:flex;align-items:flex-end;padding:12px 14px;">
+          <span style="font-family:var(--f-mono);font-size:0.6rem;color:rgba(255,255,255,0.35);">Elevated</span>
+        </div>
+        <div style="background:#0A0C14;padding:10px 14px;border-top:1px solid rgba(255,255,255,0.05);">
+          <div style="font-family:var(--f-mono);font-size:0.62rem;font-weight:600;color:rgba(255,255,255,0.5);">#141E30</div>
+          <div style="font-family:var(--f-ui);font-size:0.58rem;color:rgba(255,255,255,0.25);margin-top:2px;">Panels</div>
+        </div>
+      </div>
+      <!-- Level 3 -->
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.07);">
+        <div style="background:#1B263C;height:80px;display:flex;align-items:flex-end;padding:12px 14px;">
+          <span style="font-family:var(--f-mono);font-size:0.6rem;color:rgba(255,255,255,0.4);">Overlay</span>
+        </div>
+        <div style="background:#0A0C14;padding:10px 14px;border-top:1px solid rgba(255,255,255,0.05);">
+          <div style="font-family:var(--f-mono);font-size:0.62rem;font-weight:600;color:rgba(255,255,255,0.5);">#1B263C</div>
+          <div style="font-family:var(--f-ui);font-size:0.58rem;color:rgba(255,255,255,0.25);margin-top:2px;">Modals</div>
+        </div>
+      </div>
+      <!-- Level 4 -->
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.08);">
+        <div style="background:#222F48;height:80px;display:flex;align-items:flex-end;padding:12px 14px;">
+          <span style="font-family:var(--f-mono);font-size:0.6rem;color:rgba(255,255,255,0.45);">Hover</span>
+        </div>
+        <div style="background:#0A0C14;padding:10px 14px;border-top:1px solid rgba(255,255,255,0.05);">
+          <div style="font-family:var(--f-mono);font-size:0.62rem;font-weight:600;color:rgba(255,255,255,0.5);">#222F48</div>
+          <div style="font-family:var(--f-ui);font-size:0.58rem;color:rgba(255,255,255,0.25);margin-top:2px;">Interactive</div>
+        </div>
+      </div>
+      <!-- Level 5 -->
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.09);">
+        <div style="background:#2C3855;height:80px;display:flex;align-items:flex-end;padding:12px 14px;">
+          <span style="font-family:var(--f-mono);font-size:0.6rem;color:rgba(255,255,255,0.5);">Active</span>
+        </div>
+        <div style="background:#0A0C14;padding:10px 14px;border-top:1px solid rgba(255,255,255,0.05);">
+          <div style="font-family:var(--f-mono);font-size:0.62rem;font-weight:600;color:rgba(255,255,255,0.5);">#2C3855</div>
+          <div style="font-family:var(--f-ui);font-size:0.58rem;color:rgba(255,255,255,0.25);margin-top:2px;">Selected</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text hierarchy on dark -->
+    <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:24px 28px;margin-bottom:28px;">
+      <div style="font-family:var(--f-ui);font-size:0.58rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:16px;">Text hierarchy</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
+        <div>
+          <div style="font-family:var(--f-d);font-weight:700;font-size:0.95rem;color:#E8EAF0;margin-bottom:6px;">Primary</div>
+          <div style="font-family:var(--f-mono);font-size:0.58rem;color:#03DAC4;">#E8EAF0 · 14.4:1</div>
+        </div>
+        <div>
+          <div style="font-family:var(--f-d);font-weight:400;font-size:0.95rem;color:rgba(232,234,240,0.65);margin-bottom:6px;">Secondary</div>
+          <div style="font-family:var(--f-mono);font-size:0.58rem;color:#03DAC4;">65% · ~9.4:1</div>
+        </div>
+        <div>
+          <div style="font-family:var(--f-d);font-weight:400;font-size:0.95rem;color:rgba(232,234,240,0.40);margin-bottom:6px;">Tertiary</div>
+          <div style="font-family:var(--f-mono);font-size:0.58rem;color:#03DAC4;">40% · ~5.8:1</div>
+        </div>
+        <div>
+          <div style="font-family:var(--f-d);font-weight:400;font-size:0.95rem;color:rgba(232,234,240,0.25);margin-bottom:6px;">Disabled</div>
+          <div style="font-family:var(--f-mono);font-size:0.58rem;color:rgba(3,218,196,0.4);">25% · intentional</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-bottom" style="color:rgba(255,255,255,0.25);">
+    <span>Wowzi Brand Guidelines V.1</span>
+    <span>16 / 17</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     16 · DARK MODE — PRODUCT ACCENTS
+════════════════════════════════════════ -->
+<section class="slide grid-lines" id="s16" style="background:#070C15;">
+  <div class="slide-top" style="color:rgba(255,255,255,0.4);">
+    <span>05 — Dark Mode</span>
+    <span></span>
+    <span>Product Accents</span>
+  </div>
+
+  <div class="slide-body" style="justify-content:flex-start;padding:32px 0;">
+    <div style="margin-bottom:36px;">
+      <span class="label-tag">Teal holds. Brand colours shift.</span>
+      <div class="display-md" style="font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.1;">One teal. Three products.<br><span style="color:rgba(255,255,255,0.45);">Each accent adapts for dark.</span></div>
+    </div>
+
+    <!-- Three product dark panels -->
+    <div class="grid-3" style="gap:16px;margin-bottom:28px;">
+      <!-- Pro Dark -->
+      <div style="background:#040A14;border:1px solid rgba(255,255,255,0.07);border-radius:20px;overflow:hidden;">
+        <div style="padding:24px 24px 20px;">
+          <div style="font-family:var(--f-ui);font-size:0.52rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:20px;">Wowzi Pro · Dark</div>
+          <!-- White — primary CTA on dark navy -->
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <div style="width:40px;height:40px;border-radius:100px;background:#FFFFFF;flex-shrink:0;border:1px solid rgba(255,255,255,0.2);"></div>
+            <div>
+              <div style="font-family:var(--f-mono);font-size:0.72rem;font-weight:600;color:#E8EAF0;">#FFFFFF</div>
+              <div style="font-family:var(--f-ui);font-size:0.62rem;color:rgba(255,255,255,0.35);margin-top:2px;">White · Primary CTA · 21:1 ✓ AAA</div>
+            </div>
+          </div>
+          <!-- Teal — secondary accent -->
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+            <div style="width:40px;height:40px;border-radius:100px;background:#03DAC4;flex-shrink:0;"></div>
+            <div>
+              <div style="font-family:var(--f-mono);font-size:0.72rem;font-weight:600;color:#E8EAF0;">#03DAC4</div>
+              <div style="font-family:var(--f-ui);font-size:0.62rem;color:rgba(255,255,255,0.35);margin-top:2px;">Teal · Secondary accent only · 9.9:1 ✓ AAA</div>
+            </div>
+          </div>
+          <!-- White CTA pill preview — no gradient -->
+          <div style="height:44px;border-radius:100px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;">
+            <span style="font-family:var(--f-ui);font-size:0.72rem;font-weight:700;color:#0D1C4A;">Get started</span>
+          </div>
+          <div style="font-family:var(--f-mono);font-size:0.58rem;color:rgba(255,255,255,0.25);margin-top:8px;text-align:center;">White #FFFFFF fill · navy #0D1C4A text · 21:1 AAA · teal = secondary accent only</div>
+        </div>
+      </div>
+
+      <!-- Launch Dark -->
+      <div style="background:#080F1E;border:1px solid rgba(255,255,255,0.07);border-radius:20px;overflow:hidden;">
+        <div style="padding:24px 24px 20px;">
+          <div style="font-family:var(--f-ui);font-size:0.52rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:20px;">Wowzi Launch · Dark</div>
+          <!-- Blue accent -->
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <div style="width:40px;height:40px;border-radius:10px;background:#60A5FA;flex-shrink:0;"></div>
+            <div>
+              <div style="font-family:var(--f-mono);font-size:0.72rem;font-weight:600;color:#E8EAF0;">#60A5FA</div>
+              <div style="font-family:var(--f-ui);font-size:0.62rem;color:rgba(255,255,255,0.35);margin-top:2px;">Blue accent · 7.0:1 AAA</div>
+            </div>
+          </div>
+          <!-- Teal -->
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+            <div style="width:40px;height:40px;border-radius:100px;background:#03DAC4;flex-shrink:0;"></div>
+            <div>
+              <div style="font-family:var(--f-mono);font-size:0.72rem;font-weight:600;color:#E8EAF0;">#03DAC4</div>
+              <div style="font-family:var(--f-ui);font-size:0.62rem;color:rgba(255,255,255,0.35);margin-top:2px;">Teal · 9.9:1 AAA · unchanged</div>
+            </div>
+          </div>
+          <!-- Gradient CTA -->
+          <div style="height:44px;border-radius:100px;background:linear-gradient(135deg,#3B82F6,#14B8A6);display:flex;align-items:center;justify-content:center;">
+            <span style="font-family:var(--f-ui);font-size:0.72rem;font-weight:700;color:white;">Launch campaign</span>
+          </div>
+          <div style="font-family:var(--f-mono);font-size:0.58rem;color:rgba(255,255,255,0.25);margin-top:8px;text-align:center;">#3B82F6 → #14B8A6</div>
+        </div>
+      </div>
+
+      <!-- Create Dark -->
+      <div style="background:#040E16;border:1px solid rgba(255,255,255,0.07);border-radius:20px;overflow:hidden;">
+        <div style="padding:24px 24px 20px;">
+          <div style="font-family:var(--f-ui);font-size:0.52rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:20px;">Wowzi Create · Dark</div>
+          <!-- Sky — Primary CTA · solid #139AF3 -->
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <div style="width:40px;height:40px;border-radius:100px;background:#139AF3;flex-shrink:0;"></div>
+            <div>
+              <div style="font-family:var(--f-mono);font-size:0.72rem;font-weight:600;color:#E8EAF0;">#139AF3</div>
+              <div style="font-family:var(--f-ui);font-size:0.62rem;color:rgba(255,255,255,0.35);margin-top:2px;">Sky · Primary CTA · solid · white text</div>
+            </div>
+          </div>
+          <!-- Teal — gradient endpoint · secondary accent -->
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+            <div style="width:40px;height:40px;border-radius:10px;background:#06B1C4;flex-shrink:0;"></div>
+            <div>
+              <div style="font-family:var(--f-mono);font-size:0.72rem;font-weight:600;color:#E8EAF0;">#06B1C4</div>
+              <div style="font-family:var(--f-ui);font-size:0.62rem;color:rgba(255,255,255,0.35);margin-top:2px;">Teal · Secondary accent</div>
+            </div>
+          </div>
+          <!-- Solid CTA pill -->
+          <div style="height:44px;border-radius:100px;background:#139AF3;display:flex;align-items:center;justify-content:center;">
+            <span style="font-family:var(--f-ui);font-size:0.72rem;font-weight:700;color:#FFFFFF;">Start creating</span>
+          </div>
+          <div style="font-family:var(--f-mono);font-size:0.58rem;color:rgba(255,255,255,0.25);margin-top:8px;text-align:center;">Solid #139AF3 · white text · no gradient · solid sky everywhere</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Semantic row -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
+      <div style="background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.2);border-radius:12px;padding:14px 16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:#34D399;"></div>
+          <span style="font-family:var(--f-mono);font-size:0.62rem;font-weight:700;color:#34D399;">Success</span>
+        </div>
+        <div style="font-family:var(--f-mono);font-size:0.7rem;color:#34D399;font-weight:600;">#34D399</div>
+        <div style="font-family:var(--f-ui);font-size:0.6rem;color:rgba(52,211,153,0.5);margin-top:3px;">was #10B981</div>
+      </div>
+      <div style="background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);border-radius:12px;padding:14px 16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:#FBBF24;"></div>
+          <span style="font-family:var(--f-mono);font-size:0.62rem;font-weight:700;color:#FBBF24;">Warning</span>
+        </div>
+        <div style="font-family:var(--f-mono);font-size:0.7rem;color:#FBBF24;font-weight:600;">#FBBF24</div>
+        <div style="font-family:var(--f-ui);font-size:0.6rem;color:rgba(251,191,36,0.5);margin-top:3px;">was #F59E0B</div>
+      </div>
+      <div style="background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.2);border-radius:12px;padding:14px 16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:#F87171;"></div>
+          <span style="font-family:var(--f-mono);font-size:0.62rem;font-weight:700;color:#F87171;">Danger</span>
+        </div>
+        <div style="font-family:var(--f-mono);font-size:0.7rem;color:#F87171;font-weight:600;">#F87171</div>
+        <div style="font-family:var(--f-ui);font-size:0.6rem;color:rgba(248,113,113,0.5);margin-top:3px;">was #EF4444</div>
+      </div>
+      <div style="background:rgba(96,165,250,0.08);border:1px solid rgba(96,165,250,0.2);border-radius:12px;padding:14px 16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:#60A5FA;"></div>
+          <span style="font-family:var(--f-mono);font-size:0.62rem;font-weight:700;color:#60A5FA;">Info</span>
+        </div>
+        <div style="font-family:var(--f-mono);font-size:0.7rem;color:#60A5FA;font-weight:600;">#60A5FA</div>
+        <div style="font-family:var(--f-ui);font-size:0.6rem;color:rgba(96,165,250,0.5);margin-top:3px;">was #3B82F6</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-bottom" style="color:rgba(255,255,255,0.25);">
+    <span>Wowzi Brand Guidelines V.1</span>
+    <span>17 / 17</span>
+  </div>
+</section>
+
+
+
+</body>
+</html>

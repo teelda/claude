@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wowzi Family Swatches</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+    background: #F8FAFC;
+    padding: 56px 48px;
+  }
+
+  .label-row {
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #94A3B8;
+    margin-bottom: 20px;
+  }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 64px; }
+  .section-title {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #CBD5E1;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  /* ── ROW ── */
+  .swatch-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+
+  /* ── SWATCH CARD ── */
+  .sw {
+    flex: 1;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1.5px solid rgba(0,0,0,0.06);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .sw-colour {
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 18px 20px;
+    position: relative;
+  }
+  .sw-body {
+    background: white;
+    padding: 18px 20px 20px;
+  }
+  .sw-product {
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #94A3B8;
+    margin-bottom: 5px;
+  }
+  .sw-name {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #0d1c4a;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+  .sw-hex {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.68rem;
+    color: #94A3B8;
+    margin-bottom: 10px;
+  }
+  .sw-role {
+    font-size: 0.68rem;
+    color: #64748B;
+    line-height: 1.5;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 1px;
+    height: 160px;
+    background: #E2E8F0;
+    align-self: center;
+    flex-shrink: 0;
+    margin: 0 4px;
+  }
+
+  /* ── NOTE ── */
+  .note {
+    font-size: 0.72rem;
+    color: #94A3B8;
+    line-height: 1.6;
+    margin-top: 10px;
+    font-style: italic;
+  }
+  .note strong { color: #64748B; font-style: normal; }
+</style>
+</head>
+<body>
+
+<!-- ROW 1: Gradients side by side -->
+<div class="section">
+  <div class="section-title">Row 1 — Gradients: Pro · Launch · Create</div>
+  <div class="swatch-row">
+
+    <!-- Pro navy -->
+    <div class="sw">
+      <div class="sw-colour" style="background:#0d1c4a;">
+      </div>
+      <div class="sw-body">
+        <div class="sw-product">Wowzi Pro</div>
+        <div class="sw-name">Deep Navy</div>
+        <div class="sw-hex">#0d1c4a</div>
+        <div class="sw-role">Solid authority. No gradient — Pro doesn't move, it anchors.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Launch gradient -->
+    <div class="sw">
+      <div class="sw-colour" style="background:linear-gradient(135deg,#3B82F6,#14B8A6);">
+      </div>
+      <div class="sw-body">
+        <div class="sw-product">Wowzi Launch</div>
+        <div class="sw-name">Blue → Teal</div>
+        <div class="sw-hex">#3B82F6 → #14B8A6</div>
+        <div class="sw-role">Aspirational motion. Blue-dominant, arriving at teal.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Create gradient — CURRENT (teal-dominant) -->
+    <div class="sw">
+      <div class="sw-colour" style="background:linear-gradient(135deg,#0EBD8E,#14B8A6,#0EA5E9);">
+      </div>
+      <div class="sw-body">
+        <div class="sw-product">Wowzi Create</div>
+        <div class="sw-name">Green → Teal → Sky</div>
+        <div class="sw-hex">#0EBD8E → #14B8A6 → #0EA5E9</div>
+        <div class="sw-role">Growth energy. Green-dominant, meeting Launch at teal.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="note">
+    <strong>Family logic:</strong> Each product arrives from a distinct start point — navy (still), blue (motion), green (growth) — and converges at teal. The junction is the family signal.
+  </p>
+</div>
+
+
+<!-- ROW 2: Primary solid colours side by side -->
+<div class="section">
+  <div class="section-title">Row 2 — Primary solids: Pro · Launch · Create</div>
+  <div class="swatch-row">
+
+    <!-- Pro navy primary -->
+    <div class="sw">
+      <div class="sw-colour" style="background:#0d1c4a; display:flex; align-items:center; justify-content:center;">
+        <div style="background:white;color:#0d1c4a;font-size:0.7rem;font-weight:800;padding:9px 22px;border-radius:100px;">Get started →</div>
+      </div>
+      <div class="sw-body">
+        <div class="sw-product">Wowzi Pro</div>
+        <div class="sw-name">Navy Primary</div>
+        <div class="sw-hex">#0d1c4a</div>
+        <div class="sw-role">Solid navy CTA. White text. No motion — pure authority.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Launch gradient primary -->
+    <div class="sw">
+      <div class="sw-colour" style="background:linear-gradient(135deg,#3B82F6,#14B8A6); display:flex; align-items:center; justify-content:center;">
+        <div style="background:linear-gradient(135deg,#3B82F6,#14B8A6);color:white;font-size:0.7rem;font-weight:800;padding:9px 22px;border-radius:100px;border:2px solid rgba(255,255,255,0.4);">Launch now →</div>
+      </div>
+      <div class="sw-body">
+        <div class="sw-product">Wowzi Launch</div>
+        <div class="sw-name">Blue-Teal Gradient</div>
+        <div class="sw-hex">#3B82F6 → #14B8A6</div>
+        <div class="sw-role">Gradient primary CTA. White text. Motion and energy.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Create teal-emerald primary -->
+    <div class="sw">
+      <div class="sw-colour" style="background:#0EBD8E; display:flex; align-items:center; justify-content:center;">
+        <div style="background:#0d1c4a;color:#0EBD8E;font-size:0.7rem;font-weight:800;padding:9px 22px;border-radius:100px;">Join free →</div>
+      </div>
+      <div class="sw-body">
+        <div class="sw-product">Wowzi Create</div>
+        <div class="sw-name">Teal-Emerald</div>
+        <div class="sw-hex">#0EBD8E</div>
+        <div class="sw-role">Solid teal-green CTA. Navy text = family unity with Pro.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="note">
+    <strong>The read at a glance:</strong> Navy = trust. Blue-teal gradient = momentum. Teal-emerald = growth. Three products, one bloodline.
+  </p>
+</div>
+
+
+<!-- ROW 3: proposed (conflict) vs recommended — for reference -->
+<div class="section">
+  <div class="section-title">Row 3 — Why the proposed create gradient conflicts with launch</div>
+  <div class="swatch-row">
+
+    <div class="sw">
+      <div class="sw-colour" style="background:linear-gradient(135deg,#3B82F6,#14B8A6);">
+      </div>
+      <div class="sw-body">
+        <div class="sw-product">Launch</div>
+        <div class="sw-name">Blue → Teal</div>
+        <div class="sw-hex">#3B82F6 → #14B8A6</div>
+        <div class="sw-role">Starts at blue-500. Hue arc: 217° → 174°</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sw">
+      <div class="sw-colour" style="background:linear-gradient(135deg,#1F8FFF,#02CAF2);">
+      </div>
+      <div class="sw-body">
+        <div class="sw-product" style="color:#EF4444;">Create — Proposed ✗</div>
+        <div class="sw-name">Blue → Cyan</div>
+        <div class="sw-hex">#1F8FFF → #02CAF2</div>
+        <div class="sw-role">Also starts at blue. Same arc as Launch — just brighter. No distinct voice.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sw">
+      <div class="sw-colour" style="background:linear-gradient(135deg,#0EBD8E,#14B8A6,#0EA5E9);">
+      </div>
+      <div class="sw-body">
+        <div class="sw-product" style="color:#059669;">Create — Recommended ✓</div>
+        <div class="sw-name">Green → Teal → Sky</div>
+        <div class="sw-hex">#0EBD8E → #14B8A6 → #0EA5E9</div>
+        <div class="sw-role">Starts at green. Arrives at teal then sky. Distinct origin, shared destination.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="note">
+    <strong>The problem with the proposed:</strong> At a glance, Launch and Create would look like the same product with slightly different brightness. The recommended gradient gives Create a clear starting identity — green — before handing off to the shared teal-sky family tone.
+  </p>
+</div>
+
+</body>
+</html>

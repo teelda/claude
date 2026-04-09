@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wowzi Launch — Blue Teal Variants</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background: #0F172A;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 32px;
+      padding: 48px 32px 64px;
+      flex-wrap: wrap;
+    }
+
+    /* ─── SHARED PHONE SHELL ─── */
+    .variant { position: relative; margin-top: 36px; }
+    .v-label {
+      position: absolute; top: -28px; left: 0; right: 0;
+      text-align: center; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #94A3B8;
+    }
+    .phone {
+      width: 375px; height: 812px; border-radius: 50px;
+      position: relative; overflow: hidden;
+      box-shadow:
+        0 0 0 1.5px rgba(255,255,255,0.06),
+        0 0 0 8px rgba(255,255,255,0.02),
+        0 32px 80px rgba(0,0,0,0.6),
+        0 10px 28px rgba(0,0,0,0.4);
+    }
+    .notch {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 118px; height: 32px; background: #0F172A;
+      border-radius: 0 0 18px 18px; z-index: 100;
+    }
+    .screen {
+      width: 100%; height: 100%;
+      overflow-y: auto; overflow-x: hidden;
+      scrollbar-width: none; padding-bottom: 90px;
+    }
+    .screen::-webkit-scrollbar { display: none; }
+
+    /* ─── SHARED COMPONENT STYLES ─── */
+    .status {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 46px 24px 0;
+    }
+    .stime { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+    .sicons { display: flex; gap: 5px; align-items: center; }
+
+    .top-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 24px 0;
+    }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 21px; position: relative;
+    }
+    .rating-pip {
+      position: absolute; bottom: -2px; right: -2px;
+      background: #FBBF24; color: #fff;
+      font-size: 7px; font-weight: 800;
+      padding: 1px 4px; border-radius: 100px;
+      border: 1.5px solid transparent;
+    }
+    .bell-btn {
+      width: 42px; height: 42px; background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 14px; display: flex; align-items: center;
+      justify-content: center; backdrop-filter: blur(8px);
+      position: relative; cursor: pointer; border: none;
+    }
+    .bell-btn.light {
+      background: #fff;
+      box-shadow: 0 3px 14px rgba(0,0,0,0.10);
+    }
+    .dot { position: absolute; top: 9px; right: 9px; width: 7px; height: 7px; background: #EF4444; border-radius: 50%; border: 1.5px solid transparent; }
+
+    .greeting { padding: 22px 24px 28px; }
+    .greet-top { font-size: 14px; font-weight: 400; margin-bottom: 8px; }
+    .greet-name { font-size: 34px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; }
+
+    .banner-capsule {
+      margin: 0 20px 20px; border-radius: 18px; padding: 14px 18px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .banner-ico { width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .banner-text { flex: 1; }
+    .banner-label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.65); margin-bottom: 2px; }
+    .banner-title { font-size: 14px; font-weight: 800; color: #fff; }
+    .banner-arrow { width: 32px; height: 32px; background: rgba(255,255,255,0.18); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .earn-card {
+      margin: 0 20px 20px; background: #fff; border-radius: 24px; padding: 22px;
+    }
+    .earn-top-row { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+    .earn-label { font-size: 11px; font-weight: 600; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px; }
+    .earn-num { font-size: 36px; font-weight: 900; color: #0F172A; letter-spacing: -0.05em; line-height: 1; }
+    .earn-cur { font-size: 14px; font-weight: 600; color: #94A3B8; margin-left: 3px; }
+    .earn-divider { height: 1px; background: #F1F5F9; margin: 14px 0; }
+    .earn-pills { display: flex; gap: 8px; }
+    .earn-pill { flex: 1; background: #F8FAFC; border-radius: 12px; padding: 10px 12px; border: 1px solid #F1F5F9; }
+    .ep-label { font-size: 9px; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px; }
+    .ep-val { font-size: 16px; font-weight: 800; color: #0F172A; letter-spacing: -0.03em; }
+    .ep-cur { font-size: 9px; color: #94A3B8; margin-left: 2px; }
+    .earn-cta {
+      font-size: 11px; font-weight: 700; padding: 9px 16px;
+      border-radius: 100px; white-space: nowrap;
+      align-self: flex-start; border: none; cursor: pointer; color: #fff;
+    }
+
+    .stats-row { display: flex; gap: 10px; padding: 0 20px; margin-bottom: 24px; }
+    .stat-chip { flex: 1; background: rgba(255,255,255,0.85); border-radius: 16px; padding: 14px 14px; display: flex; align-items: center; gap: 10px; backdrop-filter: blur(8px); }
+    .sc-ico { width: 32px; height: 32px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sc-val { font-size: 20px; font-weight: 900; color: #0F172A; letter-spacing: -0.04em; line-height: 1; margin-bottom: 2px; }
+    .sc-lbl { font-size: 10px; color: #94A3B8; }
+
+    .sec { display: flex; align-items: baseline; justify-content: space-between; padding: 0 20px; margin-bottom: 14px; }
+    .sec-t { font-size: 17px; font-weight: 800; color: #0F172A; letter-spacing: -0.02em; }
+
+    .camp-list { padding: 0 20px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .camp-card { background: rgba(255,255,255,0.85); border-radius: 18px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; backdrop-filter: blur(8px); }
+    .camp-info { flex: 1; min-width: 0; }
+    .camp-brand { font-size: 14px; font-weight: 700; color: #0F172A; margin-bottom: 2px; }
+    .camp-sub { font-size: 11px; color: #94A3B8; margin-bottom: 7px; }
+    .camp-foot { display: flex; align-items: center; justify-content: space-between; }
+    .badge { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 100px; }
+    .badge-w { background: #FEF3C7; color: #78350F; }
+    .badge-i { background: #EFF6FF; color: #1D4ED8; }
+    .camp-amt { font-size: 13px; font-weight: 700; color: #1E293B; }
+
+    .job-pills { display: flex; gap: 10px; padding: 0 20px; overflow-x: auto; scrollbar-width: none; margin-bottom: 28px; }
+    .job-pills::-webkit-scrollbar { display: none; }
+    .job-pill { background: rgba(255,255,255,0.85); border-radius: 100px; padding: 10px 16px; flex-shrink: 0; display: flex; align-items: center; gap: 10px; backdrop-filter: blur(8px); }
+    .jp-ico { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; flex-shrink: 0; }
+    .jp-brand { font-size: 12px; font-weight: 700; color: #0F172A; }
+    .jp-amt { font-size: 11px; font-weight: 700; }
+
+    .academy {
+      margin: 0 20px 28px; border-radius: 22px; padding: 20px 22px;
+      display: flex; align-items: center; gap: 14px;
+      position: relative; overflow: hidden;
+    }
+    .academy::after { content: ''; position: absolute; right: -20px; top: -20px; width: 100px; height: 100px; background: rgba(255,255,255,0.07); border-radius: 50%; }
+    .aca-ico { width: 46px; height: 46px; background: rgba(255,255,255,0.18); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .aca-body { flex: 1; position: relative; z-index: 1; }
+    .aca-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .aca-title { font-size: 14px; font-weight: 900; color: #fff; }
+    .aca-cta { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 100px; }
+    .aca-desc { font-size: 11px; color: rgba(255,255,255,0.65); line-height: 1.5; }
+
+    .quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 20px; margin-bottom: 24px; }
+    .qa-card { background: rgba(255,255,255,0.85); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; cursor: pointer; backdrop-filter: blur(8px); }
+    .qa-ico { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .qa-t { font-size: 13px; font-weight: 700; color: #0F172A; }
+    .qa-s { font-size: 10px; color: #94A3B8; margin-top: -6px; }
+
+    .bottom-nav {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+      background: #0F172A; border-radius: 100px;
+      display: flex; align-items: center; padding: 10px 12px; gap: 4px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4); z-index: 50;
+    }
+    .nav-i { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 16px; border-radius: 100px; cursor: pointer; }
+    .nav-i.on { background: rgba(255,255,255,0.10); }
+    .nav-lbl { font-size: 9px; font-weight: 700; color: rgba(255,255,255,0.3); }
+    svg { display: block; }
+
+    /* ═══════════════════════════════════
+       L1 — MIDNIGHT INDIGO → TEAL
+       Deep navy shifting into teal
+    ═══════════════════════════════════ */
+    .l1 .screen {
+      background: linear-gradient(170deg,
+        #0A1628 0%,
+        #0D2137 18%,
+        #0B2D42 38%,
+        #0A3550 55%,
+        #0C3D56 70%,
+        #0D4A60 85%,
+        #0A4F60 100%
+      );
+    }
+    .l1 .stime { color: rgba(255,255,255,0.9); }
+    .l1 .greet-top { color: rgba(255,255,255,0.5); }
+    .l1 .greet-name { color: #fff; }
+    .l1 .sec-t { color: #fff; }
+    .l1 .stat-chip { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.08); }
+    .l1 .sc-val { color: #fff; }
+    .l1 .sc-ico { background: rgba(255,255,255,0.1); color: #38BDF8; }
+    .l1 .banner-capsule { background: linear-gradient(130deg, #1E4D7B 0%, #0E6E8A 50%, #0891B2 100%); box-shadow: 0 6px 24px rgba(8,145,178,0.35); }
+    .l1 .earn-cta { background: linear-gradient(135deg, #0EA5E9, #06B6D4); box-shadow: 0 4px 14px rgba(6,182,212,0.4); }
+    .l1 .earn-card { box-shadow: 0 4px 24px rgba(0,0,0,0.3); }
+    .l1 .camp-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.08); }
+    .l1 .camp-brand { color: #fff; }
+    .l1 .camp-sub { color: rgba(255,255,255,0.45); }
+    .l1 .camp-amt { color: rgba(255,255,255,0.8); }
+    .l1 .camp-logo { background: rgba(255,255,255,0.12); color: #38BDF8; }
+    .l1 .job-pill { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.08); }
+    .l1 .jp-ico { background: rgba(14,165,233,0.2); color: #38BDF8; }
+    .l1 .jp-brand { color: #fff; }
+    .l1 .jp-amt { color: #38BDF8; }
+    .l1 .academy { background: linear-gradient(130deg, #1E4D7B, #0891B2); box-shadow: 0 8px 28px rgba(8,145,178,0.3); }
+    .l1 .qa-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.08); }
+    .l1 .qa-t { color: #fff; }
+    .l1 .qa-s { color: rgba(255,255,255,0.35); }
+    .l1 .qa-ico { background: rgba(14,165,233,0.18); color: #38BDF8; }
+    .l1 .sec-a { color: #38BDF8; }
+    .l1 .v-label { color: #7DD3FC; }
+
+    /* ═══════════════════════════════════
+       L2 — ROYAL BLUE → TEAL
+       Vibrant, full-screen gradient (like reference)
+    ═══════════════════════════════════ */
+    .l2 .screen {
+      background: linear-gradient(175deg,
+        #BFDBFE 0%,
+        #C8E8F8 18%,
+        #CCEEF8 35%,
+        #D4F0F5 52%,
+        #DCF4F4 68%,
+        #E8F8F7 82%,
+        #F0FAFA 100%
+      );
+    }
+    .l2 .stime { color: #0F172A; }
+    .l2 .greet-top { color: #64748B; }
+    .l2 .greet-name { color: #0F172A; }
+    .l2 .sec-t { color: #0F172A; }
+    .l2 .stat-chip { background: #fff; box-shadow: 0 2px 12px rgba(3,105,161,0.09); border: none; }
+    .l2 .sc-val { color: #0F172A; }
+    .l2 .sc-ico { background: #E0F2FE; color: #0369A1; }
+    .l2 .banner-capsule { background: linear-gradient(130deg, #1D4ED8 0%, #0369A1 45%, #0E7490 100%); box-shadow: 0 6px 24px rgba(29,78,216,0.3); }
+    .l2 .earn-cta { background: linear-gradient(135deg, #2563EB, #0369A1); box-shadow: 0 4px 14px rgba(37,99,235,0.35); }
+    .l2 .earn-card { box-shadow: 0 4px 24px rgba(3,105,161,0.10); }
+    .l2 .camp-card { background: #fff; box-shadow: 0 2px 12px rgba(3,105,161,0.07); }
+    .l2 .camp-logo { background: linear-gradient(135deg, #DBEAFE, #BAE6FD); color: #1D4ED8; }
+    .l2 .job-pill { background: #fff; box-shadow: 0 2px 10px rgba(3,105,161,0.08); border: 1px solid rgba(3,105,161,0.06); }
+    .l2 .jp-ico { background: linear-gradient(135deg, #DBEAFE, #BAE6FD); color: #1D4ED8; }
+    .l2 .jp-amt { color: #0369A1; }
+    .l2 .academy { background: linear-gradient(130deg, #1E40AF, #0369A1); box-shadow: 0 8px 28px rgba(29,78,216,0.22); }
+    .l2 .qa-card { background: #fff; box-shadow: 0 2px 10px rgba(3,105,161,0.07); }
+    .l2 .qa-ico { background: #EFF6FF; color: #1D4ED8; }
+    .l2 .sec-a { color: #0369A1; }
+    .l2 .v-label { color: #1D4ED8; }
+    .l2 .bell-btn { background: #fff; box-shadow: 0 3px 14px rgba(3,105,161,0.12); }
+    .l2 .avatar { background: linear-gradient(135deg, #BFDBFE, #7DD3FC); }
+    .l2 .rating-pip { border-color: #BFDBFE; }
+
+    /* ═══════════════════════════════════
+       L3 — OCEAN TEAL GRADIENT
+       Bold teal that fades to clean white
+       Hero top zone, white below
+    ═══════════════════════════════════ */
+    .l3 .screen { background: #F8FAFC; }
+    .l3 .hero-zone {
+      background: linear-gradient(150deg,
+        #134E5E 0%,
+        #1A6B7C 25%,
+        #1B8499 50%,
+        #1A9DB8 70%,
+        #17B0CE 85%,
+        #0DCFED 100%
+      );
+      padding-bottom: 44px;
+      position: relative;
+      overflow: hidden;
+    }
+    .l3 .hero-zone::before {
+      content: ''; position: absolute;
+      top: -80px; right: -80px; width: 280px; height: 280px;
+      background: rgba(255,255,255,0.06); border-radius: 50%;
+    }
+    .l3 .hero-zone::after {
+      content: ''; position: absolute;
+      bottom: -40px; left: -40px; width: 160px; height: 160px;
+      background: rgba(255,255,255,0.05); border-radius: 50%;
+    }
+    .l3 .stime { color: rgba(255,255,255,0.9); }
+    .l3 .greet-top { color: rgba(255,255,255,0.55); }
+    .l3 .greet-name { color: #fff; }
+    .l3 .banner-capsule { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px); box-shadow: none; }
+    .l3 .banner-title { color: #fff; }
+    .l3 .earn-cta { background: linear-gradient(135deg, #134E5E, #0E7490); box-shadow: 0 4px 14px rgba(14,116,144,0.4); }
+    .l3 .earn-card { box-shadow: 0 4px 24px rgba(0,0,0,0.07); }
+    .l3 .camp-card { background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+    .l3 .camp-logo { background: linear-gradient(135deg, #CFFAFE, #A5F3FC); color: #0E7490; }
+    .l3 .stat-chip { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.18); backdrop-filter: blur(8px); }
+    .l3 .sc-val { color: #fff; }
+    .l3 .sc-lbl { color: rgba(255,255,255,0.6); }
+    .l3 .sc-ico { background: rgba(255,255,255,0.18); color: #fff; }
+    .l3 .stats-row-hero { padding: 0 20px; margin-bottom: 0; }
+    .l3 .white-zone { background: #F8FAFC; border-radius: 28px 28px 0 0; position: relative; top: -20px; padding-top: 8px; }
+    .l3 .sec-t { color: #0F172A; }
+    .l3 .sec-a { color: #0E7490; }
+    .l3 .job-pill { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid #F1F5F9; }
+    .l3 .jp-ico { background: linear-gradient(135deg, #CFFAFE, #A5F3FC); color: #0E7490; }
+    .l3 .jp-amt { color: #0E7490; }
+    .l3 .academy { background: linear-gradient(130deg, #134E5E, #0E7490); box-shadow: 0 8px 28px rgba(14,116,144,0.28); }
+    .l3 .qa-card { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid #F1F5F9; }
+    .l3 .qa-ico { background: #ECFEFF; color: #0E7490; }
+    .l3 .v-label { color: #0EA5E9; }
+
+    /* bottom-nav tint per variant */
+    .l1 .bottom-nav { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.12); backdrop-filter: blur(16px); box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
+    .l1 .nav-i.on { background: rgba(56,189,248,0.15); }
+    .l1 .nav-lbl { color: rgba(255,255,255,0.3); }
+    .l1 .nav-i.on .nav-lbl { color: #7DD3FC; }
+    .l2 .bottom-nav { background: #0F172A; }
+    .l2 .nav-i.on { background: rgba(37,99,235,0.3); }
+    .l2 .nav-i.on .nav-lbl { color: #93C5FD; }
+    .l3 .bottom-nav { background: #0F172A; }
+    .l3 .nav-i.on { background: rgba(6,182,212,0.2); }
+    .l3 .nav-i.on .nav-lbl { color: #67E8F9; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     L1 — MIDNIGHT INDIGO → TEAL
+     Dark bg, glassmorphism cards
+══════════════════════════════════ -->
+<div class="variant l1">
+  <span class="v-label">L1 — Midnight Deep</span>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="status">
+        <span class="stime">13:03</span>
+        <div class="sicons">
+          <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="5" width="3" height="7" rx="1" fill="rgba(255,255,255,0.7)"/><rect x="4.5" y="3" width="3" height="9" rx="1" fill="rgba(255,255,255,0.7)"/><rect x="9" y="1" width="3" height="11" rx="1" fill="rgba(255,255,255,0.7)"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="rgba(255,255,255,0.25)"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 9.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" fill="rgba(255,255,255,0.7)"/><path d="M4.5 7C5.7 5.8 6.8 5 8 5s2.3.8 3.5 2" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round"/><path d="M1.5 4C3.3 2.2 5.5 1 8 1s4.7 1.2 6.5 3" stroke="rgba(255,255,255,0.7)" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="2.5" stroke="rgba(255,255,255,0.4)"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="rgba(255,255,255,0.7)"/><path d="M23 4.5v3c.8-.3 1.5-.9 1.5-1.5s-.7-1.2-1.5-1.5Z" fill="rgba(255,255,255,0.4)"/></svg>
+        </div>
+      </div>
+      <div class="top-row">
+        <div class="avatar" style="background:linear-gradient(135deg,#1E4D7B,#0891B2);">👩🏽<div class="rating-pip" style="border-color:#0A1628;">⭐ 4.8</div></div>
+        <button class="bell-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="dot"></div></button>
+      </div>
+      <div class="greeting"><div class="greet-top">Good afternoon,</div><div class="greet-name">Sarah 👋</div></div>
+      <div class="banner-capsule">
+        <div class="banner-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <div class="banner-text"><div class="banner-label">Active right now</div><div class="banner-title">You have 2 active campaigns</div></div>
+        <div class="banner-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+      <div class="earn-card">
+        <div class="earn-top-row">
+          <div><div class="earn-label">Total Earnings</div><div class="earn-num">12,450<span class="earn-cur">KES</span></div></div>
+          <button class="earn-cta">View Details</button>
+        </div>
+        <div class="earn-divider"></div>
+        <div class="earn-pills">
+          <div class="earn-pill"><div class="ep-label">Paid</div><div class="ep-val">9,800<span class="ep-cur">KES</span></div></div>
+          <div class="earn-pill"><div class="ep-label">Pending</div><div class="ep-val">2,650<span class="ep-cur">KES</span></div></div>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-chip"><div class="sc-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="sc-val">24</div><div class="sc-lbl">Jobs done</div></div></div>
+        <div class="stat-chip"><div class="sc-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><div><div class="sc-val">2</div><div class="sc-lbl">Campaigns</div></div></div>
+      </div>
+      <div class="sec"><span class="sec-t">Active campaigns</span><a class="sec-a" href="#" style="color:#38BDF8;">View all ›</a></div>
+      <div class="camp-list">
+        <div class="camp-card"><div class="camp-logo" style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;flex-shrink:0;">A</div><div class="camp-info"><div class="camp-brand">AfriStyle Fashion</div><div class="camp-sub">Summer Collection Launch</div><div class="camp-foot"><span class="badge badge-w">Content Due</span><span class="camp-amt">450 KES</span></div></div></div>
+        <div class="camp-card"><div class="camp-logo" style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;flex-shrink:0;">T</div><div class="camp-info"><div class="camp-brand">TechHub Africa</div><div class="camp-sub">App Launch Campaign</div><div class="camp-foot"><span class="badge badge-i">Under Review</span><span class="camp-amt">600 KES</span></div></div></div>
+      </div>
+      <div class="sec"><span class="sec-t">Job invites</span><a class="sec-a" href="#" style="color:#38BDF8;">View all ›</a></div>
+      <div class="job-pills">
+        <div class="job-pill"><div class="jp-ico">S</div><div><div class="jp-brand">Safaricom</div><div class="jp-amt">8,500 KES</div></div></div>
+        <div class="job-pill"><div class="jp-ico">N</div><div><div class="jp-brand">Nike Africa</div><div class="jp-amt">5,200 KES</div></div></div>
+      </div>
+      <div class="academy"><div class="aca-ico">🎓</div><div class="aca-body"><div class="aca-row"><span class="aca-title">Creator Academy</span><span class="aca-cta">Explore →</span></div><div class="aca-desc">Level up your creator game with tips, guides & tutorials</div></div></div>
+      <div class="sec" style="margin-top:4px;"><span class="sec-t">Quick actions</span></div>
+      <div class="quick-grid">
+        <div class="qa-card"><div class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div class="qa-t">My rates</div><div class="qa-s">Set your prices</div></div>
+        <div class="qa-card"><div class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="qa-t">Support</div><div class="qa-s">Get help</div></div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-i on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-lbl" style="color:#7DD3FC;">Home</span></div>
+      <div class="nav-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span class="nav-lbl">Jobs</span></div>
+      <div class="nav-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span class="nav-lbl">Pay</span></div>
+      <div class="nav-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-lbl">Profile</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     L2 — ROYAL BLUE → TEAL
+     Light gradient bg, white floating cards
+══════════════════════════════════ -->
+<div class="variant l2">
+  <span class="v-label">L2 — Royal Blue → Teal</span>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="status">
+        <span class="stime">13:03</span>
+        <div class="sicons">
+          <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="5" width="3" height="7" rx="1" fill="#0F172A"/><rect x="4.5" y="3" width="3" height="9" rx="1" fill="#0F172A"/><rect x="9" y="1" width="3" height="11" rx="1" fill="#0F172A"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#CBD5E1"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 9.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" fill="#0F172A"/><path d="M4.5 7C5.7 5.8 6.8 5 8 5s2.3.8 3.5 2" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/><path d="M1.5 4C3.3 2.2 5.5 1 8 1s4.7 1.2 6.5 3" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="2.5" stroke="#0F172A" stroke-opacity=".35"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="#0F172A"/><path d="M23 4.5v3c.8-.3 1.5-.9 1.5-1.5s-.7-1.2-1.5-1.5Z" fill="#0F172A" fill-opacity=".4"/></svg>
+        </div>
+      </div>
+      <div class="top-row">
+        <div class="avatar">👩🏽<div class="rating-pip">⭐ 4.8</div></div>
+        <button class="bell-btn light"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="dot"></div></button>
+      </div>
+      <div class="greeting"><div class="greet-top">Good afternoon,</div><div class="greet-name">Sarah 👋</div></div>
+      <div class="banner-capsule">
+        <div class="banner-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <div class="banner-text"><div class="banner-label">Active right now</div><div class="banner-title">You have 2 active campaigns</div></div>
+        <div class="banner-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+      <div class="earn-card">
+        <div class="earn-top-row">
+          <div><div class="earn-label">Total Earnings</div><div class="earn-num">12,450<span class="earn-cur">KES</span></div></div>
+          <button class="earn-cta">View Details</button>
+        </div>
+        <div class="earn-divider"></div>
+        <div class="earn-pills">
+          <div class="earn-pill"><div class="ep-label">Paid</div><div class="ep-val">9,800<span class="ep-cur">KES</span></div></div>
+          <div class="earn-pill"><div class="ep-label">Pending</div><div class="ep-val">2,650<span class="ep-cur">KES</span></div></div>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-chip"><div class="sc-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="sc-val">24</div><div class="sc-lbl">Jobs done</div></div></div>
+        <div class="stat-chip"><div class="sc-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><div><div class="sc-val">2</div><div class="sc-lbl">Campaigns</div></div></div>
+      </div>
+      <div class="sec"><span class="sec-t">Active campaigns</span><a class="sec-a" href="#">View all ›</a></div>
+      <div class="camp-list">
+        <div class="camp-card"><div class="camp-logo" style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;flex-shrink:0;background:linear-gradient(135deg,#DBEAFE,#BAE6FD);color:#1D4ED8;">A</div><div class="camp-info"><div class="camp-brand">AfriStyle Fashion</div><div class="camp-sub">Summer Collection Launch</div><div class="camp-foot"><span class="badge badge-w">Content Due</span><span class="camp-amt">450 KES</span></div></div></div>
+        <div class="camp-card"><div class="camp-logo" style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;flex-shrink:0;background:linear-gradient(135deg,#DBEAFE,#BAE6FD);color:#1D4ED8;">T</div><div class="camp-info"><div class="camp-brand">TechHub Africa</div><div class="camp-sub">App Launch Campaign</div><div class="camp-foot"><span class="badge badge-i">Under Review</span><span class="camp-amt">600 KES</span></div></div></div>
+      </div>
+      <div class="sec"><span class="sec-t">Job invites</span><a class="sec-a" href="#">View all ›</a></div>
+      <div class="job-pills">
+        <div class="job-pill"><div class="jp-ico">S</div><div><div class="jp-brand">Safaricom</div><div class="jp-amt">8,500 KES</div></div></div>
+        <div class="job-pill"><div class="jp-ico">N</div><div><div class="jp-brand">Nike Africa</div><div class="jp-amt">5,200 KES</div></div></div>
+      </div>
+      <div class="academy"><div class="aca-ico">🎓</div><div class="aca-body"><div class="aca-row"><span class="aca-title">Creator Academy</span><span class="aca-cta">Explore →</span></div><div class="aca-desc">Level up your creator game with tips, guides & tutorials</div></div></div>
+      <div class="sec" style="margin-top:4px;"><span class="sec-t">Quick actions</span></div>
+      <div class="quick-grid">
+        <div class="qa-card"><div class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div class="qa-t">My rates</div><div class="qa-s">Set your prices</div></div>
+        <div class="qa-card"><div class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="qa-t">Support</div><div class="qa-s">Get help</div></div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <div class="nav-i on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-lbl" style="color:#93C5FD;">Home</span></div>
+      <div class="nav-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span class="nav-lbl">Jobs</span></div>
+      <div class="nav-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span class="nav-lbl">Pay</span></div>
+      <div class="nav-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-lbl">Profile</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     L3 — OCEAN TEAL HERO
+     Deep teal hero zone → crisp white
+══════════════════════════════════ -->
+<div class="variant l3">
+  <span class="v-label">L3 — Ocean Teal Hero</span>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <div class="hero-zone">
+        <div class="status">
+          <span class="stime">13:03</span>
+          <div class="sicons">
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="5" width="3" height="7" rx="1" fill="rgba(255,255,255,0.8)"/><rect x="4.5" y="3" width="3" height="9" rx="1" fill="rgba(255,255,255,0.8)"/><rect x="9" y="1" width="3" height="11" rx="1" fill="rgba(255,255,255,0.8)"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="rgba(255,255,255,0.3)"/></svg>
+            <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 9.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" fill="rgba(255,255,255,0.8)"/><path d="M4.5 7C5.7 5.8 6.8 5 8 5s2.3.8 3.5 2" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" stroke-linecap="round"/><path d="M1.5 4C3.3 2.2 5.5 1 8 1s4.7 1.2 6.5 3" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="2.5" stroke="rgba(255,255,255,0.5)"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="rgba(255,255,255,0.8)"/><path d="M23 4.5v3c.8-.3 1.5-.9 1.5-1.5s-.7-1.2-1.5-1.5Z" fill="rgba(255,255,255,0.4)"/></svg>
+          </div>
+        </div>
+        <div class="top-row">
+          <div class="avatar" style="background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.35);">👩🏽<div class="rating-pip" style="border-color:rgba(255,255,255,0.3);">⭐ 4.8</div></div>
+          <button class="bell-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><div class="dot"></div></button>
+        </div>
+        <div class="greeting">
+          <div class="greet-top">Good afternoon,</div>
+          <div class="greet-name">Sarah 👋</div>
+        </div>
+        <div class="banner-capsule">
+          <div class="banner-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+          <div class="banner-text"><div class="banner-label">Active right now</div><div class="banner-title">You have 2 active campaigns</div></div>
+          <div class="banner-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+        </div>
+        <div class="stats-row stats-row-hero">
+          <div class="stat-chip"><div class="sc-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="sc-val">24</div><div class="sc-lbl">Jobs done</div></div></div>
+          <div class="stat-chip"><div class="sc-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><div><div class="sc-val">2</div><div class="sc-lbl">Campaigns</div></div></div>
+        </div>
+      </div><!-- /hero-zone -->
+
+      <div class="white-zone">
+        <div style="padding-top:20px;">
+          <div class="earn-card" style="margin-top:0;">
+            <div class="earn-top-row">
+              <div><div class="earn-label">Total Earnings</div><div class="earn-num">12,450<span class="earn-cur">KES</span></div></div>
+              <button class="earn-cta">View Details</button>
+            </div>
+            <div class="earn-divider"></div>
+            <div class="earn-pills">
+              <div class="earn-pill"><div class="ep-label">Paid</div><div class="ep-val">9,800<span class="ep-cur">KES</span></div></div>
+              <div class="earn-pill"><div class="ep-label">Pending</div><div class="ep-val">2,650<span class="ep-cur">KES</span></div></div>
+            </div>
+          </div>
+          <div class="sec"><span class="sec-t">Active campaigns</span><a class="sec-a" href="#">View all ›</a></div>
+          <div class="camp-list">
+            <div class="camp-card"><div class="camp-logo" style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;flex-shrink:0;background:linear-gradient(135deg,#CFFAFE,#A5F3FC);color:#0E7490;">A</div><div class="camp-info"><div class="camp-brand">AfriStyle Fashion</div><div class="camp-sub">Summer Collection Launch</div><div class="camp-foot"><span class="badge badge-w">Content Due</span><span class="camp-amt">450 KES</span></div></div></div>
+            <div class="camp-card"><div class="camp-logo" style="width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;flex-shrink:0;background:linear-gradient(135deg,#CFFAFE,#A5F3FC);color:#0E7490;">T</div><div class="camp-info"><div class="camp-brand">TechHub Africa</div><div class="camp-sub">App Launch Campaign</div><div class="camp-foot"><span class="badge badge-i">Under Review</span><span class="camp-amt">600 KES</span></div></div></div>
+          </div>
+          <div class="sec"><span class="sec-t">Job invites</span><a class="sec-a" href="#">View all ›</a></div>
+          <div class="job-pills">
+            <div class="job-pill"><div class="jp-ico">S</div><div><div class="jp-brand">Safaricom</div><div class="jp-amt">8,500 KES</div></div></div>
+            <div class="job-pill"><div class="jp-ico">N</div><div><div class="jp-brand">Nike Africa</div><div class="jp-amt">5,200 KES</div></div></div>
+          </div>
+          <div class="academy"><div class="aca-ico">🎓</div><div class="aca-body"><div class="aca-row"><span class="aca-title">Creator Academy</span><span class="aca-cta">Explore →</span></div><div class="aca-desc">Level up your creator game with tips, guides & tutorials</div></div></div>
+          <div class="sec" style="margin-top:4px;"><span class="sec-t">Quick actions</span></div>
+          <div class="quick-grid">
+            <div class="qa-card"><div class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div class="qa-t">My rates</div><div class="qa-s">Set your prices</div></div>
+            <div class="qa-card"><div class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="qa-t">Support</div><div class="qa-s">Get help</div></div>
+          </div>
+        </div>
+      </div><!-- /white-zone -->
+    </div><!-- /screen -->
+
+    <div class="bottom-nav">
+      <div class="nav-i on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-lbl" style="color:#67E8F9;">Home</span></div>
+      <div class="nav-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span class="nav-lbl">Jobs</span></div>
+      <div class="nav-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span class="nav-lbl">Pay</span></div>
+      <div class="nav-i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-lbl">Profile</span></div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

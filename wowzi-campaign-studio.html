@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wowzi Campaign Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<style>
+:root {
+  --navy:    #0d1c4a;
+  --brand:   #1E6AE1;
+  --blue:    #1D64D8;
+  --l-blue:  #3B82F6;
+  --sky:     #0EA5E9;
+  --sky-s:   #139AF3;
+  --teal:    #06B1C4;
+  --l-teal:  #14B8A6;
+  --ink:     #0F172A;
+  --mid:     #64748B;
+  --mid-lt:  #94A3B8;
+  --surface: #F8FAFC;
+  --line:    #E2E8F0;
+  --white:   #FFFFFF;
+  --f-d:    'Figtree', system-ui, sans-serif;
+  --f-ui:   'Inter', system-ui, sans-serif;
+  --f-mono: 'DM Mono', monospace;
+  --sh-sm: 0 2px 8px rgba(15,23,42,.08),0 1px 3px rgba(15,23,42,.05);
+  --sh-xl: 0 24px 60px rgba(15,23,42,.22),0 8px 24px rgba(15,23,42,.14);
+  --sidebar: 348px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:var(--f-ui);background:var(--surface);color:var(--ink);-webkit-font-smoothing:antialiased}
+
+/* ── APP SHELL ── */
+.app{display:flex;flex-direction:column;height:100vh}
+.app-header{height:54px;flex-shrink:0;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:12px;box-shadow:var(--sh-sm);z-index:100}
+.hdr-logo{font-family:var(--f-d);font-weight:800;font-size:.9rem;letter-spacing:-.03em;background:linear-gradient(120deg,var(--navy) 0%,var(--brand) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hdr-sep{width:1px;height:16px;background:var(--line)}
+.hdr-sub{font-size:.75rem;font-weight:500;color:var(--mid)}
+.hdr-badge{font-family:var(--f-mono);font-size:.4rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:rgba(14,165,233,.08);border:1px solid rgba(14,165,233,.2);color:#0284C7}
+.hdr-spacer{flex:1}
+.hdr-tag{font-family:var(--f-mono);font-size:.4rem;color:var(--mid-lt);letter-spacing:.1em}
+.app-body{display:flex;flex:1;overflow:hidden}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar);flex-shrink:0;background:#fff;border-right:1px solid var(--line);overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+.sb-sec{padding:18px 18px 0}
+.sb-sec:last-child{padding-bottom:24px}
+.sb-div{height:1px;background:var(--line);margin:18px 0 0}
+.sb-lbl{font-family:var(--f-mono);font-size:.44rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mid-lt);display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.sb-lbl::before{content:'';width:10px;height:1.5px;background:var(--line);border-radius:1px}
+
+/* Forms */
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.fg:last-child{margin-bottom:0}
+.fg label{font-size:.7rem;font-weight:600;color:var(--ink)}
+.fg .hint{font-size:.6rem;color:var(--mid-lt);display:inline}
+input[type=text],textarea{font-family:var(--f-ui);font-size:.76rem;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:8px 11px;outline:none;width:100%;transition:border-color .14s,box-shadow .14s,background .14s}
+input[type=text]:focus,textarea:focus{border-color:var(--sky);background:#fff;box-shadow:0 0 0 3px rgba(14,165,233,.1)}
+textarea{resize:vertical;min-height:62px;line-height:1.6}
+
+/* Platform cards */
+.plt-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.plt-card{border:1.5px solid var(--line);border-radius:10px;padding:9px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:all .13s;background:var(--surface)}
+.plt-card:hover{border-color:var(--sky);background:rgba(14,165,233,.03)}
+.plt-card.active{border-color:var(--sky);background:rgba(14,165,233,.07)}
+.plt-icon{background:var(--line);border-radius:3px;transition:background .13s}
+.plt-card.active .plt-icon{background:var(--sky)}
+.plt-name{font-family:var(--f-mono);font-size:.41rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
+.plt-card.active .plt-name{color:var(--sky)}
+.plt-dim{font-family:var(--f-mono);font-size:.37rem;color:var(--mid-lt)}
+
+/* Template thumbnails */
+.tpl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.tpl-card{border:1.5px solid var(--line);border-radius:9px;overflow:hidden;cursor:pointer;transition:all .13s}
+.tpl-card:hover{border-color:var(--sky)}
+.tpl-card.active{border-color:var(--sky);box-shadow:0 0 0 3px rgba(14,165,233,.12)}
+.tpl-thumb{height:52px;position:relative;overflow:hidden;flex-shrink:0}
+.tpl-label{font-family:var(--f-mono);font-size:.38rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 7px;color:var(--mid);border-top:1px solid var(--line);background:var(--surface)}
+.tpl-card.active .tpl-label{color:var(--sky);background:rgba(14,165,233,.05)}
+
+/* Tier chips */
+.tier-row{display:flex;gap:6px}
+.tier-chip{flex:1;border:1.5px solid var(--line);border-radius:8px;padding:8px 6px;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--surface);transition:all .13s}
+.tier-chip:hover{transform:translateY(-1px)}
+.tier-dot{width:7px;height:7px;border-radius:50%}
+.tier-name{font-family:var(--f-mono);font-size:.41rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.tier-chip[data-tier=pro] .tier-dot{background:var(--navy)}
+.tier-chip[data-tier=launch] .tier-dot{background:linear-gradient(135deg,var(--l-blue),var(--l-teal))}
+.tier-chip[data-tier=create] .tier-dot{background:linear-gradient(105deg,var(--sky-s),var(--teal))}
+.tier-chip[data-tier=pro].active{border-color:var(--navy);background:rgba(13,28,74,.05)}
+.tier-chip[data-tier=launch].active{border-color:var(--l-blue);background:rgba(59,130,246,.06)}
+.tier-chip[data-tier=create].active{border-color:var(--sky);background:rgba(14,165,233,.06)}
+.tier-chip[data-tier=pro] .tier-name{color:var(--navy)}
+.tier-chip[data-tier=launch] .tier-name{color:var(--l-blue)}
+.tier-chip[data-tier=create] .tier-name{color:#0284C7}
+
+/* Download button */
+.btn-dl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px 20px;border-radius:10px;border:none;font-family:var(--f-d);font-weight:700;font-size:.8rem;cursor:pointer;transition:all .18s;letter-spacing:-.01em}
+.btn-dl.pro{background:var(--navy);color:#fff}
+.btn-dl.launch{background:linear-gradient(135deg,var(--l-blue),var(--l-teal));color:#fff}
+.btn-dl.create{background:linear-gradient(105deg,var(--sky-s),var(--teal));color:#fff}
+.btn-dl:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(29,100,216,.35)}
+.btn-dl:active{transform:none;box-shadow:none}
+.btn-dl:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* Preview area */
+.preview-area{flex:1;display:flex;flex-direction:column;align-items:center;overflow:auto;padding:28px;background:#D8DDE8;background-image:linear-gradient(rgba(0,0,0,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.025) 1px,transparent 1px);background-size:20px 20px;gap:20px}
+.preview-toolbar{display:flex;align-items:center;gap:10px;flex-shrink:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:9px;padding:7px 14px;box-shadow:var(--sh-sm)}
+.tb-dim{font-family:var(--f-mono);font-size:.42rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
+.tb-sep{width:1px;height:12px;background:var(--line)}
+.tb-zoom{font-family:var(--f-mono);font-size:.42rem;color:var(--mid-lt)}
+.preview-scaler{box-shadow:var(--sh-xl);border-radius:4px;overflow:hidden;flex-shrink:0}
+#campaign-preview{display:block;transform-origin:top left;-webkit-font-smoothing:antialiased}
+
+/* Loading */
+.loading{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.65);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;opacity:0;pointer-events:none;transition:opacity .2s}
+.loading.show{opacity:1;pointer-events:auto}
+.loading-spinner{width:38px;height:38px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;animation:spin .75s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-txt{font-family:var(--f-ui);font-size:.82rem;color:rgba(255,255,255,.75)}
+
+/* Image upload */
+.img-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.5px dashed var(--line);border-radius:10px;cursor:pointer;transition:all .15s;background:var(--surface);position:relative;overflow:hidden;min-height:78px;outline:none;}
+.img-zone:hover{border-color:var(--sky);background:rgba(14,165,233,.03);}
+.img-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;z-index:2;}
+.img-zone-placeholder{display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px;pointer-events:none;}
+.img-zone-thumb{width:100%;height:80px;object-fit:cover;border-radius:8px;display:none;pointer-events:none;}
+.img-zone-txt{font-family:var(--f-mono);font-size:.43rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mid-lt);}
+.img-ai-row{display:flex;gap:6px;margin-top:8px;}
+.btn-ai{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-family:var(--f-ui);font-size:.72rem;font-weight:600;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:all .13s;white-space:nowrap;}
+.btn-ai:hover{border-color:var(--sky);color:var(--sky);background:rgba(14,165,233,.04);}
+.btn-ai:disabled{opacity:.55;pointer-events:none;}
+.btn-ai .ai-spin{display:none;width:11px;height:11px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:spin .6s linear infinite;}
+.btn-ai.loading .ai-spin{display:block;}
+.btn-ai.loading .ai-lbl::before{content:'Generating…'}
+.btn-ai:not(.loading) .ai-lbl::before{content:'✦ AI Generate'}
+.btn-img-clear{flex:0 0 auto;color:#ef4444;border-color:#fecaca;background:#fff5f5;}
+.btn-img-clear:hover{border-color:#ef4444;background:#fef2f2;color:#dc2626;}
+.img-has-photo .img-zone-placeholder{display:none;}
+.img-has-photo .img-zone-thumb{display:block;}
+</style>
+</head>
+<body>
+
+<div class="loading" id="loading">
+  <div class="loading-spinner"></div>
+  <div class="loading-txt">Generating campaign image…</div>
+</div>
+
+<div class="app">
+  <header class="app-header">
+    <div class="hdr-logo">Wowzi</div>
+    <div class="hdr-sep"></div>
+    <div class="hdr-sub">Campaign Studio</div>
+    <span class="hdr-badge">Beta</span>
+    <div class="hdr-spacer"></div>
+    <div class="hdr-tag">Africa's Creator Marketing Infrastructure</div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar">
+
+      <!-- Campaign Details -->
+      <div class="sb-sec">
+        <div class="sb-lbl">Campaign Details</div>
+        <div class="fg">
+          <label>Brand / Campaign Name</label>
+          <input type="text" id="inp-brand" value="Wowzi" placeholder="e.g. Wowzi, Safaricom, KFC">
+        </div>
+        <div class="fg">
+          <label>Main Headline</label>
+          <input type="text" id="inp-headline" value="Creator-led growth for Africa">
+        </div>
+        <div class="fg">
+          <label>Supporting Copy <span class="hint">optional</span></label>
+          <textarea id="inp-subtext">Connect with 181,000 verified creators across Nairobi, Lagos &amp; Accra.</textarea>
+        </div>
+        <div class="fg">
+          <label>CTA Button</label>
+          <input type="text" id="inp-cta" value="Get started" placeholder="e.g. Get started, Shop now">
+        </div>
+        <div class="fg">
+          <label>Key Stat / Badge <span class="hint">optional</span></label>
+          <input type="text" id="inp-stat" value="181K" placeholder="e.g. 181K, 50% OFF, 24hrs">
+        </div>
+        <div class="fg">
+          <label>Hashtags <span class="hint">optional</span></label>
+          <input type="text" id="inp-hashtag" value="#CreatorEconomy #Africa" placeholder="e.g. #CreatorEconomy #Africa">
+        </div>
+      </div>
+
+      <div class="sb-div"></div>
+
+      <!-- Image -->
+      <div class="sb-sec" style="padding-top:16px;">
+        <div class="sb-lbl">Campaign Image</div>
+        <label class="img-zone" id="img-zone">
+          <input type="file" id="inp-img-file" accept="image/*">
+          <img id="img-zone-thumb" class="img-zone-thumb" alt="Campaign image preview">
+          <div class="img-zone-placeholder">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="color:var(--mid-lt)"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <div class="img-zone-txt">Click or drag photo</div>
+          </div>
+        </label>
+        <div class="img-ai-row">
+          <button class="btn-ai" id="btn-ai-img"><span class="ai-spin"></span><span class="ai-lbl"></span></button>
+          <button class="btn-ai btn-img-clear" id="btn-img-clear" style="display:none;">✕ Clear</button>
+        </div>
+        <div class="fg" style="margin-top:8px;">
+          <label>Or paste URL <span class="hint">optional</span></label>
+          <input type="text" id="inp-image" placeholder="https://...">
+        </div>
+        <div style="font-family:var(--f-mono);font-size:.4rem;color:var(--mid-lt);letter-spacing:.06em;margin-top:6px;line-height:1.6;">Auto-generates from your campaign keywords · Hit again for a new image</div>
+      </div>
+
+      <div class="sb-div"></div>
+
+      <!-- Platform -->
+      <div class="sb-sec" style="padding-top:16px;">
+        <div class="sb-lbl">Platform</div>
+        <div class="plt-grid" id="plt-grid">
+          <div class="plt-card active" data-plt="square">
+            <div class="plt-icon" style="width:26px;height:26px;"></div>
+            <div class="plt-name">Square</div>
+            <div class="plt-dim">1080 × 1080</div>
+          </div>
+          <div class="plt-card" data-plt="story">
+            <div class="plt-icon" style="width:17px;height:26px;"></div>
+            <div class="plt-name">Story</div>
+            <div class="plt-dim">1080 × 1920</div>
+          </div>
+          <div class="plt-card" data-plt="landscape">
+            <div class="plt-icon" style="width:30px;height:17px;"></div>
+            <div class="plt-name">Landscape</div>
+            <div class="plt-dim">1200 × 675</div>
+          </div>
+          <div class="plt-card" data-plt="linkedin">
+            <div class="plt-icon" style="width:30px;height:16px;"></div>
+            <div class="plt-name">LinkedIn</div>
+            <div class="plt-dim">1200 × 628</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sb-div"></div>
+
+      <!-- Template -->
+      <div class="sb-sec" style="padding-top:16px;">
+        <div class="sb-lbl">Template Style</div>
+        <div class="tpl-grid" id="tpl-grid">
+
+          <!-- Flash Promo -->
+          <div class="tpl-card active" data-tpl="promo">
+            <div class="tpl-thumb" style="background:#060E1E;overflow:hidden;">
+              <div style="position:absolute;top:0;left:0;right:0;height:40%;background:#1D64D8;clip-path:polygon(0 0,100% 0,100% 60%,0 100%);"></div>
+              <div style="position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;"><div style="font-weight:900;font-size:5px;color:#1D64D8;">50%</div></div>
+              <div style="position:absolute;bottom:6px;left:7px;right:7px;">
+                <div style="width:80%;height:5px;background:rgba(255,255,255,.8);border-radius:2px;margin-bottom:3px;"></div>
+                <div style="width:50%;height:3px;background:rgba(255,255,255,.3);border-radius:2px;margin-bottom:5px;"></div>
+                <div style="width:38%;height:9px;background:#1D64D8;border-radius:999px;"></div>
+              </div>
+            </div>
+            <div class="tpl-label">Flash Promo</div>
+          </div>
+
+          <!-- Showcase -->
+          <div class="tpl-card" data-tpl="showcase">
+            <div class="tpl-thumb" style="background:#F8FAFC;display:flex;">
+              <div style="width:40%;background:linear-gradient(135deg,#3B82F6,#14B8A6);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:5px 6px;">
+                <div style="width:85%;height:5px;background:#0d1c4a;border-radius:2px;margin-bottom:3px;opacity:.7;"></div>
+                <div style="width:60%;height:3px;background:#94A3B8;border-radius:2px;margin-bottom:5px;"></div>
+                <div style="width:45%;height:8px;background:#3B82F6;border-radius:4px;"></div>
+              </div>
+            </div>
+            <div class="tpl-label">Showcase</div>
+          </div>
+
+          <!-- Creator -->
+          <div class="tpl-card" data-tpl="creator">
+            <div class="tpl-thumb" style="background:linear-gradient(160deg,#042038,#0EA5E9 80%,#06B1C4);">
+              <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);">
+                <div style="width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;">
+                  <div style="font-weight:800;font-size:8px;color:rgba(255,255,255,.7);">W</div>
+                </div>
+              </div>
+              <div style="position:absolute;bottom:5px;left:5px;right:5px;display:flex;gap:3px;">
+                <div style="flex:1;height:10px;background:rgba(255,255,255,.08);border-radius:3px;border:1px solid rgba(255,255,255,.1);"></div>
+                <div style="flex:1;height:10px;background:rgba(255,255,255,.08);border-radius:3px;border:1px solid rgba(255,255,255,.1);"></div>
+                <div style="flex:1;height:10px;background:rgba(255,255,255,.08);border-radius:3px;border:1px solid rgba(255,255,255,.1);"></div>
+              </div>
+            </div>
+            <div class="tpl-label">Creator</div>
+          </div>
+
+          <!-- Announcement -->
+          <div class="tpl-card" data-tpl="announce">
+            <div class="tpl-thumb" style="background:#EFF6FF;">
+              <div style="position:absolute;top:0;left:0;right:0;height:35%;background:linear-gradient(135deg,#1D64D8,#0EA5E9);clip-path:polygon(0 0,100% 0,100% 55%,0 100%);"></div>
+              <div style="position:absolute;top:13px;left:50%;transform:translateX(-50%);white-space:nowrap;">
+                <div style="padding:2px 8px;border-radius:999px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.1);display:flex;align-items:center;gap:3px;">
+                  <div style="width:4px;height:4px;border-radius:50%;background:#22C55E;"></div>
+                  <div style="font-family:var(--f-mono);font-size:4px;font-weight:700;color:#0d1c4a;letter-spacing:.05em;">NOW LIVE</div>
+                </div>
+              </div>
+              <div style="position:absolute;bottom:6px;left:7px;right:7px;text-align:center;">
+                <div style="width:70%;height:5px;background:#0d1c4a;border-radius:2px;margin:0 auto 3px;opacity:.7;"></div>
+                <div style="width:45%;height:3px;background:#94A3B8;border-radius:2px;margin:0 auto 5px;"></div>
+                <div style="width:35%;height:8px;background:#1D64D8;border-radius:4px;margin:0 auto;"></div>
+              </div>
+            </div>
+            <div class="tpl-label">Announce</div>
+          </div>
+
+          <!-- Results -->
+          <div class="tpl-card" data-tpl="results">
+            <div class="tpl-thumb" style="background:#0F172A;">
+              <div style="position:absolute;top:7px;left:7px;right:7px;">
+                <div style="width:55%;height:4px;background:rgba(255,255,255,.55);border-radius:2px;margin-bottom:5px;"></div>
+                <div style="display:flex;gap:3px;">
+                  <div style="flex:1;height:18px;background:rgba(255,255,255,.06);border-radius:4px;border-top:2px solid #1D64D8;"></div>
+                  <div style="flex:1;height:18px;background:rgba(255,255,255,.06);border-radius:4px;border-top:2px solid #0EA5E9;"></div>
+                  <div style="flex:1;height:18px;background:rgba(255,255,255,.06);border-radius:4px;border-top:2px solid #06B1C4;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="tpl-label">Results</div>
+          </div>
+
+          <!-- Quote -->
+          <div class="tpl-card" data-tpl="quote">
+            <div class="tpl-thumb" style="background:#F0F4FF;">
+              <div style="position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,#1D64D8,#0EA5E9);"></div>
+              <div style="position:absolute;top:5px;left:8px;font-weight:900;font-size:24px;color:rgba(29,100,216,.15);line-height:1;">"</div>
+              <div style="position:absolute;bottom:7px;left:8px;right:7px;">
+                <div style="width:85%;height:4px;background:#0d1c4a;border-radius:2px;margin-bottom:3px;opacity:.6;"></div>
+                <div style="width:70%;height:3px;background:#0d1c4a;border-radius:2px;margin-bottom:3px;opacity:.4;"></div>
+                <div style="width:50%;height:2px;background:#94A3B8;border-radius:2px;"></div>
+              </div>
+            </div>
+            <div class="tpl-label">Quote</div>
+          </div>
+
+          <!-- Bold Impact -->
+          <div class="tpl-card" data-tpl="impact">
+            <div class="tpl-thumb" style="background:#060E1E;overflow:hidden;">
+              <div style="position:absolute;top:0;left:0;bottom:0;width:3px;background:linear-gradient(180deg,#1D64D8,#0EA5E9);"></div>
+              <div style="position:absolute;top:50%;right:-4px;transform:translateY(-50%);font-weight:900;font-size:34px;color:rgba(255,255,255,.05);line-height:1;letter-spacing:-.04em;">181K</div>
+              <div style="position:absolute;left:8px;top:50%;transform:translateY(-50%);">
+                <div style="font-size:4px;color:rgba(255,255,255,.25);letter-spacing:.15em;margin-bottom:3px;font-weight:700;">REACH</div>
+                <div style="font-weight:900;font-size:16px;color:#1D64D8;letter-spacing:-.04em;line-height:1;">181K</div>
+                <div style="width:16px;height:2px;background:linear-gradient(90deg,#1D64D8,#0EA5E9);border-radius:1px;margin-top:3px;"></div>
+              </div>
+              <div style="position:absolute;bottom:6px;left:8px;right:7px;">
+                <div style="width:70%;height:4px;background:rgba(255,255,255,.55);border-radius:2px;margin-bottom:3px;"></div>
+                <div style="width:40%;height:7px;background:#1D64D8;border-radius:999px;"></div>
+              </div>
+            </div>
+            <div class="tpl-label">Bold Impact</div>
+          </div>
+
+          <!-- Split Panel -->
+          <div class="tpl-card" data-tpl="split">
+            <div class="tpl-thumb" style="display:flex;overflow:hidden;">
+              <div style="width:38%;background:linear-gradient(160deg,#1D64D8,#0EA5E9);position:relative;display:flex;align-items:center;justify-content:center;">
+                <div style="width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;">
+                  <div style="font-weight:900;font-size:9px;color:rgba(255,255,255,.7);">W</div>
+                </div>
+              </div>
+              <div style="flex:1;background:#FAFBFF;display:flex;flex-direction:column;justify-content:flex-end;padding:5px 6px;position:relative;">
+                <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#1D64D8,#0EA5E9);"></div>
+                <div style="width:90%;height:5px;background:#0d1c4a;border-radius:2px;margin-bottom:3px;opacity:.7;"></div>
+                <div style="width:65%;height:3px;background:#94A3B8;border-radius:2px;margin-bottom:5px;"></div>
+                <div style="width:45%;height:8px;background:#1D64D8;border-radius:4px;"></div>
+              </div>
+            </div>
+            <div class="tpl-label">Split Panel</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="sb-div"></div>
+
+      <!-- Tier -->
+      <div class="sb-sec" style="padding-top:16px;">
+        <div class="sb-lbl">Product Tier</div>
+        <div class="tier-row" id="tier-row">
+          <div class="tier-chip active" data-tier="pro"><div class="tier-dot"></div><div class="tier-name">Pro</div></div>
+          <div class="tier-chip" data-tier="launch"><div class="tier-dot"></div><div class="tier-name">Launch</div></div>
+          <div class="tier-chip" data-tier="create"><div class="tier-dot"></div><div class="tier-name">Create</div></div>
+        </div>
+      </div>
+
+      <div class="sb-div"></div>
+
+      <!-- Download -->
+      <div class="sb-sec" style="padding-top:16px;padding-bottom:24px;">
+        <button class="btn-dl pro" id="btn-dl">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Download PNG
+        </button>
+        <div style="font-family:var(--f-mono);font-size:.38rem;color:var(--mid-lt);letter-spacing:.08em;text-align:center;margin-top:8px;">Full-resolution · 2× retina export</div>
+      </div>
+
+    </aside>
+
+    <!-- PREVIEW -->
+    <main class="preview-area" id="preview-area">
+      <div class="preview-toolbar">
+        <span class="tb-dim" id="tb-dim">1080 × 1080px</span>
+        <div class="tb-sep"></div>
+        <span class="tb-zoom" id="tb-zoom">@ 100%</span>
+        <div class="tb-sep"></div>
+        <span class="tb-dim" style="color:var(--mid-lt);" id="tb-fmt">Square 1:1</span>
+      </div>
+      <div class="preview-scaler" id="preview-scaler">
+        <div id="campaign-preview"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+/* ═══════════════ STATE ═══════════════ */
+const S = {
+  plt:'square', tpl:'promo', tier:'pro',
+  brand:'Wowzi', headline:'Creator-led growth\nfor Africa',
+  subtext:'Connect with 181,000 verified creators across Nairobi, Lagos & Accra.',
+  cta:'Get started', stat:'181K', hashtag:'#CreatorEconomy #Africa',
+  image:'',
+};
+const PLTS = {
+  square:   {w:1080,h:1080,label:'Square 1:1'},
+  story:    {w:1080,h:1920,label:'Story 9:16'},
+  landscape:{w:1200,h:675, label:'Landscape 16:9'},
+  linkedin: {w:1200,h:628, label:'LinkedIn 1.91:1'},
+};
+
+/* ═══════════════ HELPERS ═══════════════ */
+const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+const escRaw = s => String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+
+// Scale pixel value proportionally to canvas width (base=1080)
+function sz(px,w,min=6){return Math.max(min,Math.round(px*w/1080))}
+
+function tc(tier){
+  if(tier==='pro') return {
+    // Pro: Navy is the canvas. Pro Blue is the accent. Zero sky-blue.
+    dark:'#0d1c4a',              // Pro Navy — the actual canvas colour
+    deep:'#060E1E',              // Ultra-deep for shadow areas only
+    a1:'#1D64D8',                // Pro Blue — bright accent on navy
+    a2:'#1550B8',                // Mid blue (no sky/teal)
+    slab:'#1D64D8',              // Slab fill: solid Pro Blue on navy bg
+    grad:'linear-gradient(135deg,#0d1c4a,#1D64D8)',
+    gradD:'linear-gradient(135deg,#060E1E 0%,#0d1c4a 55%,#1D64D8 100%)',
+    gradFull:'linear-gradient(135deg,#0d1c4a,#1D64D8)',
+    tag:'rgba(29,100,216,.14)', tagB:'rgba(29,100,216,.3)', tagT:'#93C5FD',
+    ctaBg:'#1D64D8', light:'#EFF6FF', lightLine:'#BFDBFE',
+    r:6,   // Pro: sharp 6px (enterprise precision)
+  };
+  if(tier==='launch') return {
+    // Launch: Blue-to-Teal gradient — momentum, activation
+    dark:'#061836',
+    deep:'#030D1E',
+    a1:'#3B82F6',                // Launch Blue
+    a2:'#14B8A6',                // Launch Teal
+    slab:'linear-gradient(135deg,#3B82F6,#14B8A6)',
+    grad:'linear-gradient(135deg,#3B82F6,#14B8A6)',
+    gradD:'linear-gradient(135deg,#061836 0%,#1D4ED8 40%,#3B82F6 70%,#14B8A6 100%)',
+    gradFull:'linear-gradient(135deg,#3B82F6,#14B8A6)',
+    tag:'rgba(59,130,246,.14)', tagB:'rgba(59,130,246,.3)', tagT:'#BAE6FD',
+    ctaBg:'#3B82F6', light:'#EFF6FF', lightLine:'#BFDBFE',
+    r:12,  // Launch: friendly medium radius
+  };
+  return {
+    // Create: Sky→Teal gradient (105deg exact) — light, bright, creator-first
+    dark:'#031420',
+    deep:'#010B14',
+    a1:'#139AF3',                // Create Sky — matches gradient start
+    a2:'#06B1C4',                // Create Teal — gradient end
+    slab:'linear-gradient(105deg,#139AF3 21.54%,#06B1C4 95.23%)',
+    grad:'linear-gradient(105deg,#139AF3 21.54%,#06B1C4 95.23%)',
+    gradD:'linear-gradient(105deg,#031420 0%,#0369A1 30%,#139AF3 65%,#06B1C4 100%)',
+    gradFull:'linear-gradient(105deg,#139AF3 21.54%,#06B1C4 95.23%)',
+    tag:'rgba(14,165,233,.14)', tagB:'rgba(14,165,233,.3)', tagT:'#BAE6FD',
+    ctaBg:'#139AF3', light:'#E0F7FF', lightLine:'#BAE6FD',
+    r:999, // Create: pill radius — creator-coded, expressive
+  };
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TEMPLATE 1 — TYPE HERO
+   Full-bleed dark canvas · Left accent bar · Grain overlay
+   Enormous headline as design · No diagonal slabs
+═══════════════════════════════════════════════════════════ */
+function tpl_promo(c,w,h){
+  const t=tc(c.tier), p=sz(72,w), P=h>w;
+  const hl=sz(P?100:112,w);
+  return `
+<div style="width:${w}px;height:${h}px;background:${t.dark};position:relative;overflow:hidden;font-family:'Figtree',sans-serif;">
+
+  <!-- grain -->
+  <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:${sz(22,w)}px ${sz(22,w)}px;"></div>
+
+  <!-- left accent bar -->
+  <div style="position:absolute;top:0;left:0;bottom:0;width:${sz(5,w)}px;background:${t.grad};"></div>
+
+  <!-- ambient glow -->
+  <div style="position:absolute;top:${sz(-80,w)}px;left:${sz(-80,w)}px;width:${sz(500,w)}px;height:${sz(500,w)}px;background:radial-gradient(circle,${t.a1}22 0%,transparent 68%);"></div>
+
+  <!-- ghost watermark -->
+  <div style="position:absolute;bottom:${sz(-20,w)}px;right:${sz(-30,w)}px;font-family:'Figtree',sans-serif;font-weight:900;font-size:${sz(P?340:280,w)}px;line-height:1;color:rgba(255,255,255,.028);letter-spacing:-.06em;user-select:none;white-space:nowrap;">W</div>
+
+  <!-- eyebrow -->
+  <div style="position:absolute;top:${p}px;left:${p+sz(18,w)}px;font-family:'DM Mono',monospace;font-size:${sz(13,w)}px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.28);">Campaign · ${new Date().getFullYear()}</div>
+
+  <!-- MAIN HEADLINE — typography IS the design -->
+  <div style="position:absolute;top:${sz(P?160:140,w)}px;left:${p+sz(18,w)}px;right:${p}px;bottom:${sz(P?220:180,w)}px;display:flex;flex-direction:column;justify-content:center;">
+    <div style="font-family:'Figtree',sans-serif;font-weight:900;font-size:${hl}px;line-height:.92;letter-spacing:-.04em;color:#fff;text-transform:uppercase;">${esc(c.headline)}</div>
+    ${c.subtext?`<div style="font-family:'Inter',sans-serif;font-size:${sz(21,w)}px;color:rgba(255,255,255,.4);line-height:1.65;margin-top:${sz(32,w)}px;max-width:${sz(640,w)}px;">${esc(c.subtext)}</div>`:``}
+  </div>
+
+  <!-- bottom row: stat pill + CTA -->
+  <div style="position:absolute;bottom:${sz(P?60:56,w)}px;left:${p+sz(18,w)}px;right:${p}px;display:flex;align-items:center;gap:${sz(16,w)}px;flex-wrap:wrap;">
+    ${c.stat?`<div style="display:inline-flex;align-items:center;gap:${sz(10,w)}px;padding:${sz(10,w)}px ${sz(24,w)}px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);"><div style="font-family:'Figtree',sans-serif;font-weight:900;font-size:${sz(24,w)}px;color:#fff;letter-spacing:-.03em;">${esc(c.stat)}</div><div style="font-family:'DM Mono',monospace;font-size:${sz(12,w)}px;color:rgba(255,255,255,.38);letter-spacing:.1em;text-transform:uppercase;">creators</div></div>`:''}
+    ${c.cta?`<div style="display:inline-flex;align-items:center;gap:${sz(10,w)}px;font-family:'Figtree',sans-serif;font-weight:700;font-size:${sz(19,w)}px;padding:${sz(13,w)}px ${sz(34,w)}px;border-radius:${sz(t.r,w)}px;background:${t.slab};color:#fff;">${esc(c.cta)} →</div>`:``}
+  </div>
+
+  <!-- bottom meta -->
+  <div style="position:absolute;bottom:${sz(P?24:22,w)}px;left:${p+sz(18,w)}px;right:${p}px;display:flex;align-items:center;justify-content:space-between;">
+    ${c.hashtag?`<div style="font-family:'DM Mono',monospace;font-size:${sz(11,w)}px;color:rgba(255,255,255,.14);letter-spacing:.04em;">${esc(c.hashtag)}</div>`:'<div></div>'}
+    <div style="font-family:'DM Mono',monospace;font-size:${sz(11,w)}px;color:rgba(255,255,255,.13);letter-spacing:.1em;">wowzi.co</div>
+  </div>
+</div>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TEMPLATE 2 — BENTO GRID
+   Apple-style modular tiles · Gradient hero tile · Stat tile
+   No diagonal slabs · Dark canvas throughout
+═══════════════════════════════════════════════════════════ */
+function tpl_showcase(c,w,h){
+  const t=tc(c.tier), gap=sz(10,w), P=h>w, L=w>h*1.2;
+  const pad=sz(28,w);
+  const r=sz(Math.min(t.r,20),w);
+  const tileBase=`border-radius:${r}px;overflow:hidden;position:relative;flex-shrink:0;`;
+
+  const heroBg=c.image?`background:url('${c.image}') center/cover no-repeat;`:`background:${t.gradD};`;
+  const heroTile=(tw,th)=>`
+<div style="${tileBase}width:${tw}px;height:${th}px;${heroBg}">
+  ${c.image?`<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,rgba(0,0,0,.15) 50%,transparent 100%);"></div>`:`<div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:${sz(24,w)}px ${sz(24,w)}px;"></div>`}
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:${pad}px;">
+    <div style="font-family:'DM Mono',monospace;font-size:${sz(12,w)}px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:${sz(8,w)}px;">${esc(c.brand)}</div>
+    <div style="font-family:'Figtree',sans-serif;font-weight:900;font-size:${sz(P?52:44,w)}px;line-height:.96;letter-spacing:-.036em;color:#fff;">${esc(c.headline)}</div>
+  </div>
+</div>`;
+
+  const statTile=(tw,th)=>`
+<div style="${tileBase}width:${tw}px;height:${th}px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);">
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:${pad}px;gap:${sz(4,w)}px;">
+    <div style="font-family:'Figtree',sans-serif;font-weight:900;font-size:${sz(P?72:60,w)}px;letter-spacing:-.05em;color:#fff;line-height:1;">${esc(c.stat||'181K')}</div>
+    <div style="font-family:'DM Mono',monospace;font-size:${sz(11,w)}px;color:rgba(255,255,255,.3);letter-spacing:.14em;text-transform:uppercase;">Creators</div>
+  </div>
+  <div style="position:absolute;bottom:0;left:0;right:0;height:${sz(3,w)}px;background:${t.grad};"></div>
+</div>`;
+
+  const subTile=(tw,th)=>`
+<div style="${tileBase}width:${tw}px;height:${th}px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);">
+  <div style="position:absolute;inset:0;padding:${pad}px;display:flex;flex-direction:column;justify-content:center;">
+    <div style="font-family:'Inter',sans-serif;font-size:${sz(18,w)}px;color:rgba(255,255,255,.45);line-height:1.65;">${esc(c.subtext||'Verified creator network')}</div>
+  </div>
+</div>`;
+
+  const ctaTile=(tw,th)=>`
+<div style="${tileBase}width:${tw}px;height:${th}px;background:${t.slab};">
+  <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:${sz(20,w)}px ${sz(20,w)}px;"></div>
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${sz(10,w)}px;padding:${pad}px;text-align:center;">
+    <div style="font-family:'Figtree',sans-serif;font-weight:800;font-size:${sz(20,w)}px;color:#fff;letter-spacing:-.02em;">${esc(c.cta||'Get started')}</div>
+    <div style="width:${sz(32,w)}px;height:${sz(32,w)}px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:${sz(16,w)}px;color:#fff;">→</div>
+  </div>
+</div>`;
+
+  if(P){
+    const col=Math.floor((w-gap*3)/2);
+    const row1=Math.floor((h-gap*3)*.54);
+    const row2=Math.floor((h-gap*3)*.26);
+    const row3=(h-gap*3)-row1-row2;
+    return `<div style="width:${w}px;height:${h}px;background:${t.dark};padding:${gap}px;display:flex;flex-direction:column;gap:${gap}px;box-sizing:border-box;font-family:'Figtree',sans-serif;"><div style="display:flex;gap:${gap}px;">${heroTile(w-gap*2,row1)}</div><div style="display:flex;gap:${gap}px;">${statTile(col,row2)}${subTile(col,row2)}</div><div style="display:flex;gap:${gap}px;">${ctaTile(w-gap*2,row3)}</div></div>`;
+  }
+  if(L){
+    const lw=Math.floor((w-gap*3)*.52);
+    const rw=(w-gap*3)-lw;
+    const rh1=Math.floor((h-gap*3)*.48);
+    const rh2=Math.floor((h-gap*3)*.28);
+    const rh3=(h-gap*3)-rh1-rh2;
+    return `<div style="width:${w}px;height:${h}px;background:${t.dark};padding:${gap}px;display:flex;gap:${gap}px;box-sizing:border-box;font-family:'Figtree',sans-serif;">${heroTile(lw,h-gap*2)}<div style="display:flex;flex-direction:column;gap:${gap}px;flex:1;">${statTile(rw,rh1)}${subTile(rw,rh2)}${ctaTile(rw,rh3)}</div></div>`;
+  }
+  const hw=Math.floor((w-gap*3)/2);
+  const hh1=Math.floor((h-gap*3)*.56);
+  const hh2=(h-gap*3)-hh1;
+  return `<div style="width:${w}px;height:${h}px;background:${t.dark};padding:${gap}px;display:flex;flex-direction:column;gap:${gap}px;box-sizing:border-box;font-family:'Figtree',sans-serif;"><div style="display:flex;gap:${gap}px;">${heroTile(w-gap*2,hh1)}</div><div style="display:flex;gap:${gap}px;">${statTile(hw,hh2)}${ctaTile(hw,hh2)}</div></div>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TEMPLATE 3 — GLASS PROFILE
+   Full gradient background · Central glassmorphism card
+   Grain overlay · Backdrop-filter blur
+═══════════════════════════════════════════════════════════ */
+function tpl_creator(c,w,h){
+  const t=tc(c.tier), p=sz(64,w), P=h>w;
+  const raw=escRaw(c.brand);
+  const initial=raw.charAt(0).toUpperCase();
+  const handle='@'+raw.toLowerCase().replace(/\s+/g,'');
+  const avR=sz(P?110:88,w);
+  const cardW=P?Math.round(w*.84):Math.round(w*.64);
+  const cardPad=sz(36,w);
+
+  const parts=(c.stat||'181K · 4.5% · 48').split('·').map(x=>x.trim());
+  const stats=[
+    {v:parts[0]||'181K', l:'Followers'},
+    {v:parts[1]||'4.5%', l:'Engagement'},
+    {v:parts[2]||'48',   l:'Campaigns'},
+  ];
+
+  const creatorBg=c.image?`background:url('${c.image}') center/cover no-repeat;`:`background:${t.gradD};`;
+  return `
+<div style="width:${w}px;height:${h}px;${creatorBg}position:relative;overflow:hidden;font-family:'Figtree',sans-serif;">
+
+  <!-- overlay for image legibility -->
+  ${c.image?`<div style="position:absolute;inset:0;background:rgba(0,0,0,.52);"></div>`:''}
+
+  <!-- grain -->
+  <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px);background-size:${sz(20,w)}px ${sz(20,w)}px;"></div>
+
+  <!-- glow spots -->
+  <div style="position:absolute;top:${sz(-100,w)}px;right:${sz(-80,w)}px;width:${sz(420,w)}px;height:${sz(420,w)}px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12) 0%,transparent 65%);"></div>
+  <div style="position:absolute;bottom:${sz(-80,w)}px;left:${sz(-60,w)}px;width:${sz(360,w)}px;height:${sz(360,w)}px;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.18) 0%,transparent 65%);"></div>
+
+  <!-- eyebrow -->
+  <div style="position:absolute;top:${sz(40,w)}px;left:0;right:0;text-align:center;font-family:'DM Mono',monospace;font-size:${sz(12,w)}px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);">Creator Spotlight</div>
+
+  <!-- LIVE badge -->
+  <div style="position:absolute;top:${sz(36,w)}px;right:${sz(36,w)}px;display:inline-flex;align-items:center;gap:${sz(6,w)}px;padding:${sz(6,w)}px ${sz(14,w)}px;border-radius:999px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.25);">
+    <div style="width:${sz(6,w)}px;height:${sz(6,w)}px;border-radius:50%;background:#22C55E;"></div>
+    <div style="font-family:'DM Mono',monospace;font-size:${sz(11,w)}px;font-weight:700;color:#4ADE80;letter-spacing:.1em;">LIVE</div>
+  </div>
+
+  <!-- GLASS CARD -->
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:${cardW}px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:${sz(28,w)}px;padding:${cardPad}px;display:flex;flex-direction:column;align-items:center;gap:${sz(18,w)}px;text-align:center;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 ${sz(24,w)}px ${sz(64,w)}px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.2);">
+
+    <!-- avatar -->
+    <div style="width:${avR}px;height:${avR}px;border-radius:50%;background:rgba(255,255,255,.15);border:${sz(3,w)}px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;">
+      <div style="font-family:'Figtree',sans-serif;font-weight:900;font-size:${sz(38,w)}px;color:rgba(255,255,255,.6);text-transform:uppercase;">${initial}</div>
+    </div>
+
+    <!-- name + handle -->
+    <div>
+      <div style="font-family:'Figtree',sans-serif;font-weight:800;font-size:${sz(P?40:34,w)}px;line-height:1.0;letter-spacing:-.03em;color:#fff;">${esc(c.headline)}</div>
+      <div style="font-family:'DM Mono',monospace;font-size:${sz(15,w)}px;color:rgba(255,255,255,.4);letter-spacing:.06em;margin-top:${sz(4,w)}px;">${handle}</div>
+    </div>
+
+    <!-- stats row -->
+    <div style="display:flex;width:100%;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);padding:${sz(14,w)}px 0;">
+      ${stats.map((s,i)=>`<div style="flex:1;text-align:center;${i>0?'border-left:1px solid rgba(255,255,255,.08);':''}"><div style="font-family:'Figtree',sans-serif;font-weight:900;font-size:${sz(24,w)}px;color:#fff;letter-spacing:-.03em;">${s.v}</div><div style="font-family:'DM Mono',monospace;font-size:${sz(10,w)}px;color:rgba(255,255,255,.28);letter-spacing:.12em;text-transform:uppercase;margin-top:${sz(2,w)}px;">${s.l}</div></div>`).join('')}
+    </div>
+
+    ${c.subtext?`<div style="font-family:'Inter',sans-serif;font-size:${sz(17,w)}px;color:rgba(255,255,255,.48);line-height:1.65;">${esc(c.subtext)}</div>`:''}
+    ${c.cta?`<div style="display:inline-flex;align-items:center;gap:${sz(8,w)}px;font-family:'Figtree',sans-serif;font-weight:700;font-size:${sz(18,w)}px;padding:${sz(12,w)}px ${sz(36,w)}px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;">${esc(c.cta)} →</div>`:''}
+  </div>
+
+  <div style="position:absolute;bottom:${sz(24,w)}px;left:0;right:0;text-align:center;font-family:'DM Mono',monospace;font-size:${sz(11,w)}px;color:rgba(255,255,255,.13);letter-spacing:.1em;">wowzi.co</div>
+</div>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TEMPLATE 4 — BOLD ANNOUNCE
+   Ghost "NOW" watermark · Glass pill badge · Dark canvas
+   Gradient glow orbs · No diagonal slabs
+═══════════════════════════════════════════════════════════ */
+function tpl_announce(c,w,h){
+  const t=tc(c.tier), p=sz(72,w), P=h>w;
+  return `
+<div style="width:${w}px;height:${h}px;background:${t.dark};position:relative;overflow:hidden;font-family:'Figtree',sans-serif;">
+
+  <!-- grain -->
+  <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:${sz(22,w)}px ${sz(22,w)}px;"></div>
+
+  <!-- glow orbs -->
+  <div style="position:absolute;top:${sz(-60,w)}px;left:${sz(-60,w)}px;width:${sz(480,w)}px;height:${sz(480,w)}px;background:radial-gradient(circle,${t.a1}28 0%,transparent 65%);"></div>
+  <div style="position:absolute;bottom:${sz(-80,w)}px;right:${sz(-80,w)}px;width:${sz(400,w)}px;height:${sz(400,w)}px;background:radial-gradient(circle,${t.a2}1E 0%,transparent 65%);"></div>
+
+  <!-- ghost "NOW" watermark -->
+  <div style="position:absolute;bottom:${sz(-30,w)}px;right:${sz(-20,w)}px;font-family:'Figtree',sans-serif;font-weight:900;font-size:${sz(P?420:340,w)}px;line-height:1;color:rgba(255,255,255,.025);letter-spacing:-.06em;user-select:none;">NOW</div>
+
+  <!-- glass pill "NOW LIVE" badge — centered near top -->
+  <div style="position:absolute;top:${sz(P?80:64,w)}px;left:0;right:0;display:flex;justify-content:center;">
+    <div style="display:inline-flex;align-items:center;gap:${sz(10,w)}px;padding:${sz(10,w)}px ${sz(28,w)}px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);">
+      <div style="width:${sz(8,w)}px;height:${sz(8,w)}px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 ${sz(3,w)}px rgba(34,197,94,.22);"></div>
+      <div style="font-family:'DM Mono',monospace;font-size:${sz(14,w)}px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.75);">Now Live</div>
+      ${c.stat?`<div style="font-family:'DM Mono',monospace;font-size:${sz(13,w)}px;font-weight:700;padding:${sz(3,w)}px ${sz(12,w)}px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);">${esc(c.stat)}</div>`:''}
+    </div>
+  </div>
+
+  <!-- centered headline -->
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:${p}px;padding-top:${sz(P?180:150,w)}px;padding-bottom:${sz(P?140:110,w)}px;text-align:center;gap:${sz(18,w)}px;">
+    <div style="font-family:'DM Mono',monospace;font-size:${sz(12,w)}px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:${t.tagT};opacity:.7;">Announcing</div>
+    <div style="font-family:'Figtree',sans-serif;font-weight:900;font-size:${sz(P?80:96,w)}px;line-height:.93;letter-spacing:-.04em;color:#fff;">${esc(c.headline)}</div>
+    ${c.subtext?`<div style="font-family:'Inter',sans-serif;font-size:${sz(21,w)}px;color:rgba(255,255,255,.42);line-height:1.7;max-width:${sz(P?680:620,w)}px;">${esc(c.subtext)}</div>`:''}
+    ${c.cta?`<div style="display:inline-flex;align-items:center;gap:${sz(10,w)}px;font-family:'Figtree',sans-serif;font-weight:700;font-size:${sz(20,w)}px;padding:${sz(14,w)}px ${sz(40,w)}px;border-radius:${sz(t.r,w)}px;background:${t.slab};color:#fff;box-shadow:0 ${sz(6,w)}px ${sz(28,w)}px rgba(0,0,0,.3);">${esc(c.cta)} →</div>`:``}
+  </div>
+
+  <!-- footer -->
+  <div style="position:absolute;bottom:${sz(P?36:30,w)}px;left:${p}px;right:${p}px;display:flex;align-items:center;justify-content:space-between;">
+    <div style="font-family:'Figtree',sans-serif;font-weight:800;font-size:${sz(17,w)}px;color:rgba(255,255,255,.22);letter-spacing:-.02em;">${esc(c.brand)}</div>
+    <div style="display:flex;align-items:center;gap:${sz(14,w)}px;">
+      ${c.hashtag?`<div style="font-family:'DM Mono',monospace;font-size:${sz(11,w)}px;color:rgba(255,255,255,.15);letter-spacing:.04em;">${esc(c.hashtag)}</div>`:''}
+      <div style="font-family:'DM Mono',monospace;font-size:${sz(11,w)}px;color:rgba(255,255,255,.14);letter-spacing:.1em;">wowzi.co</div>
+    </div>
+  </div>
+</div>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TEMPLATE 5 — METRICS GRID
+   Glass metric cards · Deep dark bg · Gradient orbs
+   Large typographic numbers as hero elements
+═══════════════════════════════════════════════════════════ */
+function tpl_results(c,w,h){
+  const t=tc(c.tier), p=sz(60,w), P=h>w;
+  const cols=P?1:3;
+  const metrics=[
+    {v:c.stat||'181K', l:'Creators Reached', grd:t.grad},
+    {v:'4.5%',         l:'Avg. Engagement',  grd:t.gradFull},
+    {v:'48h',          l:'Campaign Delivery', grd:'linear-gradient(135deg,#10B981,#059669)'},
+  ];
+  return `
+<div style="width:${w}px;height:${h}px;background:${t.deep};position:relative;overflow:hidden;font-family:'Figtree',sans-serif;">
+
+  <!-- grain -->
+  <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:${sz(24,w)}px ${sz(24,w)}px;"></div>
+
+  <!-- gradient orbs -->
+  <div style="position:absolute;top:${sz(-80,w)}px;left:${sz(-40,w)}px;width:${sz(500,w)}px;height:${sz(500,w)}px;background:radial-gradient(ellipse at 20% 30%,${t.a1}30 0%,transparent 60%);"></div>
+  <div style="position:absolute;bottom:${sz(-100,w)}px;right:${sz(-60,w)}px;width:${sz(440,w)}px;height:${sz(440,w)}px;background:radial-gradient(ellipse at 80% 70%,${t.a2}22 0%,transparent 60%);"></div>
+
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:${p}px;gap:${sz(24,w)}px;">
+
+    <!-- header -->
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:${sz(20,w)}px;">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:${sz(11,w)}px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:${sz(8,w)}px;">Campaign Results</div>
+        <div style="font-family:'Figtree',sans-serif;font-weight:900;font-size:${sz(P?42:46,w)}px;line-height:1.0;letter-spacing:-.036em;color:#fff;">${esc(c.headline)}</div>
+      </div>
+      <div style="flex-shrink:0;display:inline-flex;align-items:center;gap:${sz(7,w)}px;padding:${sz(8,w)}px ${sz(16,w)}px;border-radius:999px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.18);">
+        <div style="width:${sz(7,w)}px;height:${sz(7,w)}px;border-radius:50%;background:#22C55E;"></div>
+        <div style="font-family:'DM Mono',monospace;font-size:${sz(11,w)}px;font-weight:700;color:#4ADE80;letter-spacing:.08em;">DELIVERED</div>
+      </div>
+    </div>
+
+    <!-- glass metric cards -->
+    <div style="display:grid;grid-template-columns:repeat(${cols},1fr);gap:${sz(10,w)}px;flex:1;">
+      ${metrics.map(m=>`
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:${sz(20,w)}px;padding:${sz(26,w)}px ${sz(22,w)}px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);">
+        <div style="position:absolute;top:0;left:0;right:0;height:${sz(3,w)}px;background:${m.grd};"></div>
+        <div style="font-family:'Figtree',sans-serif;font-weight:900;font-size:${sz(P?52:60,w)}px;letter-spacing:-.04em;color:#fff;line-height:1;margin-bottom:${sz(6,w)}px;">${m.v}</div>
+        <div style="font-family:'DM Mono',monospace;font-size:${sz(11,w)}px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.22);">${m.l}</div>
+      </div>`).join('')}
+    </div>
+
+    <!-- footer -->
+    <div>
+      ${c.subtext?`<div style="font-family:'Inter',sans-serif;font-size:${sz(17,w)}px;color:rgba(255,255,255,.32);line-height:1.65;max-width:70%;margin-bottom:${sz(14,w)}px;">${esc(c.subtext)}</div>`:''}
+      <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.06);padding-top:${sz(14,w)}px;">
+        <div style="font-family:'Figtree',sans-serif;font-weight:800;font-size:${sz(18,w)}px;color:rgba(255,255,255,.4);letter-spacing:-.02em;">${esc(c.brand)}</div>
+        ${c.cta?`<div style="display:inline-block;font-family:'Figtree',sans-serif;font-weight:700;font-size:${sz(15,w)}px;padding:${sz(8,w)}px ${sz(20,w)}px;border-radius:${sz(t.r,w)}px;background:${t.slab};color:#fff;">${esc(c.cta)}</div>`:''}
+        <div style="font-family:'DM Mono',monospace;font-size:${sz(11,w)}px;color:rgba(255,255,255,.13);letter-spacing:.1em;">wowzi.co</div>
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TEMPLATE 6 — GRADIENT QUOTE
+   Full tier gradient canvas · Grain + stripe overlay
+   Glass attribution chip · Bold italic quote
+═══════════════════════════════════════════════════════════ */
+function tpl_quote(c,w,h){
+  const t=tc(c.tier), p=sz(80,w), P=h>w;
+  return `
+<div style="width:${w}px;height:${h}px;background:${t.gradFull};position:relative;overflow:hidden;font-family:'Figtree',sans-serif;">
+
+  <!-- grain texture -->
+  <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:${sz(20,w)}px ${sz(20,w)}px;"></div>
+
+  <!-- stripe overlay for depth -->
+  <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent ${sz(44,w)}px);"></div>
+
+  <!-- dark edge vignette -->
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 100% 100%,rgba(0,0,0,.35) 0%,transparent 55%);"></div>
+
+  <!-- giant open-quote watermark -->
+  <div style="position:absolute;top:${sz(P?-20:0,w)}px;left:${p-sz(20,w)}px;font-family:'Figtree',sans-serif;font-weight:900;font-size:${sz(P?320:280,w)}px;line-height:1;color:rgba(255,255,255,.1);letter-spacing:-.05em;user-select:none;">"</div>
+
+  <!-- stars top -->
+  <div style="position:absolute;top:${p}px;left:${p}px;font-size:${sz(20,w)}px;color:rgba(255,255,255,.7);letter-spacing:${sz(3,w)}px;">★★★★★</div>
+
+  <!-- content -->
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:${p}px;padding-top:${sz(P?160:150,w)}px;padding-bottom:${sz(120,w)}px;gap:${sz(22,w)}px;">
+
+    <!-- quote text -->
+    <div style="font-family:'Figtree',sans-serif;font-weight:700;font-size:${sz(P?48:56,w)}px;line-height:1.2;letter-spacing:-.028em;color:#fff;font-style:italic;max-width:90%;">"${esc(c.headline)}"</div>
+
+    <!-- divider -->
+    <div style="width:${sz(48,w)}px;height:${sz(2,w)}px;background:rgba(255,255,255,.35);border-radius:2px;"></div>
+
+    ${c.subtext?`<div style="font-family:'Inter',sans-serif;font-size:${sz(20,w)}px;color:rgba(255,255,255,.6);line-height:1.6;">${esc(c.subtext)}</div>`:''}
+    ${c.stat?`<div style="font-family:'DM Mono',monospace;font-size:${sz(14,w)}px;color:rgba(255,255,255,.45);letter-spacing:.08em;">${esc(c.stat)}</div>`:''}
+  </div>
+
+  <!-- footer: glass attribution chip -->
+  <div style="position:absolute;bottom:${sz(36,w)}px;left:${p}px;right:${p}px;display:flex;align-items:center;justify-content:space-between;">
+    <div style="display:inline-flex;align-items:center;gap:${sz(10,w)}px;padding:${sz(8,w)}px ${sz(20,w)}px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);">
+      <div style="width:${sz(28,w)}px;height:${sz(28,w)}px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-family:'Figtree',sans-serif;font-weight:900;font-size:${sz(13,w)}px;color:#fff;text-transform:uppercase;">${esc(c.brand).charAt(0)}</div>
+      <div style="font-family:'Figtree',sans-serif;font-weight:700;font-size:${sz(15,w)}px;color:#fff;letter-spacing:-.01em;">${esc(c.brand)}</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:${sz(12,w)}px;">
+      ${c.cta?`<div style="display:inline-flex;align-items:center;font-family:'Figtree',sans-serif;font-weight:700;font-size:${sz(15,w)}px;padding:${sz(9,w)}px ${sz(22,w)}px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;">${esc(c.cta)}</div>`:''}
+      <div style="font-family:'DM Mono',monospace;font-size:${sz(11,w)}px;color:rgba(255,255,255,.3);letter-spacing:.1em;">wowzi.co</div>
+    </div>
+  </div>
+</div>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TEMPLATE 7 — BOLD IMPACT
+   Oversized stat hero · Ghost number backdrop · Left accent bar
+═══════════════════════════════════════════════════════════ */
+function tpl_impact(c,w,h){
+  const t=tc(c.tier), p=sz(72,w), P=h>w, L=w>h*1.2;
+  const ghostSz=sz(P?480:380,w);
+  const bigSz=sz(P?200:170,w);
+  const hlSz=sz(P?54:70,w);
+  const barW=sz(8,w);
+  return `
+<div style="width:${w}px;height:${h}px;background:${t.dark};position:relative;overflow:hidden;font-family:'Figtree',sans-serif;">
+
+  <!-- ambient glow left — uses tier accent -->
+  <div style="position:absolute;top:-10%;left:-20%;width:${sz(700,w)}px;height:${sz(700,w)}px;background:radial-gradient(ellipse,${t.a1}30 0%,transparent 60%);"></div>
+  <!-- ambient glow right -->
+  <div style="position:absolute;bottom:-20%;right:-10%;width:${sz(500,w)}px;height:${sz(500,w)}px;background:radial-gradient(ellipse,${t.a2}20 0%,transparent 65%);"></div>
+
+  <!-- ghost number backdrop -->
+  <div style="position:absolute;top:50%;right:${sz(-20,w)}px;transform:translateY(-50%);font-family:'Figtree',sans-serif;font-weight:900;font-size:${ghostSz}px;line-height:1;letter-spacing:-.06em;color:#fff;opacity:.04;pointer-events:none;user-select:none;">${esc(c.stat||'∞')}</div>
+
+  <!-- dot grid overlay -->
+  <div style="position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.035) 1px,transparent 1px);background-size:${sz(32,w)}px ${sz(32,w)}px;"></div>
+
+  <!-- left accent bar -->
+  <div style="position:absolute;top:0;left:0;width:${barW}px;bottom:0;background:${t.grad};"></div>
+
+  <!-- main layout -->
+  <div style="position:absolute;inset:0;display:flex;flex-direction:${L?'row':'column'};${L?'align-items:center;':'justify-content:center;'}padding:${p}px;padding-left:${p+barW+sz(8,w)}px;gap:${sz(L?52:28,w)}px;">
+
+    <!-- big stat block -->
+    <div style="flex-shrink:0;">
+      <div style="font-family:'DM Mono',monospace;font-size:${sz(13,w)}px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:${sz(10,w)}px;">Total Reach</div>
+      <div style="font-family:'Figtree',sans-serif;font-weight:900;font-size:${bigSz}px;line-height:.88;letter-spacing:-.055em;color:${t.a1};text-shadow:0 0 ${sz(80,w)}px ${t.a1}66;">${esc(c.stat||'0')}</div>
+      <div style="margin-top:${sz(18,w)}px;width:${sz(56,w)}px;height:${sz(4,w)}px;background:${t.grad};border-radius:2px;opacity:.7;"></div>
+    </div>
+
+    <!-- text block -->
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;">
+      <div style="font-family:'Figtree',sans-serif;font-weight:900;font-size:${hlSz}px;line-height:1.05;letter-spacing:-.033em;color:#fff;margin-bottom:${sz(16,w)}px;">${esc(c.headline)}</div>
+      ${c.subtext?`<div style="font-family:'Inter',sans-serif;font-size:${sz(20,w)}px;color:rgba(255,255,255,.38);line-height:1.75;margin-bottom:${sz(28,w)}px;">${esc(c.subtext)}</div>`:''}
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:${sz(12,w)}px;">
+        ${c.cta?`<div style="display:inline-flex;align-items:center;gap:${sz(8,w)}px;font-family:'Figtree',sans-serif;font-weight:700;font-size:${sz(18,w)}px;padding:${sz(13,w)}px ${sz(32,w)}px;border-radius:999px;background:${t.a1};color:#fff;box-shadow:0 ${sz(6,w)}px ${sz(24,w)}px ${t.a1}55;">${esc(c.cta)} →</div>`:''}
+        ${c.hashtag?`<div style="font-family:'DM Mono',monospace;font-size:${sz(13,w)}px;color:rgba(255,255,255,.2);letter-spacing:.04em;">${esc(c.hashtag)}</div>`:''}
+      </div>
+    </div>
+  </div>
+
+  <!-- brand label bottom-right -->
+  <div style="position:absolute;bottom:${sz(26,w)}px;right:${p}px;font-family:'Figtree',sans-serif;font-weight:800;font-size:${sz(18,w)}px;color:rgba(255,255,255,.16);letter-spacing:-.02em;">${esc(c.brand)}</div>
+  <!-- bottom accent line -->
+  <div style="position:absolute;bottom:0;left:0;right:0;height:${sz(3,w)}px;background:${t.grad};opacity:.5;"></div>
+</div>`;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TEMPLATE 8 — SPLIT PANEL
+   Brand colour panel + white content panel · Editorial layout
+═══════════════════════════════════════════════════════════ */
+function tpl_split(c,w,h){
+  const t=tc(c.tier), p=sz(60,w), P=h>w, L=w>h*1.2;
+  const initial=(String(c.brand||'W')).charAt(0).toUpperCase();
+  const leftRatio=P?.38:.40;
+  const leftH=Math.round(h*leftRatio);
+  const leftW=Math.round(w*(L?.38:.42));
+  const circleR=sz(P?168:152,w);
+
+  const splitBg=c.image?`background:url('${c.image}') center/cover no-repeat;`:`background:${t.gradFull};`;
+  const leftPanel=`
+<div style="${P?`width:100%;height:${leftH}px;`:`width:${leftW}px;height:100%;`}${splitBg}position:relative;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+  <!-- overlay -->
+  ${c.image?`<div style="position:absolute;inset:0;background:rgba(0,0,0,.45);"></div>`:``}
+  <!-- stripe texture -->
+  <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0,rgba(255,255,255,.04) 1px,transparent 1px,transparent 28px);"></div>
+  <!-- concentric rings -->
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:${sz(P?520:480,w)}px;height:${sz(P?520:480,w)}px;border-radius:50%;border:1px solid rgba(255,255,255,.08);"></div>
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:${sz(P?360:340,w)}px;height:${sz(P?360:340,w)}px;border-radius:50%;border:1px solid rgba(255,255,255,.06);"></div>
+  <!-- brand initial circle -->
+  <div style="position:relative;z-index:1;width:${circleR}px;height:${circleR}px;border-radius:50%;border:${sz(3,w)}px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:${sz(6,w)}px;backdrop-filter:blur(4px);">
+    <div style="font-family:'Figtree',sans-serif;font-weight:900;font-size:${sz(64,w)}px;color:#fff;text-transform:uppercase;line-height:1;">${initial}</div>
+    <div style="font-family:'DM Mono',monospace;font-size:${sz(11,w)}px;color:rgba(255,255,255,.5);letter-spacing:.14em;text-transform:uppercase;">${esc(c.brand)}</div>
+  </div>
+  <!-- corner brand label (portrait) -->
+  ${P?`<div style="position:absolute;top:${sz(20,w)}px;left:${sz(24,w)}px;font-family:'Figtree',sans-serif;font-weight:800;font-size:${sz(20,w)}px;color:rgba(255,255,255,.6);">${esc(c.brand)}</div>`:''}
+</div>`;
+
+  const rightPanel=`
+<div style="flex:1;background:#FAFBFF;position:relative;display:flex;flex-direction:column;justify-content:center;padding:${p}px;overflow:hidden;">
+  <!-- grid bg -->
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(13,28,74,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(13,28,74,.025) 1px,transparent 1px);background-size:${sz(40,w)}px ${sz(40,w)}px;"></div>
+  <!-- top accent bar -->
+  <div style="position:absolute;top:0;left:0;right:0;height:${sz(4,w)}px;background:${t.grad};"></div>
+  <!-- eyebrow -->
+  <div style="position:relative;font-family:'DM Mono',monospace;font-size:${sz(12,w)}px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:${t.a1};margin-bottom:${sz(16,w)}px;display:flex;align-items:center;gap:${sz(8,w)}px;"><div style="width:${sz(18,w)}px;height:${sz(2,w)}px;background:${t.a1};border-radius:1px;"></div>${esc(c.brand)}</div>
+  <!-- headline -->
+  <div style="position:relative;font-family:'Figtree',sans-serif;font-weight:900;font-size:${sz(P?50:66,w)}px;line-height:1.02;letter-spacing:-.034em;color:#0d1c4a;margin-bottom:${sz(14,w)}px;">${esc(c.headline)}</div>
+  <!-- divider -->
+  <div style="width:${sz(44,w)}px;height:${sz(3,w)}px;background:${t.grad};border-radius:2px;margin-bottom:${sz(18,w)}px;"></div>
+  <!-- subtext -->
+  ${c.subtext?`<div style="position:relative;font-family:'Inter',sans-serif;font-size:${sz(19,w)}px;color:#475569;line-height:1.75;margin-bottom:${sz(22,w)}px;">${esc(c.subtext)}</div>`:''}
+  <!-- stat pill -->
+  ${c.stat?`<div style="position:relative;display:inline-flex;align-items:center;gap:${sz(8,w)}px;padding:${sz(7,w)}px ${sz(16,w)}px;border-radius:999px;background:${t.tag};border:1px solid ${t.tagB};margin-bottom:${sz(18,w)}px;width:fit-content;"><div style="width:${sz(6,w)}px;height:${sz(6,w)}px;border-radius:50%;background:${t.a1};"></div><div style="font-family:'DM Mono',monospace;font-size:${sz(13,w)}px;font-weight:700;color:${t.a1};letter-spacing:.05em;">${esc(c.stat)} verified creators</div></div>`:''}
+  <!-- CTA -->
+  ${c.cta?`<div style="position:relative;display:inline-flex;align-items:center;gap:${sz(8,w)}px;font-family:'Figtree',sans-serif;font-weight:700;font-size:${sz(18,w)}px;padding:${sz(13,w)}px ${sz(28,w)}px;border-radius:${sz(10,w)}px;background:${t.a1};color:#fff;box-shadow:0 ${sz(4,w)}px ${sz(18,w)}px ${t.a1}44;width:fit-content;">${esc(c.cta)} →</div>`:''}
+  <!-- hashtag + url -->
+  <div style="position:absolute;bottom:${sz(20,w)}px;left:${p}px;right:${p}px;display:flex;align-items:center;justify-content:space-between;">
+    ${c.hashtag?`<div style="font-family:'DM Mono',monospace;font-size:${sz(11,w)}px;color:#CBD5E1;letter-spacing:.05em;">${esc(c.hashtag)}</div>`:'<div></div>'}
+    <div style="font-family:'DM Mono',monospace;font-size:${sz(11,w)}px;color:#CBD5E1;letter-spacing:.1em;">wowzi.co</div>
+  </div>
+</div>`;
+
+  return `<div style="width:${w}px;height:${h}px;position:relative;overflow:hidden;font-family:'Figtree',sans-serif;display:flex;flex-direction:${P?'column':'row'};">${leftPanel}${rightPanel}</div>`;
+}
+
+/* ═══════════════ RENDER ENGINE ═══════════════ */
+const TPL_FNS={promo:tpl_promo,showcase:tpl_showcase,creator:tpl_creator,announce:tpl_announce,results:tpl_results,quote:tpl_quote,impact:tpl_impact,split:tpl_split};
+
+function getHTML(c,w,h){return(TPL_FNS[c.tpl]||tpl_promo)(c,w,h)}
+
+function render(){
+  const{w,h,label}=PLTS[S.plt];
+  const area=document.getElementById('preview-area');
+  const scaler=document.getElementById('preview-scaler');
+  const pv=document.getElementById('campaign-preview');
+  const aW=area.clientWidth-56, aH=area.clientHeight-110;
+  const scale=Math.min(aW/w,aH/h,1);
+  scaler.style.width=Math.round(w*scale)+'px';
+  scaler.style.height=Math.round(h*scale)+'px';
+  pv.style.width=w+'px';
+  pv.style.height=h+'px';
+  pv.style.transform=`scale(${scale})`;
+  pv.style.display='block';
+  pv.innerHTML=getHTML(S,w,h);
+  document.getElementById('tb-dim').textContent=`${w} × ${h}px`;
+  document.getElementById('tb-fmt').textContent=label;
+  document.getElementById('tb-zoom').textContent=`@ ${Math.round(scale*100)}%`;
+  document.getElementById('btn-dl').className=`btn-dl ${S.tier}`;
+}
+
+/* ═══════════════ DOWNLOAD ═══════════════ */
+async function download(){
+  const loading=document.getElementById('loading');
+  const btn=document.getElementById('btn-dl');
+  loading.classList.add('show');
+  btn.disabled=true;
+  try{
+    const{w,h}=PLTS[S.plt];
+    const wrap=document.createElement('div');
+    wrap.style.cssText=`position:fixed;left:${-(w+200)}px;top:0;width:${w}px;height:${h}px;overflow:hidden;z-index:-1;`;
+    wrap.innerHTML=getHTML(S,w,h);
+    document.body.appendChild(wrap);
+    await document.fonts.ready;
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+    await new Promise(r=>setTimeout(r,300));
+    const canvas=await html2canvas(wrap.firstElementChild,{scale:2,useCORS:true,allowTaint:true,width:w,height:h,scrollX:0,scrollY:0,logging:false,backgroundColor:null});
+    document.body.removeChild(wrap);
+    const a=document.createElement('a');
+    a.href=canvas.toDataURL('image/png');
+    a.download=`wowzi-${S.tpl}-${S.plt}-${S.tier}.png`;
+    a.click();
+  }catch(err){
+    console.error(err);
+    alert('Export failed. Try again.');
+  }finally{
+    loading.classList.remove('show');
+    btn.disabled=false;
+    btn.innerHTML=`<svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Download PNG`;
+  }
+}
+
+/* ═══════════════ IMAGE HELPERS ═══════════════ */
+function setImage(url){
+  S.image=url||'';
+  const zone=document.getElementById('img-zone');
+  const thumb=document.getElementById('img-zone-thumb');
+  const clr=document.getElementById('btn-img-clear');
+  const urlInp=document.getElementById('inp-image');
+  if(url){
+    thumb.src=url;
+    thumb.onload=()=>{zone.classList.add('img-has-photo');render();};
+    thumb.onerror=()=>{zone.classList.remove('img-has-photo');};
+    clr.style.display='';
+    if(urlInp.value!==url) urlInp.value=url;
+  } else {
+    thumb.src='';
+    zone.classList.remove('img-has-photo');
+    clr.style.display='none';
+    urlInp.value='';
+    render();
+  }
+}
+
+async function aiGenerateImage(){
+  const btn=document.getElementById('btn-ai-img');
+  btn.classList.add('loading');
+  btn.disabled=true;
+  // Extract keywords from campaign copy — split on hyphens/spaces, filter stopwords
+  const stop=new Set(['with','from','for','the','and','are','that','this','your','into','across']);
+  const raw=(escRaw(S.brand)+' '+escRaw(S.headline)+' africa people business').replace(/\n/g,' ');
+  const words=raw.toLowerCase().split(/[\s\-_/]+/).map(w=>w.replace(/[^a-z]/g,'')).filter(w=>w.length>3&&!stop.has(w));
+  const unique=[...new Set(words)].slice(0,4);
+  const kw=unique.length?unique.join(','):'africa,creator,people';
+  const seed=Math.floor(Math.random()*99999);
+  const url=`https://loremflickr.com/1080/1080/${encodeURIComponent(kw)}?random=${seed}`;
+  try{
+    await new Promise((res,rej)=>{
+      const t=new Image();
+      t.onload=res; t.onerror=rej;
+      setTimeout(()=>rej(new Error('timeout')),15000);
+      t.src=url;
+    });
+    setImage(url);
+  }catch(e){
+    alert('Could not load image — try again or paste a URL.');
+  }finally{
+    btn.classList.remove('loading');btn.disabled=false;
+  }
+}
+
+/* ═══════════════ EVENTS ═══════════════ */
+function init(){
+  [['brand','inp-brand'],['headline','inp-headline'],['subtext','inp-subtext'],['cta','inp-cta'],['stat','inp-stat'],['hashtag','inp-hashtag']].forEach(([k,id])=>{
+    const el=document.getElementById(id);
+    el.addEventListener('input',()=>{S[k]=el.value;render()});
+  });
+  // Image file upload
+  document.getElementById('inp-img-file').addEventListener('change',e=>{
+    const file=e.target.files[0];if(!file)return;
+    const reader=new FileReader();
+    reader.onload=ev=>setImage(ev.target.result);
+    reader.readAsDataURL(file);
+  });
+  // Image URL paste
+  document.getElementById('inp-image').addEventListener('input',e=>{
+    const v=e.target.value.trim();
+    if(v) setImage(v); else setImage('');
+  });
+  // AI generate
+  document.getElementById('btn-ai-img').addEventListener('click',aiGenerateImage);
+  // Clear
+  document.getElementById('btn-img-clear').addEventListener('click',()=>{
+    document.getElementById('inp-img-file').value='';
+    setImage('');
+  });
+  document.getElementById('plt-grid').addEventListener('click',e=>{
+    const card=e.target.closest('[data-plt]');if(!card)return;
+    S.plt=card.dataset.plt;
+    document.querySelectorAll('[data-plt]').forEach(c=>c.classList.remove('active'));
+    card.classList.add('active');render();
+  });
+  document.getElementById('tpl-grid').addEventListener('click',e=>{
+    const card=e.target.closest('[data-tpl]');if(!card)return;
+    S.tpl=card.dataset.tpl;
+    document.querySelectorAll('[data-tpl]').forEach(c=>c.classList.remove('active'));
+    card.classList.add('active');render();
+  });
+  document.getElementById('tier-row').addEventListener('click',e=>{
+    const chip=e.target.closest('[data-tier]');if(!chip)return;
+    S.tier=chip.dataset.tier;
+    document.querySelectorAll('[data-tier]').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');render();
+  });
+  document.getElementById('btn-dl').addEventListener('click',download);
+  window.addEventListener('resize',render);
+  render();
+}
+document.fonts.ready.then(init);
+</script>
+</body>
+</html>

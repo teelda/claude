@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wowzi Create — Pay V2</title>
+  <style>
+    :root {
+      --c50:#ECFEFF; --c100:#CFFAFE; --c200:#A5F3FC;
+      --c300:#67E8F9; --c400:#22D3EE; --c500:#06B6D4;
+      --c600:#0891B2; --c700:#0E7490; --c800:#155E75;
+      --sky:#38BDF8;
+      --n900:#0F172A; --n800:#1E293B; --n700:#334155;
+      --n600:#475569; --n500:#64748B; --n400:#94A3B8;
+      --n300:#CBD5E1; --n200:#E2E8F0; --n100:#F1F5F9; --n50:#F8FAFC;
+      --success:#10B981; --warn:#F59E0B; --partial:#F97316;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background: #0F172A;
+      min-height: 100vh;
+      display: flex; justify-content: center; align-items: flex-start;
+      padding: 48px 16px 64px;
+    }
+
+    .wrap { position: relative; margin-top: 36px; }
+    .label {
+      position: absolute; top: -28px; left:0; right:0; text-align:center;
+      font-size:12px; font-weight:700; color:#38BDF8;
+      letter-spacing:0.06em; text-transform:uppercase;
+    }
+    .phone {
+      width:375px; height:812px; border-radius:50px;
+      position:relative; overflow:hidden;
+      box-shadow:
+        0 0 0 1.5px rgba(255,255,255,0.07),
+        0 0 0 8px rgba(255,255,255,0.02),
+        0 32px 80px rgba(0,0,0,0.7),
+        0 10px 28px rgba(0,0,0,0.5);
+    }
+    .notch {
+      position:absolute; top:0; left:50%; transform:translateX(-50%);
+      width:118px; height:32px; background:#0F172A;
+      border-radius:0 0 18px 18px; z-index:100;
+    }
+
+    /* Full screen with sky gradient bg */
+    .screen {
+      width:100%; height:100%;
+      overflow-y:auto; overflow-x:hidden;
+      scrollbar-width:none; padding-bottom:88px;
+      background: linear-gradient(175deg,
+        #BAE6FD 0%, #C8EDFB 14%, #D6EEFF 28%,
+        #E0F2FE 44%, #EBF6FF 62%,
+        #F4FAFF 80%, #F8FCFF 100%
+      );
+    }
+    .screen::-webkit-scrollbar { display:none; }
+
+    /* Status */
+    .status {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:46px 24px 0;
+    }
+    .stime { font-size:15px; font-weight:700; color:var(--n900); letter-spacing:-0.02em; }
+    .sicons { display:flex; gap:5px; align-items:center; }
+
+    /* Page header */
+    .page-header {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 24px 20px;
+    }
+    .page-title { font-size:26px; font-weight:900; color:var(--n900); letter-spacing:-0.04em; }
+    .filter-pill {
+      display:flex; align-items:center; gap:5px;
+      background:rgba(255,255,255,0.75); backdrop-filter:blur(10px);
+      border:1px solid rgba(14,116,144,0.12); border-radius:100px;
+      padding:7px 14px; font-size:12px; font-weight:600; color:var(--n700);
+      cursor:pointer;
+    }
+
+    /* ═══════════════════════════════════════════
+       HERO CARD — White, center-aligned, with chart
+    ═══════════════════════════════════════════ */
+    .hero-card {
+      margin:0 18px 16px;
+      background:#fff;
+      border-radius:28px;
+      padding:26px 24px 20px;
+      box-shadow:
+        0 1px 0 rgba(14,116,144,0.06) inset,
+        0 8px 32px rgba(14,116,144,0.12),
+        0 2px 8px rgba(0,0,0,0.04);
+      position:relative; overflow:hidden;
+    }
+
+    /* Subtle top tinted strip — brand hint without full gradient */
+    .hero-card::before {
+      content:'';
+      position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg, var(--c700), var(--c500), var(--c300));
+      border-radius:28px 28px 0 0;
+    }
+
+    /* Center aligned earnings */
+    .card-eyebrow {
+      display:flex; align-items:center; justify-content:center; gap:5px;
+      font-size:10px; font-weight:700; color:var(--n400);
+      text-transform:uppercase; letter-spacing:0.09em;
+      margin-bottom:10px;
+    }
+    .card-main-num {
+      text-align:center;
+      font-size:46px; font-weight:900; color:var(--n900);
+      letter-spacing:-0.05em; line-height:1;
+      margin-bottom:4px;
+    }
+    .card-cur { font-size:18px; font-weight:600; color:var(--n400); margin-left:4px; }
+    .card-trend {
+      display:flex; align-items:center; justify-content:center; gap:5px;
+      font-size:12px; font-weight:600; color:var(--success);
+      margin-bottom:20px;
+    }
+
+    /* Paid / Pending — center row */
+    .card-split {
+      display:flex; align-items:center; justify-content:center;
+      gap:0; margin-bottom:22px;
+    }
+    .split-item { flex:1; text-align:center; }
+    .split-label {
+      font-size:10px; font-weight:600; color:var(--n400);
+      text-transform:uppercase; letter-spacing:0.07em; margin-bottom:4px;
+    }
+    .split-val { font-size:18px; font-weight:800; color:var(--n900); letter-spacing:-0.03em; }
+    .split-cur { font-size:10px; color:var(--n400); margin-left:2px; }
+    .split-sep { width:1px; height:36px; background:var(--n100); }
+
+    /* Time filter pills inside card */
+    .time-pills {
+      display:flex; justify-content:center; gap:6px; margin-bottom:18px;
+    }
+    .tp {
+      padding:5px 14px; border-radius:100px; border:none; cursor:pointer;
+      font-size:11px; font-weight:700; color:var(--n400);
+      background:var(--n50); transition:all 0.18s;
+    }
+    .tp.on {
+      background:var(--n900); color:#fff;
+      box-shadow:0 2px 8px rgba(15,23,42,0.2);
+    }
+
+    /* SVG Chart */
+    .chart-area {
+      width:100%; position:relative; height:110px; margin-bottom:2px;
+    }
+    .chart-area svg { width:100%; height:110px; overflow:visible; }
+
+    /* Chart path groups — only .active shown */
+    .chart-group { opacity:0; transition:opacity 0.3s; pointer-events:none; }
+    .chart-group.active { opacity:1; }
+
+    /* Chart labels */
+    .chart-labels {
+      display:flex; justify-content:space-between;
+      padding:0 2px; margin-top:4px;
+    }
+    .chart-label { font-size:9px; color:var(--n400); font-weight:500; }
+
+    /* ── Segmented control ── */
+    .seg-wrap { padding:0 18px 14px; }
+    .seg {
+      background:rgba(255,255,255,0.65); backdrop-filter:blur(8px);
+      border:1px solid rgba(14,116,144,0.08);
+      border-radius:16px; padding:4px;
+      display:flex;
+    }
+    .seg-btn {
+      flex:1; border:none; background:none; cursor:pointer;
+      border-radius:12px; padding:9px 0;
+      font-size:13px; font-weight:600; color:var(--n400);
+      transition:all 0.2s;
+    }
+    .seg-btn.on {
+      background:#fff; color:var(--n900); font-weight:700;
+      box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    /* ─────────────────────────────────
+       PAYMENTS TAB
+    ───────────────────────────────── */
+    #tab-payments { display:block; }
+    #tab-insights { display:none; }
+
+    .sec-header {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:4px 20px 10px;
+    }
+    .sec-t { font-size:13px; font-weight:700; color:var(--n500); text-transform:uppercase; letter-spacing:0.05em; }
+    .sec-link { font-size:12px; font-weight:600; color:var(--c600); }
+
+    .txn-list { padding:0 18px; display:flex; flex-direction:column; gap:0; }
+    .txn {
+      display:flex; align-items:center; gap:14px;
+      padding:14px 0; border-bottom:1px solid var(--n100);
+    }
+    .txn:last-child { border-bottom:none; }
+    .txn-logo {
+      width:46px; height:46px; border-radius:16px; flex-shrink:0;
+      display:flex; align-items:center; justify-content:center;
+      font-size:16px; font-weight:900;
+    }
+    .txn-info { flex:1; min-width:0; }
+    .txn-name { font-size:14px; font-weight:700; color:var(--n900); margin-bottom:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .txn-meta { font-size:11px; color:var(--n400); margin-bottom:5px; }
+    .txn-badge { font-size:10px; font-weight:700; padding:2px 8px; border-radius:100px; }
+    .badge-partial { background:#FFF7ED; color:var(--partial); }
+    .badge-pending { background:var(--n100); color:var(--n500); }
+    .txn-right { text-align:right; flex-shrink:0; }
+    .txn-amt { font-size:15px; font-weight:800; color:var(--n900); letter-spacing:-0.02em; }
+    .txn-date { font-size:10px; color:var(--n400); margin-top:3px; }
+
+    /* ─────────────────────────────────
+       INSIGHTS TAB
+    ───────────────────────────────── */
+    .ins-summary {
+      background:#fff; margin:0 18px 14px; border-radius:22px;
+      padding:18px 20px;
+      box-shadow:0 2px 12px rgba(14,116,144,0.08);
+      display:flex; align-items:center; gap:0;
+    }
+    .ins-main { flex:1; }
+    .ins-eyebrow { display:flex; align-items:center; gap:5px; font-size:10px; font-weight:700; color:var(--n400); text-transform:uppercase; letter-spacing:0.07em; margin-bottom:5px; }
+    .ins-big { font-size:28px; font-weight:900; color:var(--c600); letter-spacing:-0.04em; line-height:1; margin-bottom:2px; }
+    .ins-sub { font-size:11px; color:var(--n400); }
+    .ins-sep { width:1px; height:44px; background:var(--n100); margin:0 20px; }
+    .ins-stat-val { font-size:28px; font-weight:900; color:var(--n900); letter-spacing:-0.04em; }
+    .ins-stat-lbl { font-size:10px; color:var(--n400); margin-top:2px; text-align:center; }
+
+    .chart-card {
+      background:#fff; margin:0 18px 14px; border-radius:22px;
+      padding:20px 20px;
+      box-shadow:0 2px 12px rgba(14,116,144,0.07);
+    }
+    .chart-header { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:18px; }
+    .chart-title { font-size:15px; font-weight:800; color:var(--n900); }
+    .chart-total { font-size:12px; font-weight:600; color:var(--n400); }
+
+    .donut-wrap { display:flex; justify-content:center; margin-bottom:20px; position:relative; }
+    .donut-center { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; }
+    .donut-center-label { font-size:10px; color:var(--n400); }
+    .donut-center-val { font-size:20px; font-weight:900; color:var(--n900); letter-spacing:-0.04em; line-height:1.1; }
+    .donut-center-cur { font-size:10px; color:var(--n400); }
+
+    .platform-list { display:flex; flex-direction:column; gap:13px; }
+    .platform-row { display:flex; align-items:center; gap:10px; }
+    .p-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+    .p-logo { width:28px; height:28px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+    .p-name { font-size:13px; font-weight:600; color:var(--n800); min-width:72px; }
+    .p-bar-wrap { flex:1; height:5px; background:var(--n100); border-radius:100px; overflow:hidden; }
+    .p-bar { height:100%; border-radius:100px; }
+    .p-pct { font-size:12px; font-weight:800; color:var(--n900); min-width:30px; text-align:right; }
+    .p-val { font-size:10px; color:var(--n400); min-width:32px; text-align:right; }
+
+    .brands-card { background:#fff; margin:0 18px 20px; border-radius:22px; padding:20px 20px; box-shadow:0 2px 12px rgba(14,116,144,0.07); }
+    .brands-header { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:18px; }
+    .brands-title { font-size:15px; font-weight:800; color:var(--n900); }
+    .brands-total { font-size:12px; font-weight:600; color:var(--n400); }
+    .brand-row { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+    .brand-row:last-child { margin-bottom:0; }
+    .brand-rank { font-size:13px; font-weight:800; color:var(--c500); min-width:20px; text-align:center; }
+    .brand-rank.dim { color:var(--n300); font-weight:700; }
+    .brand-logo { width:36px; height:36px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:900; }
+    .brand-info { flex:1; min-width:0; }
+    .brand-name { font-size:13px; font-weight:700; color:var(--n900); margin-bottom:4px; }
+    .brand-bar-wrap { height:4px; background:var(--n100); border-radius:100px; overflow:hidden; }
+    .brand-bar { height:100%; border-radius:100px; background:linear-gradient(90deg,var(--c500),var(--c400)); }
+    .brand-right { text-align:right; flex-shrink:0; }
+    .brand-amt { font-size:13px; font-weight:800; color:var(--n900); }
+    .brand-cur { font-size:10px; color:var(--n400); }
+
+    /* Bottom nav */
+    .bottom-nav {
+      position:absolute; bottom:0; left:0; right:0; height:80px;
+      background:rgba(255,255,255,0.92); backdrop-filter:blur(20px);
+      border-top:1px solid var(--n100);
+      display:flex; align-items:flex-start; justify-content:space-around;
+      padding:10px 0 0; z-index:50;
+    }
+    .nav-i { display:flex; flex-direction:column; align-items:center; gap:4px; padding:4px 16px; cursor:pointer; min-width:64px; }
+    .nav-lbl { font-size:10px; font-weight:600; color:var(--n300); }
+    .nav-i.on .nav-lbl { color:var(--c500); }
+    svg { display:block; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <span class="label">Pay V2 — Centered Hero</span>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen" id="mainScreen">
+
+      <!-- Status -->
+      <div class="status">
+        <span class="stime">19:26</span>
+        <div class="sicons">
+          <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="5" width="3" height="7" rx="1" fill="#0F172A"/><rect x="4.5" y="3" width="3" height="9" rx="1" fill="#0F172A"/><rect x="9" y="1" width="3" height="11" rx="1" fill="#0F172A"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="#CBD5E1"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 9.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" fill="#0F172A"/><path d="M4.5 7C5.7 5.8 6.8 5 8 5s2.3.8 3.5 2" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/><path d="M1.5 4C3.3 2.2 5.5 1 8 1s4.7 1.2 6.5 3" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="2.5" stroke="#0F172A" stroke-opacity=".35"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="#0F172A"/><path d="M23 4.5v3c.8-.3 1.5-.9 1.5-1.5s-.7-1.2-1.5-1.5Z" fill="#0F172A" fill-opacity=".4"/></svg>
+        </div>
+      </div>
+
+      <!-- Page header -->
+      <div class="page-header">
+        <div class="page-title">Pay</div>
+        <button class="filter-pill" onclick="toggleFilterMenu()">
+          All time
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+
+      <!-- ═══ HERO CARD — centered, with chart ═══ -->
+      <div class="hero-card">
+
+        <div class="card-eyebrow">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="var(--c500)" stroke-width="2.5" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Total Earnings
+        </div>
+
+        <div class="card-main-num">1,850<span class="card-cur">KES</span></div>
+
+        <div class="card-trend">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          +850 KES this month
+        </div>
+
+        <!-- Paid / Pending split -->
+        <div class="card-split">
+          <div class="split-item">
+            <div class="split-label">Paid</div>
+            <div class="split-val">1,250<span class="split-cur">KES</span></div>
+          </div>
+          <div class="split-sep"></div>
+          <div class="split-item">
+            <div class="split-label">Pending</div>
+            <div class="split-val">600<span class="split-cur">KES</span></div>
+          </div>
+        </div>
+
+        <!-- Time filter pills -->
+        <div class="time-pills">
+          <button class="tp" onclick="setTime('1W',this)">1W</button>
+          <button class="tp on" onclick="setTime('1M',this)">1M</button>
+          <button class="tp" onclick="setTime('3M',this)">3M</button>
+          <button class="tp" onclick="setTime('ALL',this)">ALL</button>
+        </div>
+
+        <!-- Chart -->
+        <div class="chart-area">
+          <svg viewBox="0 0 310 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="chartFill2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <!-- 1W chart — sharp volatile week -->
+            <g class="chart-group" id="chart-1W">
+              <path d="M 0,75 C 20,72 35,85 55,80 C 75,75 90,50 110,45 C 130,40 145,60 165,55 C 185,50 200,30 220,25 C 240,20 260,35 280,28 C 295,22 305,15 310,10"
+                fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 0,75 C 20,72 35,85 55,80 C 75,75 90,50 110,45 C 130,40 145,60 165,55 C 185,50 200,30 220,25 C 240,20 260,35 280,28 C 295,22 305,15 310,10 L 310,110 L 0,110 Z"
+                fill="url(#chartFill)"/>
+              <!-- Highlight dot at peak -->
+              <circle cx="220" cy="25" r="4" fill="#06B6D4"/>
+              <circle cx="220" cy="25" r="7" fill="#06B6D4" fill-opacity="0.2"/>
+              <!-- Tooltip label -->
+              <rect x="200" y="6" width="42" height="16" rx="8" fill="#0E7490"/>
+              <text x="221" y="17.5" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="-apple-system,sans-serif">450 KES</text>
+            </g>
+
+            <!-- 1M chart — smoother growth -->
+            <g class="chart-group active" id="chart-1M">
+              <path d="M 0,90 C 25,88 45,80 70,72 C 95,64 115,75 140,65 C 165,55 180,40 205,35 C 225,30 245,42 265,32 C 280,24 295,18 310,12"
+                fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 0,90 C 25,88 45,80 70,72 C 95,64 115,75 140,65 C 165,55 180,40 205,35 C 225,30 245,42 265,32 C 280,24 295,18 310,12 L 310,110 L 0,110 Z"
+                fill="url(#chartFill)"/>
+              <circle cx="265" cy="32" r="4" fill="#06B6D4"/>
+              <circle cx="265" cy="32" r="7" fill="#06B6D4" fill-opacity="0.2"/>
+              <rect x="245" y="14" width="46" height="16" rx="8" fill="#0E7490"/>
+              <text x="268" y="25.5" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="-apple-system,sans-serif">850 KES</text>
+            </g>
+
+            <!-- 3M chart — steady growth arc -->
+            <g class="chart-group" id="chart-3M">
+              <path d="M 0,95 C 30,92 55,88 85,80 C 110,73 130,78 155,68 C 178,58 195,48 220,38 C 245,28 268,22 290,14 C 298,11 305,9 310,8"
+                fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 0,95 C 30,92 55,88 85,80 C 110,73 130,78 155,68 C 178,58 195,48 220,38 C 245,28 268,22 290,14 C 298,11 305,9 310,8 L 310,110 L 0,110 Z"
+                fill="url(#chartFill2)"/>
+              <circle cx="290" cy="14" r="4" fill="#06B6D4"/>
+              <circle cx="290" cy="14" r="7" fill="#06B6D4" fill-opacity="0.2"/>
+              <rect x="260" y="0" width="50" height="16" rx="8" fill="#0E7490"/>
+              <text x="285" y="11.5" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="-apple-system,sans-serif">2,100 KES</text>
+            </g>
+
+            <!-- ALL chart — full history with dip then recovery -->
+            <g class="chart-group" id="chart-ALL">
+              <path d="M 0,50 C 20,48 35,60 55,65 C 80,72 95,80 120,75 C 145,70 160,55 180,45 C 200,35 215,55 235,48 C 255,40 270,22 290,16 C 300,13 306,10 310,8"
+                fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"/>
+              <path d="M 0,50 C 20,48 35,60 55,65 C 80,72 95,80 120,75 C 145,70 160,55 180,45 C 200,35 215,55 235,48 C 255,40 270,22 290,16 C 300,13 306,10 310,8 L 310,110 L 0,110 Z"
+                fill="url(#chartFill)"/>
+              <circle cx="290" cy="16" r="4" fill="#06B6D4"/>
+              <circle cx="290" cy="16" r="7" fill="#06B6D4" fill-opacity="0.2"/>
+              <rect x="258" y="1" width="54" height="16" rx="8" fill="#0E7490"/>
+              <text x="285" y="12.5" font-size="8.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="-apple-system,sans-serif">12,450 KES</text>
+            </g>
+
+            <!-- Subtle grid lines -->
+            <line x1="0" y1="30" x2="310" y2="30" stroke="#F1F5F9" stroke-width="1"/>
+            <line x1="0" y1="60" x2="310" y2="60" stroke="#F1F5F9" stroke-width="1"/>
+            <line x1="0" y1="90" x2="310" y2="90" stroke="#F1F5F9" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <!-- Chart x-axis labels -->
+        <div class="chart-labels" id="chartLabels">
+          <span class="chart-label">Jan</span>
+          <span class="chart-label">Feb</span>
+          <span class="chart-label">Mar</span>
+          <span class="chart-label">Apr</span>
+        </div>
+
+      </div><!-- /hero-card -->
+
+      <!-- Segmented control -->
+      <div class="seg-wrap">
+        <div class="seg">
+          <button class="seg-btn on" onclick="switchTab('payments')">Payments</button>
+          <button class="seg-btn" onclick="switchTab('insights')">Insights</button>
+        </div>
+      </div>
+
+      <!-- ══ PAYMENTS TAB ══ -->
+      <div id="tab-payments">
+        <div class="sec-header">
+          <span class="sec-t">Recent</span>
+          <span class="sec-link">See all</span>
+        </div>
+        <div class="txn-list">
+
+          <div class="txn">
+            <div class="txn-logo" style="background:linear-gradient(135deg,#FECACA,#FCA5A5);color:#DC2626;">A</div>
+            <div class="txn-info">
+              <div class="txn-name">Summer Collection...</div>
+              <div class="txn-meta">AfriStyle Fashion · 5 deliverables</div>
+              <span class="txn-badge badge-partial">⏱ Partial</span>
+            </div>
+            <div class="txn-right">
+              <div class="txn-amt">+350 KES</div>
+              <div class="txn-date">Today</div>
+            </div>
+          </div>
+
+          <div class="txn">
+            <div class="txn-logo" style="background:linear-gradient(135deg,var(--c100),var(--c200));color:var(--c700);">T</div>
+            <div class="txn-info">
+              <div class="txn-name">App Launch Camp...</div>
+              <div class="txn-meta">TechHub Africa · 4 deliverables</div>
+              <span class="txn-badge badge-pending">⏳ Pending</span>
+            </div>
+            <div class="txn-right">
+              <div class="txn-amt">+600 KES</div>
+              <div class="txn-date">Yesterday</div>
+            </div>
+          </div>
+
+          <div class="txn">
+            <div class="txn-logo" style="background:linear-gradient(135deg,#D1FAE5,#6EE7B7);color:#059669;">G</div>
+            <div class="txn-info">
+              <div class="txn-name">Skincare Launch</div>
+              <div class="txn-meta">GlowUp Cosmetics · 2 deliverables</div>
+              <span class="txn-badge badge-partial">⏱ Partial</span>
+            </div>
+            <div class="txn-right">
+              <div class="txn-amt">+800 KES</div>
+              <div class="txn-date">Mar 22</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ══ INSIGHTS TAB ══ -->
+      <div id="tab-insights">
+        <div class="ins-summary">
+          <div class="ins-main">
+            <div class="ins-eyebrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--c500)" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>Total Campaign Earnings</div>
+            <div class="ins-big">42,600</div>
+            <div class="ins-sub">KES total earned</div>
+          </div>
+          <div class="ins-sep"></div>
+          <div class="ins-stat">
+            <div class="ins-stat-val">5</div>
+            <div class="ins-stat-lbl">Campaigns</div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header"><span class="chart-title">Earnings by Platform</span><span class="chart-total">42,600 KES</span></div>
+          <div class="donut-wrap">
+            <svg width="160" height="160" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="70" fill="none" stroke="#F1F5F9" stroke-width="26"/>
+              <circle cx="100" cy="100" r="70" fill="none" stroke="#06B6D4" stroke-width="26" stroke-dasharray="209.1 439.82" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+              <circle cx="100" cy="100" r="70" fill="none" stroke="#0369A1" stroke-width="26" stroke-dasharray="138.7 439.82" stroke-dashoffset="-211.1" transform="rotate(-90 100 100)"/>
+              <circle cx="100" cy="100" r="70" fill="none" stroke="#2563EB" stroke-width="26" stroke-dasharray="33.2 439.82" stroke-dashoffset="-351.8" transform="rotate(-90 100 100)"/>
+              <circle cx="100" cy="100" r="70" fill="none" stroke="#1E293B" stroke-width="26" stroke-dasharray="50.8 439.82" stroke-dashoffset="-387.0" transform="rotate(-90 100 100)"/>
+              <circle cx="100" cy="100" r="70" fill="none" stroke="#fff" stroke-width="28" stroke-dasharray="2 437.82" stroke-dashoffset="-209.1" transform="rotate(-90 100 100)"/>
+              <circle cx="100" cy="100" r="70" fill="none" stroke="#fff" stroke-width="28" stroke-dasharray="2 437.82" stroke-dashoffset="-349.8" transform="rotate(-90 100 100)"/>
+              <circle cx="100" cy="100" r="70" fill="none" stroke="#fff" stroke-width="28" stroke-dasharray="2 437.82" stroke-dashoffset="-385.0" transform="rotate(-90 100 100)"/>
+              <circle cx="100" cy="100" r="56" fill="#fff"/>
+            </svg>
+            <div class="donut-center">
+              <div class="donut-center-label">Total</div>
+              <div class="donut-center-val">42,600</div>
+              <div class="donut-center-cur">KES</div>
+            </div>
+          </div>
+          <div class="platform-list">
+            <div class="platform-row"><div class="p-dot" style="background:#06B6D4;"></div><div class="p-logo" style="background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7);">📸</div><div class="p-name">Instagram</div><div class="p-bar-wrap"><div class="p-bar" style="width:48%;background:#06B6D4;"></div></div><div class="p-pct">48%</div><div class="p-val">18.5K</div></div>
+            <div class="platform-row"><div class="p-dot" style="background:#0369A1;"></div><div class="p-logo" style="background:#000;">🎵</div><div class="p-name">TikTok</div><div class="p-bar-wrap"><div class="p-bar" style="width:32%;background:#0369A1;"></div></div><div class="p-pct">32%</div><div class="p-val">12.4K</div></div>
+            <div class="platform-row"><div class="p-dot" style="background:#2563EB;"></div><div class="p-logo" style="background:#1877F2;">📘</div><div class="p-name">Facebook</div><div class="p-bar-wrap"><div class="p-bar" style="width:8%;background:#2563EB;"></div></div><div class="p-pct">8%</div><div class="p-val">3.1K</div></div>
+            <div class="platform-row"><div class="p-dot" style="background:#1E293B;"></div><div class="p-logo" style="background:#000;">✕</div><div class="p-name">X</div><div class="p-bar-wrap"><div class="p-bar" style="width:12%;background:#1E293B;"></div></div><div class="p-pct">12%</div><div class="p-val">4.6K</div></div>
+          </div>
+        </div>
+
+        <div class="brands-card">
+          <div class="brands-header"><span class="brands-title">Top Brands</span><span class="brands-total">30,600 KES</span></div>
+          <div class="brand-row"><div class="brand-rank">1</div><div class="brand-logo" style="background:linear-gradient(135deg,var(--c100),var(--c200));color:var(--c700);">S</div><div class="brand-info"><div class="brand-name">Safaricom</div><div class="brand-bar-wrap"><div class="brand-bar" style="width:100%;"></div></div></div><div class="brand-right"><div class="brand-amt">8.5K</div><div class="brand-cur">KES</div></div></div>
+          <div class="brand-row"><div class="brand-rank">2</div><div class="brand-logo" style="background:linear-gradient(135deg,var(--c100),var(--c200));color:var(--c700);">N</div><div class="brand-info"><div class="brand-name">Nike Africa</div><div class="brand-bar-wrap"><div class="brand-bar" style="width:73%;"></div></div></div><div class="brand-right"><div class="brand-amt">6.2K</div><div class="brand-cur">KES</div></div></div>
+          <div class="brand-row"><div class="brand-rank">3</div><div class="brand-logo" style="background:linear-gradient(135deg,#FECACA,#FCA5A5);color:#DC2626;">A</div><div class="brand-info"><div class="brand-name">AfriStyle</div><div class="brand-bar-wrap"><div class="brand-bar" style="width:60%;"></div></div></div><div class="brand-right"><div class="brand-amt">5.1K</div><div class="brand-cur">KES</div></div></div>
+          <div class="brand-row"><div class="brand-rank dim">4</div><div class="brand-logo" style="background:linear-gradient(135deg,var(--c100),var(--c200));color:var(--c700);">T</div><div class="brand-info"><div class="brand-name">TechHub</div><div class="brand-bar-wrap"><div class="brand-bar" style="width:57%;"></div></div></div><div class="brand-right"><div class="brand-amt">4.8K</div><div class="brand-cur">KES</div></div></div>
+          <div class="brand-row"><div class="brand-rank dim">5</div><div class="brand-logo" style="background:linear-gradient(135deg,#FEF9C3,#FDE68A);color:#B45309;">M</div><div class="brand-info"><div class="brand-name">MTN</div><div class="brand-bar-wrap"><div class="brand-bar" style="width:38%;"></div></div></div><div class="brand-right"><div class="brand-amt">3.2K</div><div class="brand-cur">KES</div></div></div>
+          <div class="brand-row"><div class="brand-rank dim">6</div><div class="brand-logo" style="background:linear-gradient(135deg,#D1FAE5,#6EE7B7);color:#059669;">J</div><div class="brand-info"><div class="brand-name">Jumia</div><div class="brand-bar-wrap"><div class="brand-bar" style="width:33%;"></div></div></div><div class="brand-right"><div class="brand-amt">2.8K</div><div class="brand-cur">KES</div></div></div>
+        </div>
+      </div>
+
+    </div><!-- /screen -->
+
+    <div class="bottom-nav">
+      <div class="nav-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-lbl">Home</span></div>
+      <div class="nav-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span class="nav-lbl">Jobs</span></div>
+      <div class="nav-i on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span class="nav-lbl" style="color:var(--c500);">Pay</span></div>
+      <div class="nav-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-lbl">Profile</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const chartLabels = {
+    '1W': ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+    '1M': ['Week 1','Week 2','Week 3','Week 4'],
+    '3M': ['Jan','Feb','Mar','Apr'],
+    'ALL': ['2023','Q1','Q2','Now']
+  };
+
+  function setTime(period, btn) {
+    document.querySelectorAll('.tp').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    document.querySelectorAll('.chart-group').forEach(g => g.classList.remove('active'));
+    document.getElementById('chart-' + period).classList.add('active');
+    const labels = chartLabels[period];
+    const labelsEl = document.getElementById('chartLabels');
+    labelsEl.innerHTML = labels.map(l => `<span class="chart-label">${l}</span>`).join('');
+  }
+
+  function switchTab(tab) {
+    const btns = document.querySelectorAll('.seg-btn');
+    btns.forEach(b => b.classList.remove('on'));
+    document.getElementById('tab-payments').style.display = 'none';
+    document.getElementById('tab-insights').style.display = 'none';
+    if (tab === 'payments') {
+      btns[0].classList.add('on');
+      document.getElementById('tab-payments').style.display = 'block';
+    } else {
+      btns[1].classList.add('on');
+      document.getElementById('tab-insights').style.display = 'block';
+    }
+    document.getElementById('mainScreen').scrollTop = 0;
+  }
+</script>
+</body>
+</html>

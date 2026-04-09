@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Gradient Options</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #F0F2F5; font-family: 'DM Sans', sans-serif; padding: 40px; min-height: 100vh; }
+  .wrap { max-width: 700px; margin: 0 auto; }
+  h1 { font-size: 1.2rem; font-weight: 800; color: #0d1c4a; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .sub { font-size: 0.75rem; color: #999; margin-bottom: 28px; }
+  .card { border-radius: 16px; overflow: hidden; box-shadow: 0 2px 20px rgba(0,0,0,0.09); margin-bottom: 18px; background: white; }
+  .hero { padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; min-height: 96px; }
+  .hero-left .tag { color: rgba(255,255,255,0.5); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 5px; }
+  .hero-left .name { color: white; font-weight: 800; font-size: 1rem; }
+  .btn-demo { background: rgba(255,255,255,0.93); color: #0d1c4a; padding: 8px 18px; border-radius: 100px; font-size: 0.7rem; font-weight: 700; white-space: nowrap; }
+  .ghost-demo { background: transparent; padding: 7px 16px; border-radius: 100px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; border: 2px solid rgba(255,255,255,0.6); color: white; margin-right: 8px; }
+  .btns { display: flex; align-items: center; }
+  .meta { padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .stops { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .swatch { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 18px; height: 18px; border-radius: 5px; border: 1px solid rgba(0,0,0,0.09); flex-shrink: 0; }
+  .swatch-name { font-size: 0.6rem; font-weight: 700; color: #333; }
+  .swatch-hex { font-size: 0.55rem; color: #aaa; font-family: 'DM Mono', monospace; }
+  .arrow { color: #ccc; font-size: 0.7rem; padding: 0 3px; }
+  .desc { font-size: 0.67rem; color: #666; max-width: 220px; line-height: 1.55; text-align: right; }
+
+  .o1 { background: linear-gradient(135deg, #14B8A6, #0EA5E9); }
+  .o2 { background: linear-gradient(135deg, #3DBD7D, #14B8A6, #0F766E); }
+  .o3 { background: linear-gradient(135deg, #14B8A6, #0EA5E9, #3B82F6); }
+  .o4 { background: linear-gradient(135deg, #3DBD7D, #14B8A6, #0E7490); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Create Gradient — 4 Options</h1>
+  <p class="sub">Preview only · no changes applied to the design system</p>
+
+  <!-- Option 1 -->
+  <div class="card">
+    <div class="hero o1">
+      <div class="hero-left">
+        <div class="tag">Option 1</div>
+        <div class="name">Stay in Create palette — Teal → Sky</div>
+      </div>
+      <div class="btns">
+        <div class="ghost-demo">Ghost</div>
+        <div class="btn-demo">Gradient btn</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="stops">
+        <div class="swatch"><div class="dot" style="background:#14B8A6"></div><div><div class="swatch-name">Teal</div><div class="swatch-hex">#14B8A6</div></div></div>
+        <span class="arrow">→</span>
+        <div class="swatch"><div class="dot" style="background:#0EA5E9"></div><div><div class="swatch-name">Sky</div><div class="swatch-hex">#0EA5E9</div></div></div>
+      </div>
+      <div class="desc">No mint, no Launch blue. Fully owned by Create. Two stops, clean and unambiguous.</div>
+    </div>
+  </div>
+
+  <!-- Option 2 -->
+  <div class="card">
+    <div class="hero o2">
+      <div class="hero-left">
+        <div class="tag">Option 2</div>
+        <div class="name">End deeper — stay in the green family</div>
+      </div>
+      <div class="btns">
+        <div class="ghost-demo">Ghost</div>
+        <div class="btn-demo">Gradient btn</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="stops">
+        <div class="swatch"><div class="dot" style="background:#3DBD7D"></div><div><div class="swatch-name">Mint</div><div class="swatch-hex">#3DBD7D</div></div></div>
+        <span class="arrow">→</span>
+        <div class="swatch"><div class="dot" style="background:#14B8A6"></div><div><div class="swatch-name">Teal</div><div class="swatch-hex">#14B8A6</div></div></div>
+        <span class="arrow">→</span>
+        <div class="swatch"><div class="dot" style="background:#0F766E"></div><div><div class="swatch-name">Deep Teal</div><div class="swatch-hex">#0F766E</div></div></div>
+      </div>
+      <div class="desc">Warm mint start, cool teal middle, deep green end. All Create — no Launch colour bleed.</div>
+    </div>
+  </div>
+
+  <!-- Option 3 -->
+  <div class="card">
+    <div class="hero o3">
+      <div class="hero-left">
+        <div class="tag">Option 3</div>
+        <div class="name">Remove mint, keep cobalt</div>
+      </div>
+      <div class="btns">
+        <div class="ghost-demo">Ghost</div>
+        <div class="btn-demo">Gradient btn</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="stops">
+        <div class="swatch"><div class="dot" style="background:#14B8A6"></div><div><div class="swatch-name">Teal</div><div class="swatch-hex">#14B8A6</div></div></div>
+        <span class="arrow">→</span>
+        <div class="swatch"><div class="dot" style="background:#0EA5E9"></div><div><div class="swatch-name">Sky</div><div class="swatch-hex">#0EA5E9</div></div></div>
+        <span class="arrow">→</span>
+        <div class="swatch"><div class="dot" style="background:#3B82F6"></div><div><div class="swatch-name">Cobalt</div><div class="swatch-hex">#3B82F6</div></div></div>
+      </div>
+      <div class="desc">Intentional Launch lean on a Create surface. Reads cross-platform. Bold, fintech-adjacent.</div>
+    </div>
+  </div>
+
+  <!-- Option 4 -->
+  <div class="card">
+    <div class="hero o4">
+      <div class="hero-left">
+        <div class="tag">Option 4</div>
+        <div class="name">Swap cobalt for neutral deep cyan</div>
+      </div>
+      <div class="btns">
+        <div class="ghost-demo">Ghost</div>
+        <div class="btn-demo">Gradient btn</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="stops">
+        <div class="swatch"><div class="dot" style="background:#3DBD7D"></div><div><div class="swatch-name">Mint</div><div class="swatch-hex">#3DBD7D</div></div></div>
+        <span class="arrow">→</span>
+        <div class="swatch"><div class="dot" style="background:#14B8A6"></div><div><div class="swatch-name">Teal</div><div class="swatch-hex">#14B8A6</div></div></div>
+        <span class="arrow">→</span>
+        <div class="swatch"><div class="dot" style="background:#0E7490"></div><div><div class="swatch-name">Deep Cyan</div><div class="swatch-hex">#0E7490</div></div></div>
+      </div>
+      <div class="desc">Ends in a neutral — no product owns #0E7490. Gradient stays within Create territory.</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

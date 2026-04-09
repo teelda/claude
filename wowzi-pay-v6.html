@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wowzi Create — Pay V6</title>
+<style>
+:root {
+  --c50:#ECFEFF;  --c100:#CFFAFE; --c200:#A5F3FC;
+  --c300:#67E8F9; --c400:#22D3EE; --c500:#06B6D4;
+  --c600:#0891B2; --c700:#0E7490; --c800:#155E75;
+  --n900:#0F172A; --n800:#1E293B; --n700:#334155;
+  --n600:#475569; --n500:#64748B; --n400:#94A3B8;
+  --n300:#CBD5E1; --n200:#E2E8F0; --n100:#F1F5F9; --n50:#F8FAFC;
+  --green:#10B981; --orange:#F97316;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  background:#0A1628;
+  min-height:100vh;
+  display:flex;justify-content:center;align-items:flex-start;
+  padding:48px 16px 64px;
+}
+.wrap{position:relative;margin-top:36px;}
+.badge-label{
+  position:absolute;top:-28px;left:0;right:0;text-align:center;
+  font-size:11px;font-weight:800;color:var(--c400);
+  letter-spacing:0.07em;text-transform:uppercase;
+}
+.phone{
+  width:375px;height:812px;border-radius:50px;
+  position:relative;overflow:hidden;
+  box-shadow:0 0 0 1.5px rgba(255,255,255,0.07),0 40px 90px rgba(0,0,0,0.75);
+}
+.notch{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:118px;height:32px;background:var(--n900);
+  border-radius:0 0 18px 18px;z-index:300;
+}
+
+/* ════════════════════════════════════
+   FULL SCROLL CONTAINER
+════════════════════════════════════ */
+.screen{
+  width:100%;height:100%;
+  overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:none;padding-bottom:88px;
+  position:relative;
+  background:#F9FCFF; /* fallback */
+}
+.screen::-webkit-scrollbar{display:none;}
+
+/* ════════════════════════════════════
+   GRADIENT HERO ZONE — top of screen
+   Matches reference: gradient bg, pill + bell floating on it
+════════════════════════════════════ */
+.gradient-zone{
+  background:linear-gradient(150deg,
+    #0E7490 0%, #0891B2 25%, #06B6D4 55%,
+    #22D3EE 78%, #67E8F9 100%
+  );
+  padding-bottom: 52px; /* space for card overlap */
+  position:relative;
+  overflow:visible; /* allow dropdown to overflow below */
+  z-index:20; /* ensure dropdown floats above hero card (z-index:5) */
+}
+/* clip just the decorative orbs, not the whole zone */
+.gradient-zone-inner{
+  position:absolute;inset:0;overflow:hidden;border-radius:0;pointer-events:none;
+}
+.gradient-zone-inner::before{
+  content:'';position:absolute;
+  top:-60px;right:-60px;width:220px;height:220px;
+  background:rgba(255,255,255,0.07);border-radius:50%;
+}
+.gradient-zone-inner::after{
+  content:'';position:absolute;
+  bottom:20px;left:-40px;width:150px;height:150px;
+  background:rgba(255,255,255,0.05);border-radius:50%;
+}
+
+/* Status on gradient */
+.status{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:46px 22px 0;position:relative;z-index:1;
+}
+.stime{font-size:15px;font-weight:700;color:rgba(255,255,255,0.9);letter-spacing:-0.02em;}
+.sicons{display:flex;gap:5px;align-items:center;}
+
+/* Page title row on gradient */
+.page-header-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 22px 20px;position:relative;z-index:1;
+}
+.page-title{
+  font-size:24px;font-weight:900;color:#fff;letter-spacing:-0.04em;
+}
+.bell-btn{
+  width:38px;height:38px;
+  background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.2);
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;position:relative;backdrop-filter:blur(8px);
+}
+.bell-dot{
+  position:absolute;top:8px;right:8px;
+  width:7px;height:7px;background:#EF4444;
+  border-radius:50%;border:1.5px solid rgba(255,255,255,0.3);
+}
+
+/* ── PERIOD PILLS — always visible on gradient ── */
+.period-pills-row{
+  padding:0 16px 2px;
+  display:flex;align-items:center;gap:6px;
+}
+.period-pill{
+  flex:1;
+  border:1.5px solid rgba(255,255,255,0.28);
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(8px);
+  border-radius:100px;padding:8px 4px;
+  font-size:11px;font-weight:700;color:rgba(255,255,255,0.8);
+  text-align:center;cursor:pointer;
+  transition:all 0.18s;white-space:nowrap;font-family:inherit;
+  letter-spacing:0.01em;min-width:0;
+}
+.period-pill:hover{
+  background:rgba(255,255,255,0.22);
+  color:#fff;
+}
+.period-pill.on{
+  background:#fff;
+  border-color:transparent;
+  color:var(--c700);
+  font-weight:800;
+  box-shadow:0 2px 12px rgba(0,0,0,0.14);
+}
+/* Custom pill — calendar icon + text */
+.period-pill.custom-pill{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  border-style:dashed;
+}
+
+/* ════════════════════════════════════
+   HERO CARD — white, slides up over gradient
+════════════════════════════════════ */
+.hero-card{
+  background:#fff;
+  border-radius:28px 28px 22px 22px;
+  margin:0 18px 0;
+  padding:22px 22px 18px;
+  position:relative;
+  top:-24px; /* overlap gradient */
+  box-shadow:0 -2px 0 rgba(14,116,144,0.05),
+             0 8px 32px rgba(14,116,144,0.10),
+             0 2px 6px rgba(0,0,0,0.04);
+  z-index:5;
+}
+.hero-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--c800),var(--c600),var(--c400),var(--c300));
+  border-radius:28px 28px 0 0;
+}
+/* drag handle hint */
+.card-handle{
+  width:36px;height:4px;background:var(--n200);
+  border-radius:100px;margin:0 auto 18px;
+}
+
+.card-eyebrow{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  font-size:10px;font-weight:700;color:var(--n400);
+  text-transform:uppercase;letter-spacing:0.09em;margin-bottom:10px;
+}
+.card-total{
+  text-align:center;
+  font-size:46px;font-weight:900;color:var(--n900);
+  letter-spacing:-0.05em;line-height:1;margin-bottom:4px;
+}
+.card-cur{font-size:16px;font-weight:600;color:var(--n400);margin-left:3px;}
+.card-trend{
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  font-size:12px;font-weight:600;color:var(--green);margin-bottom:18px;
+}
+
+/* Proportional bar */
+.pp-bar-track{height:7px;background:var(--n100);border-radius:100px;overflow:hidden;margin-bottom:10px;}
+.pp-bar-fill{
+  height:100%;border-radius:100px;
+  background:linear-gradient(90deg,var(--c700),var(--c500),var(--c400));
+  transition:width 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+.pp-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;}
+.pp-dot-lbl{
+  display:flex;align-items:center;gap:5px;
+  font-size:9px;font-weight:700;color:var(--n400);
+  text-transform:uppercase;letter-spacing:0.07em;margin-bottom:3px;
+}
+.pp-dot{width:6px;height:6px;border-radius:50%;}
+.pp-val{font-size:16px;font-weight:800;color:var(--n900);letter-spacing:-0.02em;line-height:1;}
+.pp-val sup{font-size:10px;color:var(--n400);font-weight:600;margin-left:2px;}
+.pp-pct-lbl{font-size:9px;color:var(--n400);margin-top:2px;}
+
+/* Chart */
+.chart-border{border-top:1px solid var(--n100);padding-top:14px;position:relative;}
+.chart-svg{width:100%;height:86px;overflow:visible;cursor:crosshair;}
+.chart-group{opacity:0;transition:opacity 0.22s;pointer-events:none;}
+.chart-group.active{opacity:1;pointer-events:all;}
+.chart-crosshair{position:absolute;top:14px;width:1px;background:var(--c400);opacity:0;transition:opacity 0.1s;pointer-events:none;}
+.chart-dot{
+  position:absolute;width:8px;height:8px;border-radius:50%;
+  background:var(--c500);border:2px solid #fff;
+  box-shadow:0 1px 4px rgba(6,182,212,0.4);
+  opacity:0;transform:translate(-50%,-50%);pointer-events:none;transition:opacity 0.1s;
+}
+.chart-tooltip{
+  position:absolute;background:var(--n900);color:#fff;
+  font-size:9px;font-weight:700;padding:4px 8px;border-radius:8px;
+  opacity:0;transition:opacity 0.1s;white-space:nowrap;
+  transform:translate(-50%,-110%);pointer-events:none;
+  box-shadow:0 2px 8px rgba(0,0,0,0.25);
+}
+.xlabels{display:flex;justify-content:space-between;padding:5px 0 0;}
+.xl{font-size:9px;color:var(--n400);font-weight:500;}
+
+/* ════════════════════════════════════
+   WHITE CONTENT ZONE
+════════════════════════════════════ */
+.content-zone{
+  background:#F4FAFF;
+  margin-top:-24px; /* compensate card overlap */
+  padding-top:0;
+}
+
+/* Segmented */
+.seg-wrap{padding:12px 18px 12px;}
+.seg{
+  background:rgba(255,255,255,0.8);backdrop-filter:blur(8px);
+  border:1px solid rgba(14,116,144,0.08);border-radius:16px;padding:4px;display:flex;
+}
+.seg-btn{
+  flex:1;border:none;background:none;cursor:pointer;
+  border-radius:12px;padding:9px 0;
+  font-size:13px;font-weight:600;color:var(--n400);transition:all 0.2s;
+}
+.seg-btn.on{background:#fff;color:var(--n900);font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,0.08);}
+
+/* Transactions */
+#tab-pay{display:block;}
+#tab-ins{display:none;}
+.txn-wrap{padding:0 18px;}
+.txn-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;}
+.txn-head-t{font-size:11px;font-weight:700;color:var(--n400);text-transform:uppercase;letter-spacing:0.06em;}
+.txn-head-a{font-size:12px;font-weight:600;color:var(--c600);}
+.txn{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--n100);}
+.txn:last-child{border-bottom:none;}
+.txn-logo{width:44px;height:44px;border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;}
+.txn-info{flex:1;min-width:0;}
+.txn-name{font-size:14px;font-weight:700;color:var(--n900);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.txn-meta{font-size:11px;color:var(--n400);}
+.txn-right{text-align:right;flex-shrink:0;}
+.txn-amt{font-size:15px;font-weight:800;color:var(--n900);letter-spacing:-0.02em;margin-bottom:4px;}
+.badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;}
+.b-partial{background:#FFF7ED;color:var(--orange);}
+.b-pending{background:var(--n100);color:var(--n500);}
+.b-paid{background:var(--c50);color:var(--c700);}
+
+/* Insights */
+.ins-sec-lbl{font-size:11px;font-weight:700;color:var(--n400);text-transform:uppercase;letter-spacing:0.07em;padding:0 18px;margin-bottom:10px;display:block;}
+.white-card{background:#fff;margin:0 18px 14px;border-radius:22px;padding:18px 20px;box-shadow:0 2px 14px rgba(14,116,144,0.07),0 1px 3px rgba(0,0,0,0.03);}
+.chart-card-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px;}
+.chart-card-title{font-size:15px;font-weight:800;color:var(--n900);}
+.chart-card-meta{font-size:11px;font-weight:600;color:var(--green);}
+.bar-chart-wrap{display:flex;align-items:flex-end;gap:5px;height:72px;margin-bottom:10px;}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.bar{width:100%;border-radius:5px 5px 0 0;background:var(--c100);position:relative;cursor:pointer;transition:background 0.15s;}
+.bar.hi{background:linear-gradient(180deg,var(--c400),var(--c600));}
+.bar:hover{background:var(--c200);}
+.bar.hi:hover{background:linear-gradient(180deg,var(--c300),var(--c500));}
+.bar-tip{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);background:var(--n900);color:#fff;font-size:8px;font-weight:700;padding:3px 7px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.15s;z-index:10;}
+.bar:hover .bar-tip{opacity:1;}
+.bar-lbl{font-size:9px;color:var(--n400);font-weight:500;}
+.bar-lbl.hi{color:var(--c600);font-weight:700;}
+.donut-wrap{display:flex;justify-content:center;margin-bottom:20px;position:relative;}
+.donut-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;}
+.dc-label{font-size:9px;color:var(--n400);font-weight:500;margin-bottom:2px;}
+.dc-val{font-size:20px;font-weight:900;color:var(--n900);letter-spacing:-0.04em;line-height:1;}
+.dc-cur{font-size:9px;color:var(--n400);}
+.plt-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--n100);}
+.plt-row:last-child{border-bottom:none;}
+.plt-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.plt-icon{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.plt-name{font-size:13px;font-weight:600;color:var(--n800);flex:1;}
+.plt-bar-wrap{width:70px;height:4px;background:var(--n100);border-radius:100px;overflow:hidden;}
+.plt-bar{height:100%;border-radius:100px;}
+.plt-pct{font-size:11px;font-weight:800;color:var(--n900);min-width:26px;text-align:right;}
+.plt-amt{font-size:10px;color:var(--n400);min-width:32px;text-align:right;}
+.brand-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--n100);}
+.brand-row:last-child{border-bottom:none;}
+.brand-num{font-size:11px;font-weight:800;color:var(--c500);min-width:16px;}
+.brand-num.dim{color:var(--n300);}
+.brand-logo{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;}
+.brand-name{font-size:13px;font-weight:600;color:var(--n900);flex:1;}
+.brand-bar-wrap{width:56px;height:3px;background:var(--n100);border-radius:100px;overflow:hidden;}
+.brand-bar{height:100%;background:linear-gradient(90deg,var(--c600),var(--c400));border-radius:100px;}
+.brand-amt{font-size:13px;font-weight:800;color:var(--n900);letter-spacing:-0.02em;min-width:36px;text-align:right;}
+
+/* ════════════════════════════════════
+   BOTTOM SHEET MODAL — custom date range
+════════════════════════════════════ */
+.sheet-overlay{
+  position:absolute;inset:0;background:rgba(15,23,42,0.5);
+  backdrop-filter:blur(2px);z-index:400;
+  opacity:0;pointer-events:none;
+  transition:opacity 0.25s;
+}
+.sheet-overlay.open{opacity:1;pointer-events:all;}
+.bottom-sheet{
+  position:absolute;bottom:0;left:0;right:0;
+  background:#fff;border-radius:24px 24px 0 0;
+  padding:0 22px 32px;
+  transform:translateY(100%);
+  transition:transform 0.3s cubic-bezier(0.32,0.72,0,1);
+  z-index:401;
+  box-shadow:0 -4px 32px rgba(15,23,42,0.15);
+}
+.sheet-overlay.open .bottom-sheet{transform:translateY(0);}
+.sheet-handle{width:36px;height:4px;background:var(--n200);border-radius:100px;margin:14px auto 22px;}
+.sheet-title{font-size:17px;font-weight:800;color:var(--n900);letter-spacing:-0.02em;margin-bottom:6px;}
+.sheet-sub{font-size:12px;color:var(--n400);margin-bottom:24px;}
+.sheet-field{margin-bottom:16px;}
+.sheet-label{font-size:11px;font-weight:700;color:var(--n500);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;display:block;}
+.sheet-input{
+  width:100%;background:var(--n50);border:1.5px solid var(--n200);
+  border-radius:14px;padding:13px 16px;
+  font-size:14px;font-weight:600;color:var(--n900);font-family:inherit;
+  outline:none;transition:border-color 0.15s;
+}
+.sheet-input:focus{border-color:var(--c500);background:#fff;}
+.sheet-row{display:flex;gap:10px;}
+.sheet-apply{
+  width:100%;background:linear-gradient(135deg,var(--c600),var(--c500));
+  color:#fff;border:none;border-radius:16px;
+  padding:15px;font-size:15px;font-weight:700;font-family:inherit;
+  cursor:pointer;margin-top:6px;
+  box-shadow:0 4px 16px rgba(6,182,212,0.35);
+  transition:opacity 0.15s;
+}
+.sheet-apply:hover{opacity:0.9;}
+.sheet-cancel{
+  width:100%;background:none;border:none;
+  color:var(--n400);font-size:13px;font-weight:600;font-family:inherit;
+  padding:12px;cursor:pointer;margin-top:4px;
+}
+
+
+/* Bottom nav */
+.bottom-nav{
+  position:absolute;bottom:0;left:0;right:0;height:80px;
+  background:rgba(255,255,255,0.94);backdrop-filter:blur(20px);
+  border-top:1px solid var(--n100);
+  display:flex;align-items:flex-start;justify-content:space-around;
+  padding:10px 0 0;z-index:50;
+}
+.nav-i{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 16px;cursor:pointer;min-width:64px;}
+.nav-lbl{font-size:10px;font-weight:600;color:var(--n300);}
+.nav-i.on .nav-lbl{color:var(--c500);}
+svg{display:block;}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <span class="badge-label">Pay V6</span>
+  <div class="phone">
+    <div class="notch"></div>
+
+    <div class="screen" id="mainScreen">
+
+      <!-- ═══ GRADIENT ZONE ═══ -->
+      <div class="gradient-zone">
+        <!-- decorative orbs — clipped inside inner div -->
+        <div class="gradient-zone-inner"></div>
+
+        <!-- Status on gradient -->
+        <div class="status">
+          <span class="stime">19:26</span>
+          <div class="sicons">
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="none"><rect x="0" y="5" width="3" height="7" rx="1" fill="rgba(255,255,255,0.8)"/><rect x="4.5" y="3" width="3" height="9" rx="1" fill="rgba(255,255,255,0.8)"/><rect x="9" y="1" width="3" height="11" rx="1" fill="rgba(255,255,255,0.8)"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="rgba(255,255,255,0.35)"/></svg>
+            <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 9.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" fill="rgba(255,255,255,0.8)"/><path d="M4.5 7C5.7 5.8 6.8 5 8 5s2.3.8 3.5 2" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" stroke-linecap="round"/><path d="M1.5 4C3.3 2.2 5.5 1 8 1s4.7 1.2 6.5 3" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="2.5" stroke="rgba(255,255,255,0.5)"/><rect x="2" y="2" width="16" height="8" rx="1.5" fill="rgba(255,255,255,0.8)"/><path d="M23 4.5v3c.8-.3 1.5-.9 1.5-1.5s-.7-1.2-1.5-1.5Z" fill="rgba(255,255,255,0.4)"/></svg>
+          </div>
+        </div>
+
+        <!-- Page title + bell — on gradient -->
+        <div class="page-header-row">
+          <div class="page-title">Pay</div>
+          <div class="bell-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <div class="bell-dot"></div>
+          </div>
+        </div>
+
+        <!-- Period pills — always visible on gradient -->
+        <div class="period-pills-row">
+          <button class="period-pill" id="dp-1W" onclick="pickPeriod('1W','1W')">1W</button>
+          <button class="period-pill" id="dp-1M" onclick="pickPeriod('1M','1M')">1M</button>
+          <button class="period-pill" id="dp-3M" onclick="pickPeriod('3M','3M')">3M</button>
+          <button class="period-pill" id="dp-1Y" onclick="pickPeriod('1Y','1Y')">1Y</button>
+          <button class="period-pill on" id="dp-ALL" onclick="pickPeriod('All','ALL')">All</button>
+          <button class="period-pill custom-pill" id="dp-CUSTOM" onclick="openSheet()"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Custom</button>
+        </div>
+
+      </div><!-- /gradient-zone -->
+
+      <!-- ═══ HERO CARD — overlaps gradient ═══ -->
+      <div class="hero-card" id="heroCard">
+        <div class="card-handle"></div>
+
+        <div class="card-eyebrow">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--c500)" stroke-width="2.5" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Total Earnings
+        </div>
+
+        <div class="card-total" id="heroTotal">1,850<span class="card-cur">KES</span></div>
+        <div class="card-trend" id="heroTrend">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          +850 KES from last period
+        </div>
+
+        <!-- Proportional bar -->
+        <div class="pp-bar-track"><div class="pp-bar-fill" id="ppFill" style="width:67.6%"></div></div>
+        <div class="pp-row">
+          <div>
+            <div class="pp-dot-lbl"><span class="pp-dot" style="background:var(--c500);"></span>Paid</div>
+            <div class="pp-val" id="paidVal">1,250 <sup>KES</sup></div>
+            <div class="pp-pct-lbl" id="paidPct">67.6% received</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="pp-dot-lbl" style="justify-content:flex-end;">Pending<span class="pp-dot" style="background:var(--n200);margin-left:5px;margin-right:0;"></span></div>
+            <div class="pp-val" id="pendingVal">600 <sup>KES</sup></div>
+            <div class="pp-pct-lbl" id="pendingPct">32.4% outstanding</div>
+          </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="chart-border" id="chartWrap">
+          <svg class="chart-svg" viewBox="0 0 311 86" preserveAspectRatio="none" id="chartSvg">
+            <defs>
+              <linearGradient id="gf" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.14"/>
+                <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="20" x2="311" y2="20" stroke="#F1F5F9" stroke-width="1"/>
+            <line x1="0" y1="50" x2="311" y2="50" stroke="#F1F5F9" stroke-width="1"/>
+            <line x1="0" y1="78" x2="311" y2="78" stroke="#F1F5F9" stroke-width="1"/>
+            <!-- ALL -->
+            <g class="chart-group active" id="cg-ALL" data-points="0,80,52,66,104,68,156,40,208,42,260,18,311,10">
+              <path d="M0,80 C20,76 36,68 52,66 C70,64 88,70 104,68 C122,66 138,46 156,40 C174,34 192,44 208,42 C228,38 246,22 260,18 C278,14 296,11 311,10" fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"/>
+              <path d="M0,80 C20,76 36,68 52,66 C70,64 88,70 104,68 C122,66 138,46 156,40 C174,34 192,44 208,42 C228,38 246,22 260,18 C278,14 296,11 311,10 L311,86 L0,86Z" fill="url(#gf)"/>
+            </g>
+            <!-- 1Y -->
+            <g class="chart-group" id="cg-1Y" data-points="0,82,52,70,104,72,156,50,208,52,260,26,311,12">
+              <path d="M0,82 C20,80 36,72 52,70 C70,68 88,74 104,72 C122,70 140,54 156,50 C174,46 192,54 208,52 C226,48 246,30 260,26 C278,20 296,15 311,12" fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"/>
+              <path d="M0,82 C20,80 36,72 52,70 C70,68 88,74 104,72 C122,70 140,54 156,50 C174,46 192,54 208,52 C226,48 246,30 260,26 C278,20 296,15 311,12 L311,86 L0,86Z" fill="url(#gf)"/>
+            </g>
+            <!-- 3M -->
+            <g class="chart-group" id="cg-3M" data-points="0,84,78,68,155,60,233,36,311,12">
+              <path d="M0,84 C26,82 52,74 78,68 C104,62 130,64 155,60 C180,56 206,42 233,36 C258,30 284,20 311,12" fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"/>
+              <path d="M0,84 C26,82 52,74 78,68 C104,62 130,64 155,60 C180,56 206,42 233,36 C258,30 284,20 311,12 L311,86 L0,86Z" fill="url(#gf)"/>
+            </g>
+            <!-- 1M -->
+            <g class="chart-group" id="cg-1M" data-points="0,86,78,72,155,58,233,34,311,14">
+              <path d="M0,86 C26,84 54,78 78,72 C104,66 130,64 155,58 C180,52 208,42 233,34 C258,26 284,19 311,14" fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"/>
+              <path d="M0,86 C26,84 54,78 78,72 C104,66 130,64 155,58 C180,52 208,42 233,34 C258,26 284,19 311,14 L311,86 L0,86Z" fill="url(#gf)"/>
+            </g>
+            <!-- 1W -->
+            <g class="chart-group" id="cg-1W" data-points="0,74,52,78,104,48,156,54,208,26,260,20,311,12">
+              <path d="M0,74 C20,75 36,80 52,78 C70,76 88,52 104,48 C122,44 138,58 156,54 C174,50 192,30 208,26 C228,22 246,20 260,20 C278,16 296,13 311,12" fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"/>
+              <path d="M0,74 C20,75 36,80 52,78 C70,76 88,52 104,48 C122,44 138,58 156,54 C174,50 192,30 208,26 C228,22 246,20 260,20 C278,16 296,13 311,12 L311,86 L0,86Z" fill="url(#gf)"/>
+            </g>
+          </svg>
+          <div class="chart-crosshair" id="crosshair"></div>
+          <div class="chart-dot" id="chartDot"></div>
+          <div class="chart-tooltip" id="chartTooltip"></div>
+          <div class="xlabels" id="xlabels">
+            <span class="xl">Oct</span><span class="xl">Nov</span>
+            <span class="xl">Dec</span><span class="xl">Jan</span>
+            <span class="xl">Feb</span><span class="xl">Mar</span>
+          </div>
+        </div>
+
+      </div><!-- /hero-card -->
+
+      <!-- ═══ CONTENT ZONE ═══ -->
+      <div class="content-zone">
+        <div class="seg-wrap">
+          <div class="seg">
+            <button class="seg-btn on" onclick="switchTab('pay')">Payments</button>
+            <button class="seg-btn" onclick="switchTab('ins')">Insights</button>
+          </div>
+        </div>
+
+        <!-- PAYMENTS -->
+        <div id="tab-pay">
+          <div class="txn-wrap">
+            <div class="txn-head"><span class="txn-head-t">Transactions</span><span class="txn-head-a">See all</span></div>
+            <div class="txn">
+              <div class="txn-logo" style="background:linear-gradient(135deg,#FECACA,#FCA5A5);color:#DC2626;">A</div>
+              <div class="txn-info"><div class="txn-name">Summer Collection...</div><div class="txn-meta">AfriStyle Fashion · 5 deliverables</div></div>
+              <div class="txn-right"><div class="txn-amt">+350 KES</div><span class="badge b-partial">Partial</span></div>
+            </div>
+            <div class="txn">
+              <div class="txn-logo" style="background:linear-gradient(135deg,var(--c100),var(--c200));color:var(--c700);">T</div>
+              <div class="txn-info"><div class="txn-name">App Launch Campaign</div><div class="txn-meta">TechHub Africa · 4 deliverables</div></div>
+              <div class="txn-right"><div class="txn-amt">+600 KES</div><span class="badge b-pending">Pending</span></div>
+            </div>
+            <div class="txn">
+              <div class="txn-logo" style="background:linear-gradient(135deg,var(--c50),var(--c100));color:var(--c700);">G</div>
+              <div class="txn-info"><div class="txn-name">Skincare Launch</div><div class="txn-meta">GlowUp Cosmetics · 2 deliverables</div></div>
+              <div class="txn-right"><div class="txn-amt">+800 KES</div><span class="badge b-partial">Partial</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INSIGHTS -->
+        <div id="tab-ins">
+          <span class="ins-sec-lbl">Monthly trend</span>
+          <div class="white-card">
+            <div class="chart-card-head"><span class="chart-card-title">Earnings over 6 months</span><span class="chart-card-meta">↑ Growing</span></div>
+            <div class="bar-chart-wrap">
+              <div class="bar-col"><div class="bar" style="height:30px;"><div class="bar-tip">180 KES</div></div><span class="bar-lbl">Oct</span></div>
+              <div class="bar-col"><div class="bar" style="height:38px;"><div class="bar-tip">220 KES</div></div><span class="bar-lbl">Nov</span></div>
+              <div class="bar-col"><div class="bar" style="height:54px;"><div class="bar-tip">380 KES</div></div><span class="bar-lbl">Dec</span></div>
+              <div class="bar-col"><div class="bar" style="height:42px;"><div class="bar-tip">150 KES</div></div><span class="bar-lbl">Jan</span></div>
+              <div class="bar-col"><div class="bar" style="height:60px;"><div class="bar-tip">420 KES</div></div><span class="bar-lbl">Feb</span></div>
+              <div class="bar-col"><div class="bar hi" style="height:72px;"><div class="bar-tip">850 KES</div></div><span class="bar-lbl hi">Mar</span></div>
+            </div>
+          </div>
+          <span class="ins-sec-lbl">Platform split</span>
+          <div class="white-card">
+            <div class="chart-card-head" style="margin-bottom:14px;"><span class="chart-card-title">Earnings by platform</span><span style="font-size:12px;font-weight:600;color:var(--n400);">42,600 KES</span></div>
+            <div class="donut-wrap">
+              <svg width="154" height="154" viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="68" fill="none" stroke="#F1F5F9" stroke-width="24"/>
+                <circle cx="100" cy="100" r="68" fill="none" stroke="#06B6D4" stroke-width="24" stroke-dasharray="205.1 427.26" transform="rotate(-90 100 100)"/>
+                <circle cx="100" cy="100" r="68" fill="none" stroke="#0E7490" stroke-width="24" stroke-dasharray="136.7 427.26" stroke-dashoffset="-207.1" transform="rotate(-90 100 100)"/>
+                <circle cx="100" cy="100" r="68" fill="none" stroke="#155E75" stroke-width="24" stroke-dasharray="51.3 427.26" stroke-dashoffset="-345.8" transform="rotate(-90 100 100)"/>
+                <circle cx="100" cy="100" r="68" fill="none" stroke="#A5F3FC" stroke-width="24" stroke-dasharray="34.2 427.26" stroke-dashoffset="-399.1" transform="rotate(-90 100 100)"/>
+                <circle cx="100" cy="100" r="68" fill="none" stroke="#fff" stroke-width="26" stroke-dasharray="2.5 424.76" stroke-dashoffset="-203.1" transform="rotate(-90 100 100)"/>
+                <circle cx="100" cy="100" r="68" fill="none" stroke="#fff" stroke-width="26" stroke-dasharray="2.5 424.76" stroke-dashoffset="-343.8" transform="rotate(-90 100 100)"/>
+                <circle cx="100" cy="100" r="68" fill="none" stroke="#fff" stroke-width="26" stroke-dasharray="2.5 424.76" stroke-dashoffset="-397.1" transform="rotate(-90 100 100)"/>
+                <circle cx="100" cy="100" r="56" fill="#fff"/>
+              </svg>
+              <div class="donut-center"><div class="dc-label">Total</div><div class="dc-val">42,600</div><div class="dc-cur">KES</div></div>
+            </div>
+            <div class="plt-row"><div class="plt-dot" style="background:#06B6D4;"></div><div class="plt-icon" style="background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7);">📸</div><div class="plt-name">Instagram</div><div class="plt-bar-wrap"><div class="plt-bar" style="width:100%;background:#06B6D4;"></div></div><div class="plt-pct">48%</div><div class="plt-amt">18,500</div></div>
+            <div class="plt-row"><div class="plt-dot" style="background:#0E7490;"></div><div class="plt-icon" style="background:#000;border-radius:7px;">🎵</div><div class="plt-name">TikTok</div><div class="plt-bar-wrap"><div class="plt-bar" style="width:67%;background:#0E7490;"></div></div><div class="plt-pct">32%</div><div class="plt-amt">12,400</div></div>
+            <div class="plt-row"><div class="plt-dot" style="background:#155E75;"></div><div class="plt-icon" style="background:#000;border-radius:7px;font-size:11px;font-weight:900;color:#fff;">✕</div><div class="plt-name">X</div><div class="plt-bar-wrap"><div class="plt-bar" style="width:25%;background:#155E75;"></div></div><div class="plt-pct">12%</div><div class="plt-amt">4,600</div></div>
+            <div class="plt-row"><div class="plt-dot" style="background:#A5F3FC;"></div><div class="plt-icon" style="background:#1877F2;border-radius:7px;">📘</div><div class="plt-name">Facebook</div><div class="plt-bar-wrap"><div class="plt-bar" style="width:17%;background:#A5F3FC;"></div></div><div class="plt-pct">8%</div><div class="plt-amt">3,100</div></div>
+          </div>
+          <span class="ins-sec-lbl">Top brands</span>
+          <div class="white-card" style="margin-bottom:20px;">
+            <div class="brand-row"><div class="brand-num">1</div><div class="brand-logo" style="background:linear-gradient(135deg,var(--c100),var(--c200));color:var(--c700);">S</div><div class="brand-name">Safaricom</div><div class="brand-bar-wrap"><div class="brand-bar" style="width:100%;"></div></div><div class="brand-amt">8,500</div></div>
+            <div class="brand-row"><div class="brand-num">2</div><div class="brand-logo" style="background:linear-gradient(135deg,var(--c100),var(--c200));color:var(--c700);">N</div><div class="brand-name">Nike Africa</div><div class="brand-bar-wrap"><div class="brand-bar" style="width:73%;"></div></div><div class="brand-amt">6,200</div></div>
+            <div class="brand-row"><div class="brand-num">3</div><div class="brand-logo" style="background:linear-gradient(135deg,#FECACA,#FCA5A5);color:#DC2626;">A</div><div class="brand-name">AfriStyle</div><div class="brand-bar-wrap"><div class="brand-bar" style="width:60%;"></div></div><div class="brand-amt">5,100</div></div>
+            <div class="brand-row"><div class="brand-num dim">4</div><div class="brand-logo" style="background:linear-gradient(135deg,var(--c50),var(--c100));color:var(--c700);">T</div><div class="brand-name">TechHub</div><div class="brand-bar-wrap"><div class="brand-bar" style="width:57%;"></div></div><div class="brand-amt">4,800</div></div>
+            <div class="brand-row"><div class="brand-num dim">5</div><div class="brand-logo" style="background:linear-gradient(135deg,#FEF9C3,#FDE68A);color:#B45309;">M</div><div class="brand-name">MTN</div><div class="brand-bar-wrap"><div class="brand-bar" style="width:38%;"></div></div><div class="brand-amt">3,200</div></div>
+            <div class="brand-row"><div class="brand-num dim">6</div><div class="brand-logo" style="background:linear-gradient(135deg,var(--c50),var(--c100));color:var(--c700);">J</div><div class="brand-name">Jumia</div><div class="brand-bar-wrap"><div class="brand-bar" style="width:33%;"></div></div><div class="brand-amt">2,800</div></div>
+          </div>
+        </div>
+
+      </div><!-- /content-zone -->
+
+    </div><!-- /screen -->
+
+    <!-- ════ BOTTOM SHEET — custom date range ════ -->
+    <div class="sheet-overlay" id="sheetOverlay" onclick="handleOverlayClick(event)">
+      <div class="bottom-sheet" id="bottomSheet" onclick="event.stopPropagation()">
+        <div class="sheet-handle"></div>
+        <div class="sheet-title">Custom date range</div>
+        <div class="sheet-sub">Select a start and end date to filter your earnings</div>
+        <div class="sheet-row">
+          <div class="sheet-field" style="flex:1;">
+            <label class="sheet-label">From</label>
+            <input type="date" class="sheet-input" id="dateFrom" value="2024-01-01">
+          </div>
+          <div class="sheet-field" style="flex:1;">
+            <label class="sheet-label">To</label>
+            <input type="date" class="sheet-input" id="dateTo" value="2026-03-25">
+          </div>
+        </div>
+        <button class="sheet-apply" onclick="applyCustom()">Apply range</button>
+        <button class="sheet-cancel" onclick="closeSheet()">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Bottom nav -->
+    <div class="bottom-nav">
+      <div class="nav-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-lbl">Home</span></div>
+      <div class="nav-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span class="nav-lbl">Jobs</span></div>
+      <div class="nav-i on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span class="nav-lbl" style="color:var(--c500);">Pay</span></div>
+      <div class="nav-i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-lbl">Profile</span></div>
+    </div>
+
+  </div><!-- /phone -->
+</div>
+
+<script>
+/* ── Number format: only abbreviate at 10M+ ── */
+function fmt(raw){
+  const n = parseInt(String(raw).replace(/,/g,''));
+  if(n >= 10000000) return (n/1000000).toFixed(1).replace(/\.0$/,'')+'M';
+  return n.toLocaleString();
+}
+
+const periods = {
+  ALL: {total:'1,850',paid:'1,250',pending:'600', paidPct:67.6,trend:'+850 KES from last period',xl:['Oct','Nov','Dec','Jan','Feb','Mar']},
+  '1Y':{total:'1,400',paid:'1,000',pending:'400', paidPct:71.4,trend:'+620 KES vs last year',    xl:['Q1 24','Q2','Q3','Q4','Q1 25','Now']},
+  '3M':{total:'1,200',paid:'900',  pending:'300', paidPct:75.0,trend:'+380 KES vs prev 3M',     xl:['Jan','Feb','Mar','—','—','—']},
+  '1M':{total:'850',  paid:'650',  pending:'200', paidPct:76.5,trend:'+200 KES vs last month',  xl:['Wk1','Wk2','Wk3','Wk4','—','—']},
+  '1W':{total:'450',  paid:'350',  pending:'100', paidPct:77.8,trend:'+120 KES vs last week',   xl:['Mon','Tue','Wed','Thu','Fri','Sat']},
+};
+let cur = 'ALL';
+
+function pickPeriod(label, key){
+  document.querySelectorAll('.period-pill').forEach(p=>p.classList.remove('on'));
+  const pill = document.getElementById('dp-'+key);
+  if(pill) pill.classList.add('on');
+  cur = key;
+  updateCard(periods[key]);
+  document.querySelectorAll('.chart-group').forEach(g=>g.classList.remove('active'));
+  document.getElementById('cg-'+key).classList.add('active');
+  const xl = document.getElementById('xlabels');
+  xl.innerHTML = periods[key].xl.map(l=>`<span class="xl">${l}</span>`).join('');
+}
+
+function updateCard(d){
+  document.getElementById('heroTotal').innerHTML = fmt(d.total)+'<span class="card-cur">KES</span>';
+  document.getElementById('heroTrend').innerHTML =
+    `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>${d.trend}`;
+  document.getElementById('ppFill').style.width = d.paidPct+'%';
+  document.getElementById('paidVal').innerHTML = fmt(d.paid)+' <sup>KES</sup>';
+  document.getElementById('pendingVal').innerHTML = fmt(d.pending)+' <sup>KES</sup>';
+  document.getElementById('paidPct').textContent = d.paidPct.toFixed(1)+'% received';
+  document.getElementById('pendingPct').textContent = (100-d.paidPct).toFixed(1)+'% outstanding';
+}
+
+/* ── Bottom sheet ── */
+function openSheet(){
+  document.getElementById('sheetOverlay').classList.add('open');
+}
+function closeSheet(){
+  document.getElementById('sheetOverlay').classList.remove('open');
+}
+function handleOverlayClick(e){
+  if(e.target===document.getElementById('sheetOverlay')) closeSheet();
+}
+function applyCustom(){
+  const from = document.getElementById('dateFrom').value;
+  const to   = document.getElementById('dateTo').value;
+  if(!from||!to) return;
+  const fromStr = new Date(from).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'});
+  const toStr   = new Date(to).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'});
+  document.getElementById('filterLabel').textContent = fromStr+' – '+toStr;
+  document.querySelectorAll('.period-pill').forEach(p=>p.classList.remove('on'));
+  document.getElementById('dp-CUSTOM').classList.add('on');
+  const mock = {total:'1,100',paid:'800',pending:'300',paidPct:72.7,trend:'Custom range applied',xl:[fromStr,'','','','',toStr]};
+  cur = '1M'; // reuse 1M chart shape
+  updateCard(mock);
+  document.querySelectorAll('.chart-group').forEach(g=>g.classList.remove('active'));
+  document.getElementById('cg-1M').classList.add('active');
+  const xl = document.getElementById('xlabels');
+  xl.innerHTML = mock.xl.map(l=>`<span class="xl">${l}</span>`).join('');
+  closeSheet();
+}
+
+/* ── Chart crosshair ── */
+(function(){
+  const wrap = document.getElementById('chartWrap');
+  const ch   = document.getElementById('crosshair');
+  const dot  = document.getElementById('chartDot');
+  const tip  = document.getElementById('chartTooltip');
+  const svg  = document.getElementById('chartSvg');
+  const vals = {
+    ALL:['180','280','350','420','650','850','1,850'],
+    '1Y':['120','200','310','380','550','780','1,400'],
+    '3M':['400','550','680','820','1,200'],
+    '1M':['140','220','380','580','850'],
+    '1W':['60','120','90','180','280','350','450'],
+  };
+  const mos = {
+    ALL:['Oct','Nov','Dec','Jan','Feb','Mar'],
+    '1Y':['Q1 24','Q2','Q3','Q4','Q1 25','Now'],
+    '3M':['Jan','Feb','Mar'],
+    '1M':['Wk1','Wk2','Wk3','Wk4'],
+    '1W':['Mon','Tue','Wed','Thu','Fri','Sat'],
+  };
+  function getY(pct){
+    const active = document.querySelector('.chart-group.active');
+    if(!active) return 43;
+    const pts = (active.dataset.points||'').split(',').map(Number);
+    const pairs=[];
+    for(let i=0;i<pts.length-1;i+=2) pairs.push({x:pts[i],y:pts[i+1]});
+    const xv = pct*311;
+    let lo=pairs[0],hi=pairs[pairs.length-1];
+    for(let i=0;i<pairs.length-1;i++){
+      if(xv>=pairs[i].x&&xv<=pairs[i+1].x){lo=pairs[i];hi=pairs[i+1];break;}
+    }
+    const t=(hi.x===lo.x)?0:(xv-lo.x)/(hi.x-lo.x);
+    return lo.y+t*(hi.y-lo.y);
+  }
+  function show(e){
+    const rect = wrap.getBoundingClientRect();
+    const svgH = svg.clientHeight||86;
+    const rawX = (e.touches)?e.touches[0].clientX-rect.left:e.clientX-rect.left;
+    const x = Math.max(0,Math.min(rawX,rect.width));
+    const pct = x/rect.width;
+    const yPct = getY(pct)/86;
+    const pixY = 14 + yPct*(svgH); // offset for border-top padding
+    ch.style.left=x+'px'; ch.style.height=svgH+'px'; ch.style.opacity='1';
+    dot.style.left=x+'px'; dot.style.top=pixY+'px'; dot.style.opacity='1';
+    const vs=vals[cur]||vals['ALL'];
+    const ms=mos[cur]||mos['ALL'];
+    const idx=Math.round(pct*(vs.length-1));
+    tip.textContent=(ms[Math.round(pct*(ms.length-1))]||'')+': '+vs[idx]+' KES';
+    const tl=Math.min(Math.max(x,44),rect.width-44);
+    tip.style.left=tl+'px'; tip.style.top=pixY+'px'; tip.style.opacity='1';
+  }
+  function hide(){ ch.style.opacity='0'; dot.style.opacity='0'; tip.style.opacity='0'; }
+  wrap.addEventListener('mousemove',show);
+  wrap.addEventListener('mouseleave',hide);
+  wrap.addEventListener('touchmove',e=>{e.preventDefault();show(e);},{passive:false});
+  wrap.addEventListener('touchend',hide);
+})();
+
+/* ── Tab switch ── */
+function switchTab(t){
+  document.querySelectorAll('.seg-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-pay').style.display='none';
+  document.getElementById('tab-ins').style.display='none';
+  if(t==='pay'){ document.querySelectorAll('.seg-btn')[0].classList.add('on'); document.getElementById('tab-pay').style.display='block'; }
+  else { document.querySelectorAll('.seg-btn')[1].classList.add('on'); document.getElementById('tab-ins').style.display='block'; }
+  document.getElementById('mainScreen').scrollTop=0;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wowzi Create — V2 Immersive</title>
+  <style>
+    :root {
+      --c50:#ECFEFF; --c100:#CFFAFE; --c200:#A5F3FC;
+      --c300:#67E8F9; --c400:#22D3EE; --c500:#06B6D4;
+      --c600:#0891B2; --c700:#0E7490; --c800:#155E75;
+      --sky:#38BDF8;
+      --n0:#FFFFFF; --n50:#F8FAFC; --n100:#F1F5F9;
+      --n200:#E2E8F0; --n300:#CBD5E1; --n400:#94A3B8;
+      --n500:#64748B; --n600:#475569; --n800:#1E293B; --n900:#0F172A;
+      --warn-bg:#FEF3C7; --warn-fg:#78350F;
+      --info-bg:#EFF6FF; --info-fg:#1D4ED8;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;
+      -webkit-font-smoothing:antialiased;
+      background:linear-gradient(150deg,#E0F2FE,#F0F9FF,#ECFEFF);
+      min-height:100vh;display:flex;justify-content:center;
+      align-items:flex-start;padding:32px 16px 48px;
+    }
+    .label{
+      position:absolute;top:-28px;left:0;right:0;text-align:center;
+      font-size:13px;font-weight:700;color:var(--c700);
+      letter-spacing:0.05em;text-transform:uppercase;
+    }
+    .phone{
+      width:375px;height:812px;border-radius:50px;
+      position:relative;overflow:hidden;
+      box-shadow:0 0 0 1.5px rgba(0,0,0,0.09),0 0 0 8px rgba(0,0,0,0.03),
+                 0 32px 80px rgba(0,0,0,0.18),0 10px 28px rgba(0,0,0,0.08);
+      background:#fff;
+    }
+    .notch{
+      position:absolute;top:0;left:50%;transform:translateX(-50%);
+      width:118px;height:32px;background:var(--n900);
+      border-radius:0 0 18px 18px;z-index:100;
+    }
+    .screen{
+      width:100%;height:100%;overflow-y:auto;overflow-x:hidden;
+      scrollbar-width:none;padding-bottom:88px;
+    }
+    .screen::-webkit-scrollbar{display:none;}
+
+    /* ── Gradient Hero Zone ── */
+    /* Takes up top ~46% — everything inside sits ON the gradient */
+    .hero-zone{
+      background:linear-gradient(160deg,var(--c800) 0%,var(--c700) 20%,var(--c600) 50%,var(--c500) 78%,var(--c400) 100%);
+      padding-bottom: 36px;
+      position:relative;overflow:hidden;
+    }
+    .hero-zone::before{
+      content:'';position:absolute;
+      top:-80px;right:-80px;width:280px;height:280px;
+      background:rgba(255,255,255,0.06);border-radius:50%;pointer-events:none;
+    }
+    .hero-zone::after{
+      content:'';position:absolute;
+      bottom:-40px;left:-40px;width:180px;height:180px;
+      background:rgba(255,255,255,0.05);border-radius:50%;pointer-events:none;
+    }
+
+    /* Status on gradient */
+    .status{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:46px 24px 0;position:relative;z-index:1;
+    }
+    .stime{font-size:15px;font-weight:700;color:rgba(255,255,255,0.9);letter-spacing:-0.02em;}
+    .sicons{display:flex;gap:5px;align-items:center;}
+
+    /* Header on gradient */
+    .header{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:16px 24px 0;position:relative;z-index:1;
+    }
+    .user-row{display:flex;align-items:center;gap:10px;}
+    .avatar{
+      width:42px;height:42px;border-radius:50%;
+      background:rgba(255,255,255,0.25);
+      border:2px solid rgba(255,255,255,0.4);
+      display:flex;align-items:center;justify-content:center;font-size:20px;
+      position:relative;
+    }
+    .rating{
+      position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);
+      background:linear-gradient(135deg,#FBBF24,#F59E0B);
+      color:#fff;font-size:8px;font-weight:700;
+      padding:1px 5px;border-radius:100px;white-space:nowrap;
+    }
+    .greet-hi{font-size:11px;color:rgba(255,255,255,0.65);font-weight:400;}
+    .greet-name{font-size:16px;font-weight:800;color:#fff;letter-spacing:-0.02em;}
+    .header-actions{display:flex;gap:8px;}
+    .icon-btn{
+      width:38px;height:38px;
+      background:rgba(255,255,255,0.15);
+      border:1px solid rgba(255,255,255,0.2);
+      backdrop-filter:blur(8px);
+      border-radius:12px;display:flex;align-items:center;justify-content:center;
+      position:relative;cursor:pointer;
+    }
+    .dot{
+      position:absolute;top:8px;right:8px;width:7px;height:7px;
+      background:#EF4444;border-radius:50%;border:1.5px solid transparent;
+    }
+
+    /* Earnings on gradient — no card border */
+    .earn-section{
+      padding:24px 24px 0;position:relative;z-index:1;
+    }
+    .earn-eyebrow{
+      font-size:10px;font-weight:700;color:rgba(255,255,255,0.55);
+      text-transform:uppercase;letter-spacing:0.09em;
+      display:flex;align-items:center;gap:5px;margin-bottom:6px;
+    }
+    .earn-big{
+      font-size:48px;font-weight:900;color:#fff;
+      letter-spacing:-0.05em;line-height:1;margin-bottom:4px;
+    }
+    .earn-cur{font-size:18px;font-weight:600;color:rgba(255,255,255,0.55);margin-left:3px;}
+    .earn-tagline{font-size:12px;color:rgba(255,255,255,0.45);margin-bottom:20px;}
+
+    /* Breakdown pills on gradient */
+    .earn-pills{display:flex;gap:10px;margin-bottom:0;}
+    .pill{
+      flex:1;
+      background:rgba(255,255,255,0.13);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:16px;padding:12px 14px;
+      backdrop-filter:blur(6px);
+    }
+    .pill-lbl{
+      font-size:9px;font-weight:700;color:rgba(255,255,255,0.55);
+      text-transform:uppercase;letter-spacing:0.07em;margin-bottom:5px;
+    }
+    .pill-val{font-size:19px;font-weight:800;color:#fff;letter-spacing:-0.03em;}
+    .pill-cur{font-size:10px;color:rgba(255,255,255,0.5);margin-left:2px;}
+
+    /* ── White content area ── */
+    .content{
+      background:#fff;
+      border-radius:28px 28px 0 0;
+      margin-top:0;
+      position:relative;
+      /* overlap with gradient for smooth transition */
+      top:-20px;
+      padding-top:8px;
+    }
+
+    /* Stats strip */
+    .stats-strip{
+      display:flex;padding:20px 24px 0;gap:0;margin-bottom:24px;
+    }
+    .stat{
+      flex:1;display:flex;flex-direction:column;align-items:center;padding:12px 8px;
+    }
+    .stat+.stat{border-left:1px solid var(--n100);}
+    .stat-val{font-size:26px;font-weight:900;color:var(--n900);letter-spacing:-0.04em;line-height:1;margin-bottom:4px;}
+    .stat-lbl{font-size:11px;color:var(--n400);font-weight:400;text-align:center;}
+
+    /* Divider */
+    .divider{height:1px;background:var(--n100);margin:0 24px 24px;}
+
+    /* Section header */
+    .sec{
+      display:flex;align-items:baseline;justify-content:space-between;
+      padding:0 24px;margin-bottom:14px;
+    }
+    .sec-t{font-size:17px;font-weight:800;color:var(--n900);letter-spacing:-0.02em;}
+    .sec-a{
+      display:flex;align-items:center;gap:2px;
+      font-size:13px;font-weight:600;color:var(--c500);
+    }
+
+    /* Campaign cards */
+    .camp-list{padding:0 20px;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;}
+    .camp-card{
+      background:var(--n50);border-radius:18px;padding:14px 16px;
+      display:flex;align-items:center;gap:12px;
+      border:1px solid var(--n100);
+    }
+    .camp-logo{
+      width:44px;height:44px;border-radius:14px;flex-shrink:0;
+      background:linear-gradient(135deg,var(--c50),var(--c200));
+      display:flex;align-items:center;justify-content:center;
+      font-size:17px;font-weight:900;color:var(--c700);
+    }
+    .camp-info{flex:1;min-width:0;}
+    .camp-brand{font-size:14px;font-weight:700;color:var(--n900);margin-bottom:2px;}
+    .camp-sub{font-size:11px;color:var(--n400);margin-bottom:7px;}
+    .camp-foot{display:flex;align-items:center;justify-content:space-between;}
+    .badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:100px;}
+    .badge-w{background:var(--warn-bg);color:var(--warn-fg);}
+    .badge-i{background:var(--info-bg);color:var(--info-fg);}
+    .camp-amt{font-size:13px;font-weight:700;color:var(--n800);}
+    .camp-alert{flex-shrink:0;}
+
+    /* Job invites */
+    .jobs-scroll{
+      display:flex;gap:12px;padding:0 20px 4px;
+      overflow-x:auto;scrollbar-width:none;margin-bottom:28px;
+    }
+    .jobs-scroll::-webkit-scrollbar{display:none;}
+    .job-card{
+      background:var(--n50);border-radius:20px;padding:16px;
+      min-width:148px;flex-shrink:0;border:1px solid var(--n100);
+    }
+    .job-logo{
+      width:40px;height:40px;border-radius:12px;
+      background:linear-gradient(135deg,var(--c100),var(--sky));
+      display:flex;align-items:center;justify-content:center;
+      font-size:15px;font-weight:900;color:var(--c700);margin-bottom:10px;
+    }
+    .job-brand{font-size:13px;font-weight:700;color:var(--n900);margin-bottom:3px;}
+    .job-role{font-size:10px;color:var(--n400);line-height:1.4;margin-bottom:12px;}
+    .job-amt{font-size:14px;font-weight:800;color:var(--c600);}
+
+    /* Academy */
+    .academy{
+      margin:0 20px 28px;
+      background:linear-gradient(130deg,var(--c700),var(--c500));
+      border-radius:20px;padding:18px 20px;
+      display:flex;align-items:center;gap:14px;
+      box-shadow:0 6px 20px rgba(8,145,178,0.22);
+      position:relative;overflow:hidden;
+    }
+    .academy::after{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;background:rgba(255,255,255,0.07);border-radius:50%;}
+    .aca-ico{width:46px;height:46px;background:rgba(255,255,255,0.18);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+    .aca-body{flex:1;position:relative;z-index:1;}
+    .aca-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+    .aca-title{font-size:14px;font-weight:800;color:#fff;}
+    .aca-cta{font-size:10px;font-weight:700;color:rgba(255,255,255,0.8);background:rgba(255,255,255,0.16);padding:3px 9px;border-radius:100px;}
+    .aca-desc{font-size:11px;color:rgba(255,255,255,0.65);line-height:1.45;}
+
+    /* Quick actions */
+    .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px;margin-bottom:24px;}
+    .qa-card{background:var(--n50);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--n100);cursor:pointer;}
+    .qa-ico{width:40px;height:40px;background:var(--c50);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--c500);}
+    .qa-t{font-size:13px;font-weight:700;color:var(--n900);}
+    .qa-s{font-size:10px;color:var(--n400);margin-top:-6px;}
+
+    /* Bottom nav — dark pill */
+    .bottom-nav{
+      position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+      background:var(--n900);
+      border-radius:100px;
+      display:flex;align-items:center;gap:4px;
+      padding:10px 16px;
+      box-shadow:0 8px 32px rgba(15,23,42,0.35);
+      z-index:50;
+    }
+    .nav-i{
+      display:flex;flex-direction:column;align-items:center;gap:3px;
+      padding:6px 14px;border-radius:100px;cursor:pointer;
+      transition:background 0.15s;
+    }
+    .nav-i.on{background:rgba(255,255,255,0.12);}
+    .nav-lbl{font-size:9px;font-weight:700;color:rgba(255,255,255,0.35);letter-spacing:0.02em;}
+    .nav-i.on .nav-lbl{color:var(--c300);}
+    svg{display:block;}
+  </style>
+</head>
+<body>
+<div style="position:relative;margin-top:36px;">
+  <span class="label">V2 — Immersive</span>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="screen">
+
+      <!-- GRADIENT HERO ZONE -->
+      <div class="hero-zone">
+        <div class="status">
+          <span class="stime">13:03</span>
+          <div class="sicons">
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="none">
+              <rect x="0" y="5" width="3" height="7" rx="1" fill="rgba(255,255,255,0.8)"/>
+              <rect x="4.5" y="3" width="3" height="9" rx="1" fill="rgba(255,255,255,0.8)"/>
+              <rect x="9" y="1" width="3" height="11" rx="1" fill="rgba(255,255,255,0.8)"/>
+              <rect x="13.5" y="0" width="3" height="12" rx="1" fill="rgba(255,255,255,0.35)"/>
+            </svg>
+            <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+              <path d="M8 9.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" fill="rgba(255,255,255,0.8)"/>
+              <path d="M4.5 7C5.7 5.8 6.8 5 8 5s2.3.8 3.5 2" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M1.5 4C3.3 2.2 5.5 1 8 1s4.7 1.2 6.5 3" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+              <rect x=".5" y=".5" width="21" height="11" rx="2.5" stroke="rgba(255,255,255,0.5)" stroke-opacity="1"/>
+              <rect x="2" y="2" width="16" height="8" rx="1.5" fill="rgba(255,255,255,0.8)"/>
+              <path d="M23 4.5v3c.8-.3 1.5-.9 1.5-1.5s-.7-1.2-1.5-1.5Z" fill="rgba(255,255,255,0.5)"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="header">
+          <div class="user-row">
+            <div class="avatar" style="position:relative;">
+              👩🏽
+              <div class="rating">⭐ 4.8</div>
+            </div>
+            <div>
+              <div class="greet-hi">Good afternoon</div>
+              <div class="greet-name">Sarah</div>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button class="icon-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                <line x1="4" y1="22" x2="4" y2="15"/>
+              </svg>
+              <div class="dot"></div>
+            </button>
+            <button class="icon-btn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              <div class="dot"></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Earnings float on gradient -->
+        <div class="earn-section">
+          <div class="earn-eyebrow">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Total Earnings
+          </div>
+          <div><span class="earn-big">12,450</span><span class="earn-cur">KES</span></div>
+          <div class="earn-tagline">Your lifetime creator income</div>
+          <div class="earn-pills">
+            <div class="pill">
+              <div class="pill-lbl">Paid</div>
+              <div class="pill-val">9,800<span class="pill-cur">KES</span></div>
+            </div>
+            <div class="pill">
+              <div class="pill-lbl">Pending</div>
+              <div class="pill-val">2,650<span class="pill-cur">KES</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- END GRADIENT ZONE -->
+
+      <!-- WHITE CONTENT -->
+      <div class="content">
+
+        <!-- Stats -->
+        <div class="stats-strip">
+          <div class="stat">
+            <div class="stat-val">24</div>
+            <div class="stat-lbl">Jobs done</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val">2</div>
+            <div class="stat-lbl">Active campaigns</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Campaigns -->
+        <div class="sec">
+          <span class="sec-t">Active campaigns</span>
+          <a class="sec-a" href="#">View all <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+        </div>
+        <div class="camp-list">
+          <div class="camp-card">
+            <div class="camp-logo">A</div>
+            <div class="camp-info">
+              <div class="camp-brand">AfriStyle Fashion</div>
+              <div class="camp-sub">Summer Collection Launch</div>
+              <div class="camp-foot">
+                <span class="badge badge-w">Content Due</span>
+                <span class="camp-amt">450 KES</span>
+              </div>
+            </div>
+            <div class="camp-alert">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+          </div>
+          <div class="camp-card">
+            <div class="camp-logo">T</div>
+            <div class="camp-info">
+              <div class="camp-brand">TechHub Africa</div>
+              <div class="camp-sub">App Launch Campaign</div>
+              <div class="camp-foot">
+                <span class="badge badge-i">Under Review</span>
+                <span class="camp-amt">600 KES</span>
+              </div>
+            </div>
+            <div class="camp-alert">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Jobs -->
+        <div class="sec">
+          <span class="sec-t">Job invites</span>
+          <a class="sec-a" href="#">View all <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg></a>
+        </div>
+        <div class="jobs-scroll">
+          <div class="job-card">
+            <div class="job-logo">S</div>
+            <div class="job-brand">Safaricom</div>
+            <div class="job-role">M-Pesa Brand Ambassador</div>
+            <div class="job-amt">8,500 KES</div>
+          </div>
+          <div class="job-card">
+            <div class="job-logo">N</div>
+            <div class="job-brand">Nike Africa</div>
+            <div class="job-role">Fitness Challenge Creator</div>
+            <div class="job-amt">5,200 KES</div>
+          </div>
+          <div class="job-card" style="background:var(--c50);border:1.5px dashed var(--c200);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:110px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--c400)" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span style="font-size:10px;font-weight:700;color:var(--c500);">View more</span>
+          </div>
+        </div>
+
+        <!-- Academy -->
+        <div class="academy">
+          <div class="aca-ico">🎓</div>
+          <div class="aca-body">
+            <div class="aca-row">
+              <span class="aca-title">Creator Academy</span>
+              <span class="aca-cta">Explore →</span>
+            </div>
+            <div class="aca-desc">Level up your creator game with tips, guides & tutorials</div>
+          </div>
+        </div>
+
+        <!-- Quick actions -->
+        <div class="sec">
+          <span class="sec-t">Quick actions</span>
+        </div>
+        <div class="quick-grid">
+          <div class="qa-card">
+            <div class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+            <div class="qa-t">My rates</div>
+            <div class="qa-s">Set your prices</div>
+          </div>
+          <div class="qa-card">
+            <div class="qa-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <div class="qa-t">Support</div>
+            <div class="qa-s">Get help</div>
+          </div>
+        </div>
+
+      </div><!-- /content -->
+
+    </div><!-- /screen -->
+
+    <!-- Dark pill nav -->
+    <div class="bottom-nav">
+      <div class="nav-i on">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#67E8F9" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="nav-lbl" style="color:var(--c300);">Home</span>
+      </div>
+      <div class="nav-i">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span class="nav-lbl">Jobs</span>
+      </div>
+      <div class="nav-i">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <span class="nav-lbl">Pay</span>
+      </div>
+      <div class="nav-i">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="nav-lbl">Profile</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

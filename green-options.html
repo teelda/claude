@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Green Options</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; background: #F8FAFC; padding: 48px 40px; }
+  h1 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #94A3B8; margin-bottom: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card { background: white; border-radius: 20px; overflow: hidden; border: 1.5px solid #E2E8F0; }
+  .card.recommended { border-color: #0EBD8E; box-shadow: 0 0 0 3px rgba(14,189,142,0.15); }
+  .swatch { height: 160px; display: flex; align-items: flex-end; padding: 20px; position: relative; }
+  .rec-label { position: absolute; top: 14px; left: 14px; background: white; color: #0d1c4a; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; }
+  .body { padding: 24px; }
+  .name { font-size: 1rem; font-weight: 800; color: #0d1c4a; margin-bottom: 4px; }
+  .hex  { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.8rem; color: #64748B; margin-bottom: 20px; }
+  .desc { font-size: 0.78rem; color: #64748B; line-height: 1.6; margin-bottom: 24px; }
+
+  /* Buttons preview */
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .btn { font-size: 0.72rem; font-weight: 700; padding: 9px 18px; border-radius: 100px; border: none; cursor: default; white-space: nowrap; }
+  .btn-inv { background: #0d1c4a; }
+  .btn-solid { }
+  .btn-ghost { background: white; }
+
+  /* Palette strip */
+  .palette { display: flex; border-radius: 10px; overflow: hidden; margin-bottom: 20px; height: 32px; }
+  .ps { flex: 1; }
+
+  /* Accessibility */
+  .a11y { display: flex; flex-direction: column; gap: 8px; }
+  .a11y-row { display: flex; justify-content: space-between; align-items: center; }
+  .a11y-label { font-size: 0.7rem; color: #64748B; }
+  .a11y-badge { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 100px; }
+  .pass { background: #DCFCE7; color: #15803D; }
+  .ratio { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.68rem; color: #94A3B8; margin-left: 6px; }
+
+  /* Family bar */
+  .family { margin-top: 20px; padding-top: 20px; border-top: 1px solid #F1F5F9; }
+  .family-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #CBD5E1; margin-bottom: 10px; }
+  .family-row { display: flex; gap: 6px; align-items: center; }
+  .family-dot { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; }
+  .family-tag { font-size: 0.62rem; color: #94A3B8; }
+</style>
+</head>
+<body>
+
+<h1>Wowzi Create · Primary Green Options</h1>
+
+<div class="grid">
+
+  <!-- OPTION A -->
+  <div class="card recommended">
+    <div class="swatch" style="background:#0EBD8E;">
+      <div class="rec-label">Recommended</div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div style="background:#0d1c4a;color:#0EBD8E;font-size:0.65rem;font-weight:800;padding:7px 16px;border-radius:100px;">Join free →</div>
+        <div style="background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#0EBD8E,#0EA5E9) border-box;border:2px solid transparent;color:#0EBD8E;font-size:0.65rem;font-weight:700;padding:7px 16px;border-radius:100px;">Learn more</div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="name">Teal-Emerald</div>
+      <div class="hex">#0EBD8E</div>
+      <div class="desc">Bridges Create and Launch. Leans teal without losing green identity — sits naturally between Emerald and Launch's #14B8A6.</div>
+
+      <div class="palette">
+        <div class="ps" style="background:#E6F9F4;" title="#E6F9F4"></div>
+        <div class="ps" style="background:#C0F0E3;" title="#C0F0E3"></div>
+        <div class="ps" style="background:#6DD9BF;" title="#6DD9BF"></div>
+        <div class="ps" style="background:#0EBD8E;" title="#0EBD8E"></div>
+        <div class="ps" style="background:#097A5C;" title="#097A5C"></div>
+        <div class="ps" style="background:#04402F;" title="#04402F"></div>
+      </div>
+
+      <div class="a11y">
+        <div class="a11y-row">
+          <span class="a11y-label">Green text on navy</span>
+          <span><span class="a11y-badge pass">AA ✓</span><span class="ratio">6.78:1</span></span>
+        </div>
+        <div class="a11y-row">
+          <span class="a11y-label">Navy text on green btn</span>
+          <span><span class="a11y-badge pass">AA ✓</span><span class="ratio">6.78:1</span></span>
+        </div>
+      </div>
+
+      <div class="family">
+        <div class="family-label">Family</div>
+        <div class="family-row">
+          <div class="family-dot" style="background:#0d1c4a;"></div>
+          <span class="family-tag">Pro</span>
+          <div style="width:20px;height:2px;background:#E2E8F0;border-radius:2px;"></div>
+          <div class="family-dot" style="background:linear-gradient(135deg,#3B82F6,#14B8A6);"></div>
+          <span class="family-tag">Launch</span>
+          <div style="width:20px;height:2px;background:#E2E8F0;border-radius:2px;"></div>
+          <div class="family-dot" style="background:#0EBD8E;"></div>
+          <span class="family-tag">Create</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPTION B -->
+  <div class="card">
+    <div class="swatch" style="background:#10B981;">
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div style="background:#0d1c4a;color:#10B981;font-size:0.65rem;font-weight:800;padding:7px 16px;border-radius:100px;">Join free →</div>
+        <div style="background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#10B981,#0EA5E9) border-box;border:2px solid transparent;color:#10B981;font-size:0.65rem;font-weight:700;padding:7px 16px;border-radius:100px;">Learn more</div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="name">Emerald 500</div>
+      <div class="hex">#10B981</div>
+      <div class="desc">Crisper, more vivid emerald-green. A decisive step toward teal vs the current mint — still clearly Create's own green.</div>
+
+      <div class="palette">
+        <div class="ps" style="background:#ECFDF5;"></div>
+        <div class="ps" style="background:#D1FAE5;"></div>
+        <div class="ps" style="background:#6EE7B7;"></div>
+        <div class="ps" style="background:#10B981;"></div>
+        <div class="ps" style="background:#047857;"></div>
+        <div class="ps" style="background:#064E3B;"></div>
+      </div>
+
+      <div class="a11y">
+        <div class="a11y-row">
+          <span class="a11y-label">Green text on navy</span>
+          <span><span class="a11y-badge pass">AA ✓</span><span class="ratio">6.46:1</span></span>
+        </div>
+        <div class="a11y-row">
+          <span class="a11y-label">Navy text on green btn</span>
+          <span><span class="a11y-badge pass">AA ✓</span><span class="ratio">6.46:1</span></span>
+        </div>
+      </div>
+
+      <div class="family">
+        <div class="family-label">Family</div>
+        <div class="family-row">
+          <div class="family-dot" style="background:#0d1c4a;"></div>
+          <span class="family-tag">Pro</span>
+          <div style="width:20px;height:2px;background:#E2E8F0;border-radius:2px;"></div>
+          <div class="family-dot" style="background:linear-gradient(135deg,#3B82F6,#14B8A6);"></div>
+          <span class="family-tag">Launch</span>
+          <div style="width:20px;height:2px;background:#E2E8F0;border-radius:2px;"></div>
+          <div class="family-dot" style="background:#10B981;"></div>
+          <span class="family-tag">Create</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OPTION C -->
+  <div class="card">
+    <div class="swatch" style="background:#0AB882;">
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div style="background:#0d1c4a;color:#0AB882;font-size:0.65rem;font-weight:800;padding:7px 16px;border-radius:100px;">Join free →</div>
+        <div style="background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#0AB882,#0EA5E9) border-box;border:2px solid transparent;color:#0AB882;font-size:0.65rem;font-weight:700;padding:7px 16px;border-radius:100px;">Learn more</div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="name">Teal-Shift</div>
+      <div class="hex">#0AB882</div>
+      <div class="desc">Most teal-leaning of the three. Sits closest to Launch's #14B8A6 — signals strong family kinship, a clear evolution from current mint.</div>
+
+      <div class="palette">
+        <div class="ps" style="background:#E5F8F2;"></div>
+        <div class="ps" style="background:#B8EDD8;"></div>
+        <div class="ps" style="background:#5ED4AF;"></div>
+        <div class="ps" style="background:#0AB882;"></div>
+        <div class="ps" style="background:#077A56;"></div>
+        <div class="ps" style="background:#04402D;"></div>
+      </div>
+
+      <div class="a11y">
+        <div class="a11y-row">
+          <span class="a11y-label">Green text on navy</span>
+          <span><span class="a11y-badge pass">AA ✓</span><span class="ratio">6.39:1</span></span>
+        </div>
+        <div class="a11y-row">
+          <span class="a11y-label">Navy text on green btn</span>
+          <span><span class="a11y-badge pass">AA ✓</span><span class="ratio">6.39:1</span></span>
+        </div>
+      </div>
+
+      <div class="family">
+        <div class="family-label">Family</div>
+        <div class="family-row">
+          <div class="family-dot" style="background:#0d1c4a;"></div>
+          <span class="family-tag">Pro</span>
+          <div style="width:20px;height:2px;background:#E2E8F0;border-radius:2px;"></div>
+          <div class="family-dot" style="background:linear-gradient(135deg,#3B82F6,#14B8A6);"></div>
+          <span class="family-tag">Launch</span>
+          <div style="width:20px;height:2px;background:#E2E8F0;border-radius:2px;"></div>
+          <div class="family-dot" style="background:#0AB882;"></div>
+          <span class="family-tag">Create</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
