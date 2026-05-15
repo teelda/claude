@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Brand */
+  --color-brand-navy:       #0D1C4A;
+  --color-brand-teal:       #00D4BC;
+  --color-brand-teal-dark:  #003730;
+  --color-brand-teal-light: #CCFAF6;
+  --color-brand-teal-mid:   #00B5A0;
+
+  /* Navy scale */
+  --color-navy-950: #060D20;
+  --color-navy-900: #091535;
+  --color-navy-800: #0D1C4A;
+  --color-navy-700: #162966;
+  --color-navy-600: #1E3680;
+  --color-navy-500: #2D4D9E;
+  --color-navy-400: #4F6BB5;
+  --color-navy-300: #7A93C9;
+  --color-navy-200: #B0BDE0;
+  --color-navy-100: #D5DCEF;
+  --color-navy-50:  #EDF0F8;
+
+  /* Text */
+  --color-text-primary:   #0D1C4A;
+  --color-text-secondary: #4F6BB5;
+  --color-text-muted:     #7A93C9;
+  --color-text-inverse:   #FFFFFF;
+
+  /* Surfaces */
+  --color-surface-white:  #FFFFFF;
+  --color-surface-subtle: #F4F6FB;
+  --color-surface-dark:   #0D1C4A;
+
+  /* Borders */
+  --color-border-light: rgba(13, 28, 74, 0.10);
+  --color-border-dark:  rgba(255, 255, 255, 0.10);
+  --color-border-teal:  rgba(0, 212, 188, 0.30);
+
+  /* Semantic */
+  --color-positive:       #00875A;
+  --color-positive-light: #E3FBF2;
+  --color-negative:       #D03238;
+  --color-negative-light: #FDECEA;
+  --color-warning:        #F59E0B;
+  --color-warning-light:  #FEF3C7;
+
+  /* Typography */
+  --font-display: 'Figtree', 'Inter', sans-serif;
+  --font-body:    'Inter', 'Helvetica', 'Arial', sans-serif;
+
+  /* Spacing (8px base) */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Radius */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   20px;
+  --radius-2xl:  24px;
+  --radius-3xl:  32px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-ring:  rgba(13, 28, 74, 0.08) 0px 0px 0px 1px;
+  --shadow-lift:  rgba(13, 28, 74, 0.06) 0px 2px 12px;
+  --shadow-float: rgba(13, 28, 74, 0.10) 0px 8px 24px;
+  --shadow-glow:  rgba(0, 212, 188, 0.20) 0px 0px 24px;
+
+  /* Transitions */
+  --transition-fast: 100ms ease;
+  --transition-base: 150ms ease;
+  --transition-slow: 250ms ease;
+}
